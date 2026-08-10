@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta http-equiv='cache-control' content='no-cache'> 
+    <meta http-equiv='expires' content='0'> 
+    <meta http-equiv='pragma' content='no-cache'>
+    <meta name="theme-color" content="#0f1147" />
+    <meta name="description"
+     content="شركة العماد المتكاملة للمقاولات — أعمال مدنية، تشطيبات، وأعمال كهروميكانيكية بجودة عالية على مستوى المملكة العربية السعودية." />
+ 
+    <!-- ══ Preloader CSS — أول شي يحمل ══ -->
+    <style>
+      :root {
+        --color-navy: #0f1147;
+        --color-primary: #2b2585;
+        --color-skylight: #a5b4fc;
+        --color-pale: #eef1fb;
+        --color-cream: #f6f7fc;
+        --color-darkbg: #0a0b1f;
+        --color-darksurface: #14163a;
+        --color-sky: #4e50ce;
+      }
+
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        background: var(--color-cream);
+        font-family: "Cairo", sans-serif;
+      }
+
+      /* ══════════════════════════════════
+         PRELOADER
+      ══════════════════════════════════ */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-cream);
+        overflow: hidden;
+        font-family: "Cairo", sans-serif;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #preloader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      /* ── Background grid ── */
+      .pre-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle, rgba(43, 37, 133, 0.08) 1.5px, transparent 1.5px);
+        background-size: 30px 30px;
+        animation: preGrid 3.5s ease-in-out infinite alternate;
+      }
+      @keyframes preGrid {
+        from { opacity: 0.3; }
+        to   { opacity: 0.75; }
+      }
+
+      /* ── Stage ── */
+      .pre-stage {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* ── Logo frame ── */
+      .pre-logo-frame {
+        width: 160px;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        animation: preLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+      }
+
+      .pre-logo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        animation: preLogoDrop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+      }
+
+      @keyframes preLogoIn {
+        from { opacity: 0; transform: scale(0.7); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes preLogoDrop {
+        0%   { opacity: 0; transform: translateY(-80px) scaleY(1); }
+        70%  { opacity: 1; transform: translateY(6px)   scaleY(0.92); }
+        85%  { transform: translateY(-3px) scaleY(1.04); }
+        100% { transform: translateY(0)    scaleY(1); }
+      }
+
+      /* ── Info block ── */
+      .pre-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        margin-bottom: 20px;
+        animation: preUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+      }
+
+      .pre-ar {
+        font-size: 22px;
+        font-weight: 800;
+        white-space: nowrap;
+        background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-primary) 50%, var(--color-sky) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .pre-en {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--color-primary);
+        letter-spacing: 2.5px;
+        white-space: nowrap;
+        direction: ltr;
+        opacity: 0.75;
+      }
+
+      .pre-sep {
+        width: 40px;
+        height: 2px;
+        margin-top: 5px;
+        border-radius: 1px;
+        background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-primary) 50%, var(--color-sky) 100%);
+      }
+
+      /* ── Bars loader بدل النقاط ── */
+      .pre-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 22px;
+        animation: preUp 0.5s ease 0.5s both;
+      }
+      .pre-bar {
+        width: 4px;
+        height: 100%;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--color-sky) 0%, var(--color-primary) 100%);
+        animation: barWave 1s ease-in-out infinite;
+        transform-origin: bottom;
+      }
+      .pre-bar:nth-child(1) { animation-delay: 0s; }
+      .pre-bar:nth-child(2) { animation-delay: 0.12s; }
+      .pre-bar:nth-child(3) { animation-delay: 0.24s; }
+      .pre-bar:nth-child(4) { animation-delay: 0.36s; }
+      .pre-bar:nth-child(5) { animation-delay: 0.48s; }
+
+      @keyframes barWave {
+        0%, 100% { transform: scaleY(0.3); opacity: 0.5; }
+        50%      { transform: scaleY(1);   opacity: 1;   }
+      }
+
+      @keyframes preUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ══ EXIT — Fade + Blur + Scale بدل السحبة لفوق ══ */
+      #preloader.pre-exit .pre-stage {
+        animation: preContentOut 0.5s ease forwards;
+      }
+      @keyframes preContentOut {
+        to { opacity: 0; transform: scale(0.94); filter: blur(4px); }
+      }
+      #preloader.pre-exit {
+        animation: preFadeOut 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.25s forwards;
+      }
+      @keyframes preFadeOut {
+        from { opacity: 1; }
+        to   { opacity: 0; visibility: hidden; }
+      }
+
+      @media (max-width: 460px) {
+        .pre-ar { font-size: 18px; }
+        .pre-logo-frame { width: 120px; height: 120px; }
+      }
+
+      #page-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-cream);
+        overflow: hidden;
+        font-family: "Cairo", sans-serif;
+      }
+    </style>
+
+    <!-- ══ Fonts & Icons — بعد الـ preloader CSS ══ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <base href="/" />
+    <title>شركة العماد المتكاملة للمقاولات</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="شركة العماد المتكاملة للمقاولات — أعمال مدنية، تشطيبات، وأعمال كهروميكانيكية بجودة عالية على مستوى المملكة العربية السعودية." />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- ══ SPA redirect script ══ -->
+    <script>
+      (function(l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+  </head>
+  <body>
+
+    <!-- ══ Preloader ══ -->
+    <div id="preloader">
+      <div class="pre-grid"></div>
+      <div class="pre-stage">
+
+        <div class="pre-logo-frame">
+          <img src="/logo22.png" alt="EICC" class="pre-logo-img" />
+        </div>
+
+        <div class="pre-info">
+          <div class="pre-ar">شركة العماد المتكاملة للمقاولات</div>
+           <div class="pre-sep"></div>
+        </div>
+
+        <div class="pre-bars">
+          <span class="pre-bar"></span>
+          <span class="pre-bar"></span>
+          <span class="pre-bar"></span>
+          <span class="pre-bar"></span>
+          <span class="pre-bar"></span>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- ══ Preloader Logic ══ -->
+    <script>
+      (function () {
+        var preloader = document.querySelector('#preloader');
+        if (!preloader) return;
+        var MIN_TIME = 3000;
+        var start = Date.now();
+
+        function removePreloader() {
+          var elapsed = Date.now() - start;
+          var remaining = Math.max(MIN_TIME - elapsed, 0);
+          setTimeout(function () {
+            preloader.classList.add('pre-exit');
+            setTimeout(function () {
+              preloader.remove();
+            }, 900);
+          }, remaining);
+        }
+
+        if (document.readyState === 'complete') {
+          removePreloader();
+        } else {
+          window.addEventListener('load', removePreloader);
+        }
+      })();
+    </script>
+
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>

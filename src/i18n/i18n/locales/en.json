@@ -1,0 +1,598 @@
+{
+  "welcome": "Welcome",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "contact": "Contact Us",
+    "contactNow": "Contact Us Now"
+  },
+  "buttons": {
+    "submit": "Submit",
+    "cancel": "Cancel"
+  },
+  "aboutPreview": {
+    "kicker": "01 · About Us",
+    "title": "Get to Know Us",
+    "description": "\"EICC\" is a Saudi contracting company founded in {{founded}} by {{founder}}, specializing in general contracting, fit-out works, and electromechanical services, providing technical MEP consultancy across the Kingdom.",
+    "readMore": "Read More",
+    "images": {
+      "team": "EICC Team",
+      "fitout": "EICC Fit-out",
+      "project": "EICC Project"
+    },
+    "certifiedBadge": {
+      "title": "Internationally Certified",
+      "subtitle": "ISO 9001 · 14001 · 45001"
+    },
+    "stats": {
+      "award": "Years of Leadership Experience",
+      "building": "Projects",
+      "shield-check": "ISO Certifications",
+      "layers": "Specialized Services"
+    }
+  },
+"footer": {
+  "companyName": "Al-Emad Integrated Contracting",
+  "description": "A Saudi integrated contracting company — civil works, finishing, and electromechanical works with high quality across the Kingdom.",
+  "servicesTitle": "Our Services",
+  "quickLinksTitle": "Quick Links",
+  "contactTitle": "Contact Us",
+  "companyInfoTitle": "Company Information",
+    "companyInfo": {
+      "cr": "Commercial Registration",
+      "taxNumber": "Tax Number",
+      "chamber": "Riyadh Chamber",
+      "iso": "ISO"
+    },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "certifications": "Certifications"
+  },
+  "copyright": "All rights reserved © {{year}} Al-Emad Integrated Contracting."
+},  "aboutPage": {
+    "companyName": "Al-Emad Integrated Contracting Co.",
+    "hero": {
+      "tag": "About Us",
+      "title": "About Us",
+      "subtitle": "Learn about {{name}}'s story, vision, mission, and values."
+    },
+    "team": {
+      
+      "title": "EICC Execution Team",
+      "roles": {
+        "engineers": "Engineers",
+        "cadDesigners": "CAD Designers",
+        "supervisors": "Supervisors / Foremen",
+        "leadMan": "Lead Man",
+        "skilledMechanics": "Skilled Mechanical Technicians",
+        "skilledElectricians": "Skilled Electrical Technicians",
+        "drivers": "Drivers"
+      }
+    },
+
+
+ "teamSection": {
+  "kicker": "04",
+  "titleEm": "Meet",
+  "title": "Our Team",
+  "membersTitle": "Get to Know Our Team Members"
+},
+    "partners": {
+      "title": "Manpower via Partnerships",
+      "note": "We maintain a database of experienced personnel from Europe, India, Pakistan, Bangladesh, Nepal, and the Philippines, ensuring around 50 workers are ready for mobilization when needed.",
+      "roles": {
+        "skilled": "Skilled Labor",
+        "semiSkilled": "Semi-skilled Labor"
+      }
+    },
+    "clients": {
+      "title": "Key Clients",
+      "items": {
+        "alKhateeb": "Al Khateeb United Co.",
+        "wiConnect": "Wi Connect",
+        "saudico": "Saudi Constructioneers Est. (Saudico)",
+        "newLook": "New Look for Electrical & Electronics",
+        "ehabHana": "Ehab Hana Contracting Co."
+      }
+    },
+    "designPartners": {
+      "title": "Design Partners",
+      "items": {
+        "rayBasheer": "Ray Basheer & Associate – Australia",
+        "riyadhShaaban": "Riyadh Shaaban Associate – Jordan",
+        "pierreDammous": "Pierre Dammous & Partners – Lebanon",
+        "ahb": "AHB – KSA",
+        "shinjin": "Shinjin Precision – Korea",
+        "michaelAbdullah": "Dr. Michael Abdullah Associate – Egypt",
+        "aecSoft": "AEC Soft – China"
+      }
+    },
+    "contractTypes": {
+      "title": "Available Contract Types",
+      "items": {
+        "lumpSum": "Lump Sum",
+        "negotiated": "Negotiated (with incentives)",
+        "costPlus": "Cost Plus",
+        "reimbursable": "Reimbursable + Fee",
+        "unitPrice": "Unit Price"
+      }
+    }
+  },
+  "vmv": {
+    "kicker": "02 · Vision · Mission · Values",
+    "titlePrefix": "We Lead",
+    "titleEm": "with Commitment and Innovation",
+    "vision": {
+      "tag": "VISION",
+      "title": "Our Vision",
+      "body": "To be the first choice in Saudi Arabia in the field of general contracting through excellence in quality and commitment, and contributing to the development of infrastructure with a sustainable vision."
+    },
+    "mission": {
+      "tag": "MISSION",
+      "title": "Our Mission",
+      "body": "To deliver high-quality contracting services encompassing civil, architectural, mechanical, and electrical works, with strict adherence to technical specifications and timelines, building long-term relationships with our clients based on trust and credibility."
+    },
+    "values": {
+      "tag": "VALUES",
+      "title": "Our Values",
+      "body": "We adhere to a set of values that govern our work and our relationships with clients and partners.",
+      "chips": {
+        "professionalism": "Professionalism",
+        "transparency": "Transparency",
+        "innovation": "Innovation",
+        "safety": "Safety",
+        "sustainability": "Sustainability"
+      },
+      "items": {
+        "professionalism": { "title": "Professionalism", "desc": "We uphold the highest standards of quality and precision in execution." },
+        "transparency":    { "title": "Transparency",    "desc": "We believe in clarity and honesty in dealing with our clients and partners." },
+        "innovation":      { "title": "Innovation",      "desc": "We always seek smart solutions to improve performance and efficiency." },
+        "safety":          { "title": "Safety",          "desc": "We put the safety of our teams and the site at the top of our priorities in every project." },
+        "sustainability":  { "title": "Sustainability",  "desc": "We strive to execute projects that respect the environment and serve future generations." }
+      }
+    }
+  },
+  "servicesSection": {
+    "kicker": "03 · Our Services",
+    "title": "Integrated",
+    "titleEm": "Solutions",
+    "titleSuffix": "for Every Project",
+    "desc": "From civil works to electromechanical, clean rooms, solar energy, and building management systems.",
+    "buttonLabel": "View All Services",
+    "items": {
+      "civil":         { "title": "Civil & Architectural Contracting",      "desc": "Turnkey execution of civil and architectural construction projects." },
+      "industrial":    { "title": "Specialized Construction",               "desc": "Industrial facilities and steel structures." },
+      "fuel":          { "title": "Fuel Stations & Data Centers",           "desc": "Design and construction of fuel stations and data centers." },
+      "mep":           { "title": "Electromechanical Works",                "desc": "Full MEP execution with specialized technical consultancy." },
+      "fitout":        { "title": "Interior Fit-out Works",                 "desc": "Design and fit-out of offices, clinics, retail, and restaurants." },
+      "carpentry":     { "title": "Carpentry & Décor Works",                "desc": "Wooden doors, kitchens, wardrobes, and decorative works." },
+      "cleanrooms":    { "title": "Clean Rooms, Isolation & OR",            "desc": "Design and construction of Clean Rooms, Isolation, and Operation Rooms." },
+      "ductwork":      { "title": "Air Duct Fabrication & Accessories",     "desc": "Sheet-metal duct fabrication and components." },
+      "metalwork":     { "title": "Metal Fabrication, Silos & Tanks",       "desc": "Liquid tanks, silos, and various metal works." },
+      "shading":       { "title": "Decorative Doors & Shading Structures",  "desc": "Metal doors, pipe supports, grating, and solar shading." },
+      "water":         { "title": "Water Treatment & Desalination",         "desc": "Treatment, small-scale desalination, and sewage treatment." },
+      "cooling":       { "title": "Cold Rooms & TES",                       "desc": "Supply and installation of cold rooms and thermal energy storage systems." },
+      "bms":           { "title": "Building Management Systems (BMS)",      "desc": "Design, supply, and implementation of BMS systems." },
+      "lowvoltage":    { "title": "Low-Voltage Systems",                    "desc": "Telephone, data, PA, security, CCTV, and CATV." },
+      "emergency":     { "title": "Emergency & Backup Lighting",            "desc": "Supply and installation of backup and emergency lighting systems." },
+      "hvac":          { "title": "HVAC Testing & Balancing",               "desc": "Testing, commissioning, flushing, air/water balancing." },
+      "elevators":     { "title": "Elevators",                              "desc": "Supply and installation of high-quality elevators." },
+      "solar":         { "title": "Solar Energy & Energy Conservation",     "desc": "Energy-saving solutions and solar energy systems." },
+      "landscape":     { "title": "Irrigation & Landscape",                 "desc": "Design and execution of irrigation, hardscape, and softscape systems." }
+    }
+  },"servicesPage": {
+  "hero": {
+    "tag": "Services",
+    "title": "Our Fields of Work",
+    "subtitle": "A wide range of specialized, high-quality services across the Kingdom."
+  },
+  "services": {
+    "kicker": "01 · Our Services"
+  },
+  "lighting": {
+    "kicker": "03 · Lighting",
+    "titlePrefix": "Trusted",
+    "titleEm": "Lighting Brands",
+    "desc": "We supply lighting units from certified, globally reputable manufacturers."
+  }
+},
+  "sectorsSection": {
+    "kicker": "04 · Applications",
+    "title": "Our",
+    "titleEm": "Fields of Work",
+    "desc": "We execute our projects across various sectors — from government and healthcare to industrial and educational.",
+    "items": {
+      "gov":        "Government Buildings",
+      "office":     "Office Buildings",
+      "library":    "Libraries",
+      "telecom":    "Telecom Rooms",
+      "hospital":   "Hospitals",
+      "mall":       "Shopping Centers",
+      "residential":"Residential Compounds",
+      "power":      "Power Stations & Substations",
+      "palace":     "Palaces & Villas",
+      "hotel":      "Hotels",
+      "fuel":       "Fuel Stations",
+      "military":   "Military Compounds",
+      "education":  "Educational Facilities",
+      "airport":    "Airports",
+      "factory":    "Factories",
+      "financial":  "Financial Institutions",
+      "mosque":     "Mosques",
+      "sports":     "Sports Facilities",
+      "industrial": "Industrial Facilities",
+      "cleanroom":  "Clean Rooms & Isolation"
+    }
+  },
+  "clientsSection": {
+    "kicker": "06 · Partners in Success",
+    "title": "Contractors",
+    "titleEm": "Our Clients"
+  },
+ "certCard": {
+  "fields": {
+    "number": "Number",
+    "issue": "Issued",
+    "expiry": "Expiry",
+    "body": "Issuer"
+  },
+  "viewCert": "View Certificate"
+},
+  
+  "certPreview": {
+    "kicker": "07 · Accreditations",
+    "titlePrefix": "Quality",
+    "titleEm": "Certifications",
+    "titleSuffix": "& Accreditations",
+    "desc": "We adhere to the highest international standards in quality, safety, and environment.",
+    "buttonLabel": "All Accreditations"
+  },
+  "certPage": {
+    "hero": {
+      "tag": "Accreditations",
+      "title": "Certifications & Accreditations",
+      "subtitle": "We uphold the highest standards of quality, safety, and environment, and are officially registered in the Kingdom."
+    },
+    "iso": {
+      "kicker": "01 · ISO Certifications",
+      "titlePrefix": "ISO",
+      "titleEm": "Certifications",
+      "desc": "Institutional commitment to quality, safety, and the environment."
+    },
+    "accred": {
+      "kicker": "02 · Accreditations",
+      "titlePrefix": "Official",
+      "titleEm": "Accreditations",
+      "desc": "Commercial registration, VAT number, and Riyadh Chamber membership."
+    },
+    "standards": {
+      "kicker": "03 · Standards",
+      "titlePrefix": "Standards",
+      "titleEm": "We Comply With",
+      "desc": "Our safety policy meets the standards required by major operators and authorities."
+    }
+  },
+  "certifications": {
+    "items": {
+      "iso9001": {
+        "name": "ISO 9001:2015",
+        "subject": "Quality Management System",
+        "scope": "General Contracting, Fit-out & Finishing Services",
+        "body": "Excellence Quality Assurance – UK",
+        "number": "AE250824QM41A",
+        "issue": "24-08-2025",
+        "expiry": "23-08-2028"
+      },
+      "iso45001": {
+        "name": "ISO 45001:2018",
+        "subject": "Occupational Health & Safety Management System",
+        "scope": "General Contracting, Fit-out & Finishing Services",
+        "body": "Excellence Quality Assurance – UK",
+        "number": "AE250824OH41A",
+        "issue": "24-08-2025",
+        "expiry": "23-08-2028"
+      },
+      "iso14001": {
+        "name": "ISO 14001:2015",
+        "subject": "Environmental Management System",
+        "scope": "General Contracting, Fit-out & Finishing Services",
+        "body": "Excellence Quality Assurance – UK",
+        "number": "AE250824EM41A",
+        "issue": "24-08-2025",
+        "expiry": "23-08-2028"
+      },
+      "cr": {
+        "name": "Commercial Registration Certificate",
+        "subject": "Ministry of Commerce",
+        "scope": "National Number 7043707723",
+        "body": "MC.gov.sa",
+        "number": "1009188241",
+        "issue": "30/01/2025",
+        "expiry": "—"
+      },
+      "vat": {
+        "name": "VAT Registration Certificate",
+        "subject": "Zakat, Tax and Customs Authority",
+        "scope": "Tax Period: Quarterly",
+        "body": "ZATCA",
+        "number": "312831418100003",
+        "issue": "19/02/2025",
+        "expiry": "—"
+      },
+      "chamber": {
+        "name": "Riyadh Chamber Membership",
+        "subject": "Grade Six",
+        "scope": "Al-Emad Integrated Contracting Co.",
+        "body": "Riyadh Chamber",
+        "number": "1094788",
+        "issue": "30/01/2025",
+        "expiry": "19/01/2026"
+      }
+    }
+  },"projectsPage": {
+  "hero": {
+    "tag": "Projects",
+    "title": "Our Latest Projects",
+    "subtitle": "Projects we're proud to have delivered with quality and professionalism."
+  },
+  "filters": {
+    "all": "All",
+    "ongoing": "Ongoing",
+    "completed": "Completed"
+  }
+},
+"projectCard": {
+  "client": "Client",
+  "viewProject": "View Project"
+},"projects": {
+  "status": {
+    "ongoing": "Ongoing",
+    "completed": "Completed"
+  },
+  "items": {
+    "amazon": {
+      "title": "AMAZON – RUH5 & JED3 SSD Warehouse Fit-out",
+      "client": "Afaq Q Tech General Trading (Amazon)",
+      "consultant": "Arab Sustainable Architecture / TTW",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Riyadh & Jeddah",
+      "duration": "6 weeks",
+      "value": "SAR 570,620",
+      "date": "June 2025",
+      "desc": "Fit-out and MEP works, electrical modifications, upgrade of electronic and security systems, CCTV, access control, data/Wi-Fi networks and lighting."
+    },
+    "mediserv": {
+      "title": "MEDISERV Jeddah Warehouse",
+      "client": "Medical Supplies & Service Co. (MEDISERV)",
+      "consultant": "Al Jerafi Engineering Consultants",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Jeddah",
+      "duration": "30 weeks",
+      "value": "SAR 4,760,000",
+      "date": "March 2025",
+      "desc": "Civil works for a 500m² office area including excavation, backfill, concrete, blockwork, finishing, MEP, and hardscape."
+    },
+    "rawodah": {
+      "title": "Rawodah Fuel Station \"TOTAL\"",
+      "client": "Tashilat Marketing Co. (TMC)",
+      "consultant": "Dar Al-Handasah",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Riyadh",
+      "duration": "35 weeks",
+      "value": "SAR 1,527,000",
+      "date": "December 2021",
+      "desc": "Architectural, civil, and MEP works, underground fuel tanks, fuel piping network, leak detection systems, and hardscape."
+    },
+    "petro2000": {
+      "title": "Petro 2000 Fuel Station \"ARAMCO\"",
+      "client": "Tashilat Marketing Co. (TMC)",
+      "consultant": "Dar Al-Handasah",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Riyadh",
+      "duration": "35 weeks",
+      "value": "SAR 2,850,000",
+      "date": "March 2022",
+      "desc": "Architectural, civil, and MEP works for an ARAMCO station, fuel tanks, networks, and detection systems."
+    },
+    "ibnhaytham": {
+      "title": "IBN HAYTHAM Fuel Station \"ARAMCO\"",
+      "client": "Tashilat Marketing Co. (TMC)",
+      "consultant": "Tubaila Team Work (TTW)",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Riyadh – Al Nahdah District",
+      "duration": "35 weeks",
+      "value": "SAR 1,850,500",
+      "date": "March 2025",
+      "desc": "Full architectural, civil, and MEP works for an ARAMCO station with fuel tanks and operating systems."
+    },
+    "rita": {
+      "title": "Royal Institute of Traditional Art (RITA)",
+      "client": "Ministry of Culture (MOC)",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Riyadh",
+      "duration": "26 weeks",
+      "value": "SAR 6,500,000",
+      "date": "July 2020",
+      "desc": "Design and execution of architectural, civil, and MEP works, fire suppression, data, audio, irrigation, and landscaping."
+    },
+    "mol": {
+      "title": "Ministry of Labor – Granada Oasis Tower A1",
+      "client": "Ministry of Labor (MOL)",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Riyadh",
+      "duration": "45 days",
+      "value": "SAR 8,500,000",
+      "date": "June 2019",
+      "desc": "Design and execution of MEP, fire and data systems, conferencing system, public address, security, and chilled water/FCU network modification."
+    },
+    "stc": {
+      "title": "STC & TANGO Showrooms",
+      "client": "STC – Sale Advance Co.",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "Kingdom-wide",
+      "duration": "60 weeks",
+      "value": "SAR 6,340,467",
+      "date": "March 2018",
+      "desc": "Design and fit-out works, drywall and glass partitions, ceilings, raised flooring, parquet, carpet, doors, wood cladding, MEP, fire suppression, data, and furniture."
+    }
+  }
+},
+"company": {
+  "name": "Al-Emad Integrated Contracting Co.",
+  "founded": 2025,
+  "founder": "Eng. Emad Iskandar Saad",
+  "founderExp": "over 30 years of experience in the construction sector"
+},
+"heroSection": {
+  "badge": "Certified Saudi Company — Founded {{founded}}",
+  "description": "Integrated solutions in civil contracting, fit-out works, and electromechanical services — led by {{founder}} with {{founderExp}}.",
+  "viewProjects": "View Our Projects",
+  "requestQuote": "Request a Quote"
+},"errorPage": {
+  "variants": {
+    "net": {
+      "code": "Network Error",
+      "title": "Failed to Load Data",
+      "desc": "It looks like your internet connection is unstable or the server is currently unavailable",
+      "what": "Connection to the server failed. Check your internet connection and try again, or contact support if the issue persists.",
+      "btnLabel": "Retry"
+    },
+    "auth": {
+      "code": "401 — Unauthorized",
+      "title": "Access Denied",
+      "desc": "You don't have permission to access this content. Please sign in first",
+      "what": "Your session has expired or you don't have the required permission. Please sign in again and try once more.",
+      "btnLabel": "Sign In"
+    },
+    "gone": {
+      "code": "404 — Not Found",
+      "title": "Page Not Found",
+      "desc": "This content may have been moved, deleted, or the link is incorrect",
+      "what": "We couldn't find the page you're looking for. You can return home or contact us if you're sure the link is correct.",
+      "btnLabel": "Back to Home"
+    },
+    "srv": {
+      "code": "500 — Server Error",
+      "title": "Server Issue",
+      "desc": "An internal server error occurred. Our team is working to resolve it as soon as possible",
+      "what": "We're sorry for the inconvenience. An unexpected error occurred on our end, not yours. You can try again later or contact support.",
+      "btnLabel": "Try Later"
+    }
+  },
+  "whatHappened": "What happened?",
+  "home": "Home",
+  "needHelp": "Need help?",
+  "contactSupport": "Contact Support ←"
+},"sectionError": {
+  "variants": {
+    "network": {
+      "title": "Failed to Load This Section",
+      "desc": "Connection to the server failed. Check your internet connection and try again.",
+      "retryLabel": "Retry",
+      "skipLabel": "Skip Section"
+    },
+    "auth": {
+      "title": "You Don't Have Permission to View This Section",
+      "desc": "This content is restricted. Please sign in to view the details.",
+      "retryLabel": "Sign In",
+      "skipLabel": "Skip Section"
+    },
+    "server": {
+      "title": "Server Error",
+      "desc": "An internal error occurred. Our team is working on it. You can try again later.",
+      "retryLabel": "Retry",
+      "skipLabel": "Hide Section"
+    },
+    "empty": {
+      "title": "No Data to Display",
+      "desc": "This section doesn't have any content yet. Data will appear here once available.",
+      "retryLabel": "Refresh",
+      "skipLabel": "Hide Section"
+    }
+  }
+},"company": {
+  "name": "Al-Emad Integrated Contracting Co.",
+  "email": "eicc@eicc-sa.com",
+  "phones": ["+966 56 206 5880", "011 291 4335"],
+  "address": {
+    "line1": "Super Office Building – 3rd Floor – Office No. 2",
+    "line2": "King Abdulaziz District, Riyadh RHAB 7783"
+  }
+},
+"contactPage": {
+  "meta": {
+    "title": "Contact Us | EICC",
+    "description": "Get in touch with {{company}} — Riyadh, Saudi Arabia.",
+    "ogTitle": "Contact Us — EICC",
+    "ogDescription": "Riyadh, King Abdulaziz District, Super Office Building."
+  },
+  "hero": {
+    "tag": "Contact Us",
+    "title": "We're Here to Help",
+    "subtitle": "Our team is ready to provide a free consultation or a custom quote for your project."
+  },
+  "intro": {
+    "tag": "Contact Us",
+    "title": "Let's Start the Conversation",
+    "desc": "Our team is ready to respond to your inquiries during official working hours."
+  },
+  "info": {
+    "address": "Office Address",
+    "phone": "Phone Numbers",
+    "email": "Email",
+    "hours": "Working Hours",
+    "hoursValue": "Sunday – Thursday · 8:00 AM – 5:00 PM"
+  },
+  "form": {
+    "title": "Send Us a Message",
+    "name": "Full Name",
+    "phone": "Phone Number",
+    "email": "Email",
+    "subject": "Subject",
+    "details": "Project Details",
+    "submit": "Send Message",
+    "success": "Your message has been received — we'll get back to you soon."
+  },
+  "map": {
+    "title": "Our Location"
+  }
+},
+ 
+    "features": {
+      "list": {
+        "01": {
+          "title": "Over 30 Years of Experience",
+          "desc": "Established engineering leadership that has delivered dozens of major projects across the public and private sectors in the Kingdom."
+        },
+        "02": {
+          "title": "International ISO Certifications",
+          "desc": "Internationally certified quality, safety, and environmental systems ensuring execution that meets the highest technical standards."
+        },
+        "03": {
+          "title": "Commitment to Schedules",
+          "desc": "A direct execution and follow-up team ensures every phase is delivered on time without compromising quality."
+        }
+      }
+    }
+    , 
+  "projectsSection": {
+    "num": "05 · Our Work",
+    "titlePrefix": "Projects",
+    "titleHighlight": "We're Proud Of",
+    "desc": "A selection of our completed and ongoing projects with leading clients across the Kingdom.",
+    "buttonLabel": "All Projects"
+  }, 
+  "callToAction": {
+    "title": "Get In Touch With Us",
+    "desc": "We're here to help you bring your next project to life with the highest standards of quality and professionalism. Contact us today for a free consultation.",
+    "buttonLabel": "Contact Us"
+  
+}
+    
+}

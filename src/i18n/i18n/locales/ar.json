@@ -1,0 +1,597 @@
+{
+  "welcome": "أهلاً وسهلاً",
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "خدماتنا",
+    "projects": "مشاريعنا",
+    "certifications": "شهاداتنا",
+    "contact": "تواصل معنا",
+    "contactNow": "تواصل معنا الآن"
+  },
+  "buttons": {
+    "submit": "إرسال",
+    "cancel": "إلغاء"
+  },
+  "aboutPreview": {
+    "kicker": "01 · من نحن",
+    "title": "تعرّف علينا",
+    "description": "شركة \"EICC\" هي شركة مقاولات سعودية تأسست عام {{founded}} على يد {{founder}}، متخصصة في المقاولات العامة والتشطيبات والأعمال الكهروميكانيكية، وتقدم استشارات فنية لمشاريع MEP على مستوى المملكة.",
+    "readMore": "اقرأ المزيد",
+    "images": {
+      "team": "فريق EICC",
+      "fitout": "تشطيبات EICC",
+      "project": "مشروع EICC"
+    },
+    "certifiedBadge": {
+      "title": "معتمدون دوليًا",
+      "subtitle": "ISO 9001 · 14001 · 45001"
+    },
+    "stats": {
+      "award": "عام خبرة قيادية",
+      "building": "مشروع",
+      "shield-check": "شهادات ISO",
+      "layers": "خدمة متخصصة"
+    }
+  },
+"footer": {
+  "companyName": "شركة العماد المتكاملة للمقاولات",
+  "description": "شركة مقاولات سعودية متكاملة — أعمال مدنية، تشطيبات، وأعمال كهروميكانيكية بجودة عالية على مستوى المملكة.",
+  "servicesTitle": "خدماتنا",
+  "quickLinksTitle": "روابط سريعة",
+  "contactTitle": "تواصل معنا",
+      "companyInfoTitle": "معلومات الشركة",
+    "companyInfo": {
+      "cr": "سجل تجاري",
+      "taxNumber": "الرقم الضريبي",
+      "chamber": "غرفة الرياض",
+      "iso": "ISO"
+    }
+,
+  "nav": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "services": "خدماتنا",
+    "projects": "مشاريعنا",
+    "certifications": "شهاداتنا"
+  },
+  "copyright": "جميع الحقوق محفوظة © {{year}} شركة العماد المتكاملة للمقاولات."
+  },
+  "aboutPage": {
+    "companyName": "شركة العماد المتكاملة للمقاولات",
+    "hero": {
+      "tag": "من نحن",
+      "title": "من نحن",
+      "subtitle": "تعرّف على قصة {{name}} ورؤيتنا ورسالتنا وقيمنا."
+    },
+    "team": {
+      "title": "فريق التنفيذ لدى EICC",
+      "roles": {
+        "engineers": "مهندسون",
+        "cadDesigners": "مصممو CAD",
+        "supervisors": "مشرفون / مقاولون",
+        "leadMan": "Lead Man",
+        "skilledMechanics": "فنيون ميكانيك ماهرون",
+        "skilledElectricians": "فنيون كهرباء ماهرون",
+        "drivers": "سائقون"
+      }
+    },
+     "teamSection": {
+  "kicker": "04",
+  "titleEm": "فريقنا",
+  "title": "المتميز",
+  "membersTitle": "تعرّف على أعضاء الفريق"
+},
+    "partners": {
+      "title": "عمالة عبر شراكات",
+      "note": "نحتفظ بقاعدة بيانات لكوادر مجربة من أوروبا والهند وباكستان وبنغلاديش ونيبال والفلبين، ونضمن جاهزية نحو 50 عاملًا للتعبئة عند الحاجة.",
+      "roles": {
+        "skilled": "عمالة ماهرة (Skilled)",
+        "semiSkilled": "عمالة نصف ماهرة (Semi-skilled)"
+      }
+    },
+    "clients": {
+      "title": "عملاء رئيسيون",
+      "items": {
+        "alKhateeb": "Al Khateeb United Co.",
+        "wiConnect": "Wi Connect",
+        "saudico": "Saudi Constructioneers Est. (Saudico)",
+        "newLook": "New Look for Electrical & Electronics",
+        "ehabHana": "Ehab Hana Contracting Co."
+      }
+    },
+    "designPartners": {
+      "title": "شركاء التصميم",
+      "items": {
+        "rayBasheer": "Ray Basheer & Associate – Australia",
+        "riyadhShaaban": "Riyadh Shaaban Associate – Jordan",
+        "pierreDammous": "Pierre Dammous & Partners – Lebanon",
+        "ahb": "AHB – KSA",
+        "shinjin": "Shinjin Precision – Korea",
+        "michaelAbdullah": "Dr. Michael Abdullah Associate – Egypt",
+        "aecSoft": "AEC Soft – China"
+      }
+    },
+    "contractTypes": {
+      "title": "صيغ التعاقد المتاحة",
+      "items": {
+        "lumpSum": "Lump Sum",
+        "negotiated": "Negotiated (with incentives)",
+        "costPlus": "Cost Plus",
+        "reimbursable": "Reimbursable + Fee",
+        "unitPrice": "Unit Price"
+      }
+    }
+  },
+  "vmv": {
+    "kicker": "02 · رؤيتنا · مهمتنا · قيمنا",
+    "titlePrefix": "نقود",
+    "titleEm": "بالتزام وابتكار",
+    "vision": {
+      "tag": "VISION",
+      "title": "رؤيتنا",
+      "body": "أن نكون الخيار الأول في المملكة العربية السعودية في مجال المقاولات العامة من خلال التميز في الجودة والالتزام، والمساهمة في تطوير البنية التحتية برؤية مستدامة."
+    },
+    "mission": {
+      "tag": "MISSION",
+      "title": "رسالتنا",
+      "body": "تقديم خدمات مقاولات عالية الجودة تشمل الأعمال المدنية والمعمارية والميكانيكية والكهربائية، مع الالتزام الصارم بالمواصفات الفنية والجداول الزمنية، وبناء علاقات طويلة الأمد مع عملائنا مبنية على الثقة والمصداقية."
+    },
+    "values": {
+      "tag": "VALUES",
+      "title": "قيمنا",
+      "body": "نلتزم بمجموعة من القيم التي تحكم عملنا وعلاقتنا مع عملائنا وشركائنا.",
+      "chips": {
+        "professionalism": "الاحترافية",
+        "transparency": "الشفافية",
+        "innovation": "الابتكار",
+        "safety": "السلامة",
+        "sustainability": "الاستدامة"
+      },
+      "items": {
+        "professionalism": { "title": "الاحترافية", "desc": "نلتزم بأعلى معايير الجودة والدقة في التنفيذ." },
+        "transparency":    { "title": "الشفافية",   "desc": "نؤمن بأهمية الوضوح والصراحة في التعامل مع عملائنا وشركائنا." },
+        "innovation":      { "title": "الابتكار",   "desc": "نبحث دائمًا عن الحلول الذكية لتحسين الأداء والكفاءة." },
+        "safety":          { "title": "السلامة",    "desc": "نضع سلامة فرقنا والموقع في مقدمة أولوياتنا في كل مشروع." },
+        "sustainability":  { "title": "الاستدامة",  "desc": "نسعى لتنفيذ مشاريع تحترم البيئة وتخدم الأجيال القادمة." }
+      }
+    }
+  },
+  "servicesSection": {
+    "kicker": "03 · خدماتنا",
+    "title": "حلول",
+    "titleEm": "متكاملة",
+    "titleSuffix": "لكل المشاريع",
+    "desc": "من الأعمال المدنية إلى الكهروميكانيك، غرف نظيفة، طاقة شمسية، وأنظمة إدارة مباني.",
+    "buttonLabel": "عرض كل الخدمات",
+    "items": {
+      "civil":         { "title": "المقاولات المدنية والمعمارية",         "desc": "تنفيذ مشاريع البناء المدنية والمعمارية تسليم مفتاح." },
+      "industrial":    { "title": "الإنشاءات المتخصصة",                   "desc": "المنشآت الصناعية والهياكل الفولاذية." },
+      "fuel":          { "title": "محطات الوقود ومراكز البيانات",          "desc": "تصميم وتنفيذ محطات الوقود ومراكز البيانات." },
+      "mep":           { "title": "الأعمال الكهروميكانيكية",               "desc": "تنفيذ كامل لأعمال MEP باستشارات فنية متخصصة." },
+      "fitout":        { "title": "أعمال التشطيبات الداخلية (Fit-out)",    "desc": "تصميم وتنفيذ مكاتب، عيادات، محلات، ومطاعم." },
+      "carpentry":     { "title": "أعمال النجارة والديكور",                "desc": "أبواب خشبية، مطابخ، خزائن، وأعمال ديكورية." },
+      "cleanrooms":    { "title": "الغرف النظيفة والعزل والعمليات",        "desc": "تصميم وتنفيذ Clean Rooms و Isolation و Operation Rooms." },
+      "ductwork":      { "title": "تصنيع مجاري الهواء والملحقات",          "desc": "تصنيع Sheet-metal ducts ومكوناتها." },
+      "metalwork":     { "title": "التصنيع المعدني والصوامع والخزانات",     "desc": "خزانات سوائل، صوامع، وأعمال معدنية متنوعة." },
+      "shading":       { "title": "الأبواب الديكورية والمظلات",             "desc": "أبواب معدنية، مساند مواسير، Grating، مظلات شمسية." },
+      "water":         { "title": "معالجة وتحلية المياه",                  "desc": "معالجة، تحلية صغيرة، ومعالجة الصرف." },
+      "cooling":       { "title": "غرف التبريد و TES",                     "desc": "توريد وتركيب غرف التبريد وأنظمة تخزين الطاقة الحرارية." },
+      "bms":           { "title": "أنظمة إدارة المباني (BMS)",             "desc": "تصميم وتوريد وتطبيق أنظمة BMS." },
+      "lowvoltage":    { "title": "أنظمة التيار الخفيف",                   "desc": "الهاتف، الداتا، الإعلان العام، الأمن، CCTV و CATV." },
+      "emergency":     { "title": "إضاءة الطوارئ والاحتياطي",             "desc": "توريد وتركيب أنظمة الإنارة الاحتياطية والطارئة." },
+      "hvac":          { "title": "اختبار وتوازن HVAC",                    "desc": "Testing, commissioning, flushing, air/water balancing." },
+      "elevators":     { "title": "المصاعد",                               "desc": "توريد وتركيب مصاعد بجودة عالية." },
+      "solar":         { "title": "الطاقة الشمسية وترشيد الطاقة",          "desc": "حلول توفير الطاقة والطاقة الشمسية." },
+      "landscape":     { "title": "الري والتنسيق (Landscape)",             "desc": "تصميم وتنفيذ أنظمة الري والهاردسكيب والسوفتسكيب." }
+    }
+  },
+  "servicesPage": {
+  "hero": {
+    "tag": "خدماتنا",
+    "title": "مجالات عملنا",
+    "subtitle": "طيف واسع من الخدمات المتخصصة بجودة عالية على مستوى المملكة."
+  },
+  "services": {
+    "kicker": "01 · خدماتنا"
+  },
+  "lighting": {
+    "kicker": "03 · الإنارة",
+    "titlePrefix": "علامات",
+    "titleEm": "موثوقة لوحدات الإنارة",
+    "desc": "نورد وحدات الإنارة من مصنعين معتمدين ذوي سمعة عالمية."
+  }
+},
+  "sectorsSection": {
+    "kicker": "04 · مجالات العمل",
+    "title": "مجالات",
+    "titleEm": "العمل",
+    "desc": "نُنفّذ مشاريعنا في مختلف القطاعات — من الحكومي والصحي حتى الصناعي والتعليمي.",
+    "items": {
+      "gov":        "المباني الحكومية",
+      "office":     "المباني المكتبية",
+      "library":    "المكتبات",
+      "telecom":    "مقاسم الاتصالات",
+      "hospital":   "المستشفيات",
+      "mall":       "المراكز التجارية",
+      "residential":"المجمعات السكنية",
+      "power":      "محطات ومحولات الكهرباء",
+      "palace":     "القصور والفلل",
+      "hotel":      "الفنادق",
+      "fuel":       "محطات الوقود",
+      "military":   "المجمعات العسكرية",
+      "education":  "المرافق التعليمية",
+      "airport":    "المطارات",
+      "factory":    "المصانع",
+      "financial":  "المؤسسات المالية",
+      "mosque":     "المساجد",
+      "sports":     "المرافق الرياضية",
+      "industrial": "المرافق الصناعية",
+      "cleanroom":  "الغرف النظيفة والعزل"
+    }
+  },
+  "clientsSection": {
+    "kicker": "06 · شركاء النجاح",
+    "title": "مقاولونا",
+    "titleEm": "عملاؤنا"
+  },
+"certCard": {
+  "fields": {
+    "number": "الرقم",
+    "issue": "تاريخ الإصدار",
+    "expiry": "تاريخ الانتهاء",
+    "body": "الجهة المصدرة"
+  },
+  "viewCert": "عرض الشهادة"
+} , "certPreview": {
+    "kicker": "07 · الاعتمادات",
+    "titlePrefix": "شهادات",
+    "titleEm": "الجودة",
+    "titleSuffix": "والاعتمادات",
+    "desc": "نلتزم بأعلى المعايير الدولية في الجودة والسلامة والبيئة.",
+    "buttonLabel": "جميع الاعتمادات"
+  },
+  "certPage": {
+    "hero": {
+      "tag": "الاعتمادات",
+      "title": "الشهادات والاعتمادات",
+      "subtitle": "نلتزم بأعلى معايير الجودة والسلامة والبيئة، ومسجلون رسميًا في المملكة."
+    },
+    "iso": {
+      "kicker": "01 · شهادات ISO",
+      "titlePrefix": "شهادات",
+      "titleEm": "ISO",
+      "desc": "التزام مؤسسي بالجودة والسلامة والبيئة."
+    },
+    "accred": {
+      "kicker": "02 · الاعتمادات",
+      "titlePrefix": "الاعتمادات",
+      "titleEm": "الرسمية",
+      "desc": "السجل التجاري، الرقم الضريبي، وعضوية غرفة الرياض."
+    },
+    "standards": {
+      "kicker": "03 · المعايير",
+      "titlePrefix": "المعايير التي",
+      "titleEm": "نلتزم بها",
+      "desc": "سياسة السلامة لدينا تلبي المعايير المطلوبة من قبل كبار المشغلين والهيئات."
+    }
+  },
+  "certifications": {
+    "items": {
+      "iso9001": {
+        "name": "ISO 9001:2015",
+        "subject": "نظام إدارة الجودة",
+        "scope": "General Contracting, Fit-out & Finishing Services",
+        "body": "Excellence Quality Assurance – UK",
+        "number": "AE250824QM41A",
+        "issue": "24-08-2025",
+        "expiry": "23-08-2028"
+      },
+      "iso45001": {
+        "name": "ISO 45001:2018",
+        "subject": "نظام إدارة الصحة والسلامة المهنية",
+        "scope": "General Contracting, Fit-out & Finishing Services",
+        "body": "Excellence Quality Assurance – UK",
+        "number": "AE250824OH41A",
+        "issue": "24-08-2025",
+        "expiry": "23-08-2028"
+      },
+      "iso14001": {
+        "name": "ISO 14001:2015",
+        "subject": "نظام الإدارة البيئية",
+        "scope": "General Contracting, Fit-out & Finishing Services",
+        "body": "Excellence Quality Assurance – UK",
+        "number": "AE250824EM41A",
+        "issue": "24-08-2025",
+        "expiry": "23-08-2028"
+      },
+      "cr": {
+        "name": "شهادة السجل التجاري",
+        "subject": "وزارة التجارة",
+        "scope": "الرقم الوطني 7043707723",
+        "body": "MC.gov.sa",
+        "number": "1009188241",
+        "issue": "30/01/2025",
+        "expiry": "—"
+      },
+      "vat": {
+        "name": "شهادة تسجيل ضريبة القيمة المضافة",
+        "subject": "هيئة الزكاة والضريبة والجمارك",
+        "scope": "الفترة الضريبية: ربع سنوي",
+        "body": "ZATCA",
+        "number": "312831418100003",
+        "issue": "19/02/2025",
+        "expiry": "—"
+      },
+      "chamber": {
+        "name": "عضوية غرفة الرياض التجارية",
+        "subject": "الدرجة السادسة",
+        "scope": "شركة العماد المتكاملة للمقاولات",
+        "body": "Riyadh Chamber",
+        "number": "1094788",
+        "issue": "30/01/2025",
+        "expiry": "19/01/2026"
+      }
+    }
+    
+  }
+ , "projectsPage": {
+  "hero": {
+    "tag": "مشاريعنا",
+    "title": "أحدث مشاريعنا",
+    "subtitle": "مشاريع نفتخر بتنفيذها بالجودة والاحترافية العالية."
+  },
+  "filters": {
+    "all": "الكل",
+    "ongoing": "قيد التنفيذ",
+    "completed": "منجز"
+  }
+},
+ 
+"projectCard": {
+  "client": "العميل",
+  "viewProject": "عرض المشروع"
+},"projects": {
+  "status": {
+    "ongoing": "قيد التنفيذ",
+    "completed": "منجز"
+  },
+  "items": {
+    "amazon": {
+      "title": "AMAZON – RUH5 & JED3 SSD Warehouse Fit-out",
+      "client": "Afaq Q Tech General Trading (Amazon)",
+      "consultant": "Arab Sustainable Architecture / TTW",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "الرياض وجدة",
+      "duration": "6 أسابيع",
+      "value": "570,620 ر.س",
+      "date": "يونيو 2025",
+      "desc": "أعمال تشطيبات و MEP، تعديلات كهربائية، ترقية أنظمة إلكترونية وأمنية، CCTV، Access Control، أنظمة داتا و Wi-Fi وإنارة."
+    },
+    "mediserv": {
+      "title": "MEDISERV Jeddah Warehouse",
+      "client": "Medical Supplies & Service Co. (MEDISERV)",
+      "consultant": "الجرافي للاستشارات الهندسية",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "جدة",
+      "duration": "30 أسبوعًا",
+      "value": "4,760,000 ر.س",
+      "date": "مارس 2025",
+      "desc": "أعمال مدنية لمنطقة مكاتب 500م² تشمل الحفر والردم والخرسانات والبلوك والتشطيبات وأعمال MEP والهاردسكيب."
+    },
+    "rawodah": {
+      "title": "Rawodah Fuel Station \"TOTAL\"",
+      "client": "Tashilat Marketing Co. (TMC)",
+      "consultant": "دار الهندسة",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "الرياض",
+      "duration": "35 أسبوعًا",
+      "value": "1,527,000 ر.س",
+      "date": "ديسمبر 2021",
+      "desc": "أعمال معمارية ومدنية و MEP، خزانات وقود تحت أرضية، شبكة أنابيب الوقود، أنظمة كشف التسرب، والهاردسكيب."
+    },
+    "petro2000": {
+      "title": "Petro 2000 Fuel Station \"ARAMCO\"",
+      "client": "Tashilat Marketing Co. (TMC)",
+      "consultant": "دار الهندسة",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "الرياض",
+      "duration": "35 أسبوعًا",
+      "value": "2,850,000 ر.س",
+      "date": "مارس 2022",
+      "desc": "أعمال معمارية ومدنية و MEP لمحطة أرامكو، خزانات وقود، شبكات، وأنظمة الكشف."
+    },
+    "ibnhaytham": {
+      "title": "IBN HAYTHAM Fuel Station \"ARAMCO\"",
+      "client": "Tashilat Marketing Co. (TMC)",
+      "consultant": "Tubaila Team Work (TTW)",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "الرياض – حي النهضة",
+      "duration": "35 أسبوعًا",
+      "value": "1,850,500 ر.س",
+      "date": "مارس 2025",
+      "desc": "أعمال معمارية ومدنية و MEP كاملة لمحطة أرامكو مع خزانات وقود وأنظمة تشغيل."
+    },
+    "rita": {
+      "title": "Royal Institute of Traditional Art (RITA)",
+      "client": "وزارة الثقافة (MOC)",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "الرياض",
+      "duration": "26 أسبوعًا",
+      "value": "6,500,000 ر.س",
+      "date": "يوليو 2020",
+      "desc": "تصميم وتنفيذ أعمال معمارية ومدنية و MEP، إطفاء الحريق، الداتا، الصوتيات، الري، والتنسيق."
+    },
+    "mol": {
+      "title": "وزارة العمل – برج غرناطة أوسيس A1",
+      "client": "وزارة العمل (MOL)",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "الرياض",
+      "duration": "45 يومًا",
+      "value": "8,500,000 ر.س",
+      "date": "يونيو 2019",
+      "desc": "تصميم وتنفيذ MEP، أنظمة الإطفاء والداتا، نظام الاجتماعات، الإعلان العام، الأمن، وتعديل شبكة المياه المبردة و FCU."
+    },
+    "stc": {
+      "title": "معارض STC و TANGO",
+      "client": "STC – Sale Advance Co.",
+      "contractor": "Al Khateeb United Trading & Contracting",
+      "location": "على مستوى المملكة",
+      "duration": "60 أسبوعًا",
+      "value": "6,340,467 ر.س",
+      "date": "مارس 2018",
+      "desc": "تصميم وتنفيذ أعمال Fit-out، قواطع جافة وزجاجية، أسقف، أرضيات مرتفعة، باركيه، سجاد، أبواب، تكسيات خشبية، MEP، إطفاء، داتا، وأثاث."
+    }
+  }
+},"company": {
+  "name": "شركة العماد المتكاملة للمقاولات",
+  "founded": 2025,
+  "founder": "المهندس / عماد إسكندر سعد",
+  "founderExp": "خبرة تزيد عن 30 عامًا في قطاع الإنشاءات"
+},
+"heroSection": {
+  "badge": "شركة سعودية معتمدة — تأسست {{founded}}",
+  "description": "حلول متكاملة في المقاولات المدنية، التشطيبات، والأعمال الكهروميكانيكية — بقيادة {{founder}} و{{founderExp}}.",
+  "viewProjects": "استعرض مشاريعنا",
+  "requestQuote": "طلب عرض سعر"
+},"errorPage": {
+  "variants": {
+    "net": {
+      "code": "خطأ في الشبكة",
+      "title": "تعذّر تحميل البيانات",
+      "desc": "يبدو أن الاتصال بالإنترنت غير مستقر أو أن الخادم غير متاح حالياً",
+      "what": "فشل الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم حاول مجدداً، أو تواصل مع فريق الدعم إذا استمرت المشكلة.",
+      "btnLabel": "إعادة المحاولة"
+    },
+    "auth": {
+      "code": "401 — غير مصرّح",
+      "title": "الوصول مرفوض",
+      "desc": "ليس لديك صلاحية الدخول إلى هذا المحتوى. يرجى تسجيل الدخول أولاً",
+      "what": "انتهت جلستك أو لا تمتلك الصلاحية اللازمة. قم بتسجيل الدخول مجدداً وحاول من جديد.",
+      "btnLabel": "تسجيل الدخول"
+    },
+    "gone": {
+      "code": "404 — غير موجود",
+      "title": "الصفحة غير موجودة",
+      "desc": "ربما تم نقل هذا المحتوى أو حذفه أو أن الرابط غير صحيح",
+      "what": "تعذّر العثور على الصفحة التي تبحث عنها. يمكنك العودة للرئيسية أو التواصل معنا إذا تأكدت أن الرابط صحيح.",
+      "btnLabel": "العودة للرئيسية"
+    },
+    "srv": {
+      "code": "500 — خطأ خادم",
+      "title": "مشكلة في الخادم",
+      "desc": "حدث خطأ داخلي في الخادم. فريقنا يعمل على حله في أقرب وقت",
+      "what": "نأسف للإزعاج. حدث خطأ غير متوقع من طرفنا وليس من طرفك. يمكنك المحاولة لاحقاً أو التواصل مع الدعم.",
+      "btnLabel": "حاول لاحقاً"
+    }
+  },
+  "whatHappened": "ماذا حدث؟",
+  "home": "الرئيسية",
+  "needHelp": "هل تحتاج مساعدة؟",
+  "contactSupport": "تواصل مع الدعم ←"
+},"sectionError": {
+  "variants": {
+    "network": {
+      "title": "تعذّر تحميل هذا القسم",
+      "desc": "فشل الاتصال بالخادم. تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
+      "retryLabel": "إعادة المحاولة",
+      "skipLabel": "تخطّ القسم"
+    },
+    "auth": {
+      "title": "لا تملك صلاحية لعرض هذا القسم",
+      "desc": "هذا المحتوى مقيّد. يرجى تسجيل الدخول للاطلاع على التفاصيل.",
+      "retryLabel": "تسجيل الدخول",
+      "skipLabel": "تخطّ القسم"
+    },
+    "server": {
+      "title": "خطأ في الخادم",
+      "desc": "حدث خطأ داخلي. فريقنا يعمل على الحل. يمكنك المحاولة مجدداً لاحقاً.",
+      "retryLabel": "إعادة المحاولة",
+      "skipLabel": "إخفاء القسم"
+    },
+    "empty": {
+      "title": "لا توجد بيانات لعرضها",
+      "desc": "هذا القسم لا يحتوي على محتوى بعد. ستظهر البيانات هنا بمجرد توفّرها.",
+      "retryLabel": "تحديث",
+      "skipLabel": "إخفاء القسم"
+    }
+  }
+},"company": {
+  "name": "شركة العماد المتكاملة للمقاولات",
+  "email": "eicc@eicc-sa.com",
+  "phones": ["+966 56 206 5880", "011 291 4335"],
+  "address": {
+    "line1": "مبنى سوبر أوفيس – الدور الثالث – مكتب رقم 2",
+    "line2": "حي الملك عبدالعزيز، الرياض RHAB 7783"
+  }
+},
+"contactPage": {
+  "meta": {
+    "title": "تواصل معنا | EICC",
+    "description": "تواصل مع {{company}} — الرياض، المملكة العربية السعودية.",
+    "ogTitle": "تواصل معنا — EICC",
+    "ogDescription": "الرياض، حي الملك عبدالعزيز، مبنى سوبر أوفيس."
+  },
+  "hero": {
+    "tag": "تواصل معنا",
+    "title": "نحن هنا لخدمتك",
+    "subtitle": "فريقنا جاهز لتقديم استشارة مجانية أو عرض سعر مخصص لمشروعك."
+  },
+  "intro": {
+    "tag": "تواصل معنا",
+    "title": "دعنا نبدأ الحديث",
+    "desc": "فريقنا جاهز للرد على استفساراتك خلال ساعات العمل الرسمية."
+  },
+  "info": {
+    "address": "عنوان المكتب",
+    "phone": "أرقام الاتصال",
+    "email": "البريد الإلكتروني",
+    "hours": "أوقات العمل",
+    "hoursValue": "الأحد – الخميس · 8:00 ص – 5:00 م"
+  },
+  "form": {
+    "title": "أرسل لنا رسالة",
+    "name": "الاسم الكامل",
+    "phone": "رقم الجوال",
+    "email": "البريد الإلكتروني",
+    "subject": "موضوع الرسالة",
+    "details": "تفاصيل المشروع",
+    "submit": "إرسال الرسالة",
+    "success": "تم استلام رسالتك — سنتواصل معك قريبًا."
+  },
+  "map": {
+    "title": "موقعنا على الخريطة"
+  }
+}
+,
+    "features": {
+      "list": {
+        "01": {
+          "title": "خبرة تتجاوز 30 عاماً",
+          "desc": "قيادة هندسية راسخة نفّذت عشرات المشاريع الكبرى في القطاعين الحكومي والخاص بالمملكة."
+        },
+        "02": {
+          "title": "اعتمادات ISO دولية",
+          "desc": "أنظمة جودة وسلامة وبيئة معتمدة دولياً تضمن تنفيذاً مطابقاً لأعلى المعايير الفنية."
+        },
+        "03": {
+          "title": "التزام بالجداول الزمنية",
+          "desc": "فريق تنفيذ ومتابعة مباشر يضمن تسليم كل مرحلة بالوقت المحدد ودون تنازل عن الجودة."
+        }
+      }
+    }
+
+    ,
+  "projectsSection": {
+    "num": "05 · أعمالنا",
+    "titlePrefix": "مشاريع",
+    "titleHighlight": "نفتخر بها",
+    "desc": "نخبة من مشاريعنا المنجزة والحالية مع كبار العملاء في المملكة.",
+    "buttonLabel": "جميع المشاريع"
+  }, 
+  "callToAction": {
+    "title": "تواصل معنا الآن",
+    "desc": "نحن هنا لمساعدتك في تحقيق مشروعك التالي بأعلى معايير الجودة والاحترافية. تواصل معنا اليوم للحصول على استشارة مجانية.",
+    "buttonLabel": "تواصل معنا"
+  }
+    }

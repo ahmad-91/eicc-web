@@ -1,0 +1,3 @@
+/* ── SectionError animations — أضفها في index.css ── */
+@keyframes zhaSecPop    { from { transform: scale(.6);  opacity: 0 } to { transform: scale(1);   opacity: 1 } }
+@keyframes zhaSecFadeUp { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
