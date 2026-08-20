@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Edit3, Trash2, X } from "lucide-react";
+import { FaHandshake, FaSearch } from "react-icons/fa";
 import { fetchClients, createClient, updateClient, deleteClient, selectClients } from "../../../store/clientsSlice";
 import SectionBanner from "../SectionBanner";
 import ConfirmDeleteDialog from "../dialogs/ConfirmDeleteDialog";
 import ImagePicker from "../pickers/ImagePicker";
-import { isServerUrl, uploadLocalUrl } from "../utils/fileHandling";
-import { deleteFile } from "../../../api/siteApi";
+import { uploadLocalUrl } from "../utils/fileHandling";
 
 function ClientRow({ client, index, editing, onEdit, onCancel, onChange, onImageChange, onRequestDelete, checked, onCheck, onCommit }) {
   const ar = client.translations?.ar?.name || "";
@@ -111,8 +111,8 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
   const [bulkDeleting, setBulkDeleting] = useState(false);
   const [confirmBulk, setConfirmBulk] = useState(false);
 
-  // صور سيرفر قديمة يجب حذفها من التخزين بعد نجاح الحفظ (متل heroPendingDeletes)
-  const pendingDeletes = useRef([]);
+  // ملاحظة: ما عاد فينا نبعت حذف يدوي لصور السيرفر القديمة (استبدال/حذف عميل)
+  // لأنو الباك اند صار يتكفّل بحذف الصورة القديمة تلقائيًا، متل ما صار بالـ Hero.
 
   const itemsRef = useRef(items); itemsRef.current = items;
   const valuesRef = useRef(values); valuesRef.current = values;
@@ -157,11 +157,6 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
     const ids = Array.from(selectedIds);
     try {
       for (const id of ids) {
-        // نحذف صورة السيرفر تبع العميل قبل حذف السجل نفسه
-        const c = itemsRef.current.find((x) => x.id === id);
-        if (c?.image && isServerUrl(c.image)) {
-          await deleteFile(c.image).catch(console.error);
-        }
         await dispatch(deleteClient(id)).unwrap();
       }
       await dispatch(fetchClients());
@@ -210,14 +205,6 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
   // ImagePicker بيرجع url (server url أو blob url) أو "" عند الحذف
   const handleImageChange = useCallback((c, url) => {
     const k = keyOf(c);
-
-    // إذا كانت الصورة الحالية (قبل التعديل) مرفوعة على السيرفر، وعم نستبدلها أو نحذفها
-    // نسجّلها كمرشحة للحذف بعد نجاح الحفظ
-    const currentImage = imagesRef.current[k] !== undefined ? imagesRef.current[k] : c.image;
-    if (isServerUrl(currentImage) && currentImage !== url) {
-      pendingDeletes.current.push(currentImage);
-    }
-
     setImages((im) => ({ ...im, [k]: url || null }));
     // نضمن وجود سطر بـ values حتى يعتبر hasChanges = true ويظهر زر الحفظ
     ensureValue(c);
@@ -250,9 +237,6 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
     if (!confirmItem) return;
     setDeleting(true);
     try {
-      if (confirmItem.image && isServerUrl(confirmItem.image)) {
-        await deleteFile(confirmItem.image).catch(console.error);
-      }
       await dispatch(deleteClient(confirmItem.id)).unwrap();
       setConfirmItem(null);
       onToast?.("✅ تم حذف العميل");
@@ -271,14 +255,12 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
     onStateChange?.((prev) => ({ ...prev, saving: true, error: false }));
     setSaving(true);
     try {
-      const finalUrls = new Set();
-
       for (const k of keys) {
         const val = valuesRef.current[k];
         if (!val) continue;
         const trimmedAr = val.ar.trim();
         const trimmedEn = val.en.trim();
-         const existing = itemsRef.current.find((c) => String(c.id) === k);
+        const existing = itemsRef.current.find((c) => String(c.id) === k);
         const draft = draftsRef.current.find((c) => c._draftId === k);
 
         const hasImageChange = Object.prototype.hasOwnProperty.call(imagesRef.current, k);
@@ -288,7 +270,6 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
         if (hasImageChange && imageValue) {
           imageValue = await uploadLocalUrl(imageValue);
         }
-        if (imageValue) finalUrls.add(imageValue);
 
         const payload = {
           sort_order: existing?.sort_order ?? draft?.sort_order ?? 0,
@@ -300,11 +281,7 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
         else if (draft) await dispatch(createClient(payload)).unwrap();
       }
 
-      // نظّفي أي صور سيرفر قديمة استُبدلت أو حُذفت ولم تعد مستخدمة
-      const toDelete = pendingDeletes.current.filter((u) => !finalUrls.has(u));
-      if (toDelete.length) await Promise.all(toDelete.map((u) => deleteFile(u).catch(console.error)));
-      pendingDeletes.current = [];
-
+      // ما عاد في داعي نحذف صور سيرفر قديمة يدويًا من هون — الباك اند بيتكفّل فيها
       setDrafts([]);
       setEditingKeys(new Set());
       setValues({});
@@ -331,7 +308,6 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
       hasChanges, saving, saved: false, error: false,
       onSave: handleSaveAll,
       onCancel: () => {
-        pendingDeletes.current = [];
         setEditingKeys(new Set());
         setValues({});
         setImages({});
@@ -378,7 +354,7 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
     <>
       <SectionBanner
         variant="clients"
-        icon="🤝"
+        icon={<FaHandshake />}
         title="العملاء"
         desc="أدر قائمة العملاء الذين تتعاون معهم الشركة"
         label="قسم العملاء"
@@ -387,13 +363,13 @@ export default function ClientsEditor({ onBarChange, onToast, onHeroBarChange, o
       <div className="ct-wrapper">
         {[...drafts, ...items].length === 0 ? (
           <div className="ct-empty-state">
-            <span className="ct-empty-state__icon">🤝</span>
+            <span className="ct-empty-state__icon"><FaHandshake size={36} /></span>
             <p className="ct-empty-state__text">لا يوجد عملاء حتى الآن</p>
             <p className="ct-empty-state__hint">اضغط «إضافة عميل جديد» لإضافة أول عميل</p>
           </div>
         ) : allCards.length === 0 ? (
           <div className="ct-empty-state">
-            <span className="ct-empty-state__icon">🔍</span>
+            <span className="ct-empty-state__icon"><FaSearch size={36} /></span>
             <p className="ct-empty-state__text">لا توجد نتائج مطابقة</p>
             <p className="ct-empty-state__hint">جرّب كلمة بحث مختلفة</p>
           </div>

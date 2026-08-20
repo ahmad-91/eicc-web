@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Edit3, Trash2, X } from "lucide-react";
+import { FaHardHat, FaSearch } from "react-icons/fa";
 import { fetchContractors, createContractor, updateContractor, deleteContractor, selectContractors } from "../../../store/contractorsSlice";
 import SectionBanner from "../SectionBanner";
 import ConfirmDeleteDialog from "../dialogs/ConfirmDeleteDialog";
 import ImagePicker from "../pickers/ImagePicker";
-import { isServerUrl, uploadLocalUrl } from "../utils/fileHandling";
-import { deleteFile } from "../../../api/siteApi";
+import { uploadLocalUrl } from "../utils/fileHandling";
 
 function ContractorRow({ contractor, index, editing, onEdit, onCancel, onChange, onImageChange, onRequestDelete, checked, onCheck, onCommit }) {
   const ar = contractor.translations?.ar?.name || "";
@@ -113,8 +113,8 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
   const [bulkDeleting, setBulkDeleting] = useState(false);
   const [confirmBulk, setConfirmBulk] = useState(false);
 
-  // صور سيرفر قديمة يجب حذفها من التخزين بعد نجاح الحفظ
-  const pendingDeletes = useRef([]);
+  // ملاحظة: ما عاد فينا نبعت حذف يدوي لصور السيرفر القديمة (استبدال/حذف مقاول)
+  // لأنو الباك اند صار يتكفّل بحذف الصورة القديمة تلقائيًا، متل ما صار بالـ Hero والعملاء.
 
   const itemsRef = useRef(items); itemsRef.current = items;
   const valuesRef = useRef(values); valuesRef.current = values;
@@ -159,11 +159,6 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
     const ids = Array.from(selectedIds);
     try {
       for (const id of ids) {
-        // نحذف صورة السيرفر تبع المقاول قبل حذف السجل نفسه
-        const c = itemsRef.current.find((x) => x.id === id);
-        if (c?.image && isServerUrl(c.image)) {
-          await deleteFile(c.image).catch(console.error);
-        }
         await dispatch(deleteContractor(id)).unwrap();
       }
       await dispatch(fetchContractors());
@@ -211,10 +206,6 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
   // ImagePicker بيرجع url (server url أو blob url) أو "" عند الحذف
   const handleImageChange = useCallback((c, url) => {
     const k = keyOf(c);
-    const currentImage = imagesRef.current[k] !== undefined ? imagesRef.current[k] : c.image;
-    if (isServerUrl(currentImage) && currentImage !== url) {
-      pendingDeletes.current.push(currentImage);
-    }
     setImages((im) => ({ ...im, [k]: url || null }));
     ensureValue(c);
   }, [ensureValue]);
@@ -246,9 +237,6 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
     if (!confirmItem) return;
     setDeleting(true);
     try {
-      if (confirmItem.image && isServerUrl(confirmItem.image)) {
-        await deleteFile(confirmItem.image).catch(console.error);
-      }
       await dispatch(deleteContractor(confirmItem.id)).unwrap();
       setConfirmItem(null);
       onToast?.("✅ تم حذف المقاول");
@@ -268,14 +256,12 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
     onStateChange?.((prev) => ({ ...prev, saving: true, error: false }));
     setSaving(true);
     try {
-      const finalUrls = new Set();
-
       for (const k of keys) {
         const val = valuesRef.current[k];
         if (!val) continue;
         const trimmedAr = val.ar.trim();
         const trimmedEn = val.en.trim();
-         const existing = itemsRef.current.find((c) => String(c.id) === k);
+        const existing = itemsRef.current.find((c) => String(c.id) === k);
         const draft = draftsRef.current.find((c) => c._draftId === k);
 
         const hasImageChange = Object.prototype.hasOwnProperty.call(imagesRef.current, k);
@@ -285,7 +271,6 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
         if (hasImageChange && imageValue) {
           imageValue = await uploadLocalUrl(imageValue);
         }
-        if (imageValue) finalUrls.add(imageValue);
 
         const payload = {
           sort_order: existing?.sort_order ?? draft?.sort_order ?? 0,
@@ -297,11 +282,7 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
         else if (draft) await dispatch(createContractor(payload)).unwrap();
       }
 
-      // نظّفي أي صور سيرفر قديمة استُبدلت أو حُذفت ولم تعد مستخدمة
-      const toDelete = pendingDeletes.current.filter((u) => !finalUrls.has(u));
-      if (toDelete.length) await Promise.all(toDelete.map((u) => deleteFile(u).catch(console.error)));
-      pendingDeletes.current = [];
-
+      // ما عاد في داعي نحذف صور سيرفر قديمة يدويًا من هون — الباك اند بيتكفّل فيها
       setDrafts([]);
       setEditingKeys(new Set());
       setValues({}); // بعد الحفظ الناجح فقط
@@ -328,7 +309,6 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
       hasChanges, saving, saved: false, error: false,
       onSave: handleSaveAll,
       onCancel: () => {
-        pendingDeletes.current = [];
         setEditingKeys(new Set());
         setValues({});
         setImages({});
@@ -374,7 +354,7 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
     <>
       <SectionBanner
         variant="contractors"
-        icon="🏗️"
+        icon={<FaHardHat />}
         title="المقاولون"
         desc="أدر قائمة المقاولين الذين تتعاون معهم الشركة"
         label="قسم المقاولين"
@@ -383,13 +363,13 @@ export default function ContractorsEditor({ onBarChange, onToast, onStateChange,
       <div className="ct-wrapper">
         {[...drafts, ...items].length === 0 ? (
           <div className="ct-empty-state">
-            <span className="ct-empty-state__icon">🏗️</span>
+            <span className="ct-empty-state__icon"><FaHardHat size={36} /></span>
             <p className="ct-empty-state__text">لا يوجد مقاولون حتى الآن</p>
             <p className="ct-empty-state__hint">اضغط «إضافة مقاول جديد» لإضافة أول مقاول</p>
           </div>
         ) : allCards.length === 0 ? (
           <div className="ct-empty-state">
-            <span className="ct-empty-state__icon">🔍</span>
+            <span className="ct-empty-state__icon"><FaSearch size={36} /></span>
             <p className="ct-empty-state__text">لا توجد نتائج مطابقة</p>
             <p className="ct-empty-state__hint">جرّب كلمة بحث مختلفة</p>
           </div>

@@ -1056,3 +1056,46 @@
 .social-icon-link:hover {
    background-color: var(--brand-color);
 }
+.social-fb:hover {
+  background: #1877f2;
+  color: #fff;
+}
+.social-ig:hover {
+  background: linear-gradient(
+    135deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888
+  );
+  color: #fff;
+}
+.social-wa:hover {
+  background: #25d366;
+  color: #fff;
+}
+.social-li:hover {
+  background: #0a66c2;
+  color: #fff;
+}
+.social-x:hover {
+  background: #000000;
+  color: #fff;
+}
+.social-tiktok:hover {
+  background: #000000;
+  color: #fff;
+}
+.social-snap:hover {
+  background: #fffc00;
+  color: #000;
+}
+.social-tg:hover {
+  background: #26a5e4;
+  color: #fff;
+}
+.social-yt:hover {
+  background: #ff0000;
+  color: #fff;
+}

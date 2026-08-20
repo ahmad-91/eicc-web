@@ -15,10 +15,14 @@ import {
   selectProjectsStatus,
 } from "store/projectsSlice";
 
-const FILTERS = ["all", "ongoing", "completed"];
+const FILTERS = [
+  { key: "all",       labelKey: "projectsPage.filters.all"       },
+  { key: "ongoing",   labelKey: "projectsPage.filters.ongoing"   },
+  { key: "completed", labelKey: "projectsPage.filters.completed" },
+];
 
 export default function ProjectsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
 
   const projects = useSelector(selectProjects);
@@ -32,10 +36,19 @@ export default function ProjectsPage() {
     if (status === "idle") dispatch(fetchProjects());
   }, [status, dispatch]);
 
+  // إعادة ضبط الفلتر عند تغيير اللغة (اختياري)
+  // useEffect(() => { setF("all"); }, [i18n.language]);
+
   const visible =
     f === "all"
       ? projects
-      : projects.filter((p) => p.status === f);
+      : projects.filter((p) => {
+          const pStatus =
+            p.translations?.ar?.status ??
+            p.translations?.en?.status ??
+            p.status ?? "";
+          return pStatus === f;
+        });
 
   return (
     <main>
@@ -46,22 +59,18 @@ export default function ProjectsPage() {
         subtitle={t("projectsPage.hero.subtitle")}
       />
 
-      <section className=" ">
-
+      <section>
         <AsyncWidget
           loading={loading}
           error={error}
           dataList={projects.length}
           skeleton={
             <>
-              {/* سكيلتون الفلاتر */}
               <div className="max-w-8xl mx-auto flex flex-wrap gap-3 justify-center mb-10">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <SkBlock key={i} w="90px" h="38px" rounded="100px" />
                 ))}
               </div>
-
-              {/* سكيلتون الشبكة */}
               <div className="max-w-8xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <ProjectCardSkeleton key={i} delay={i * 60} />
@@ -73,13 +82,13 @@ export default function ProjectsPage() {
         >
           {/* الفلاتر */}
           <div className="max-w-8xl mx-auto flex flex-wrap gap-3 justify-center mb-10">
-            {FILTERS.map((key) => (
+            {FILTERS.map(({ key, labelKey }) => (
               <button
                 key={key}
                 onClick={() => setF(key)}
                 className={`filter-pill ${f === key ? "active" : ""}`}
               >
-                {t(`projectsPage.filters.${key}`)}
+                {t(labelKey)}
               </button>
             ))}
           </div>
@@ -95,13 +104,12 @@ export default function ProjectsPage() {
             {visible.length === 0 && (
               <div className="col-span-full text-center py-16 text-slate-400 text-sm">
                 {f === "all"
-                  ? "لا توجد مشاريع حالياً"
-                  : "لا توجد مشاريع في هذه الحالة"}
+                  ? t("projectsPage.empty.all")
+                  : t("projectsPage.empty.filtered")}
               </div>
             )}
           </div>
         </AsyncWidget>
-
       </section>
     </main>
   );

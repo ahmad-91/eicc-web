@@ -454,8 +454,7 @@ export default function AdminLogin({ onLogin }) {
           <div className="zl-footer">
             للمدراء المعتمدين فقط
             <br />
-            <strong>ZHA Admin Panel</strong>
-          </div>
+           </div>
           <div className="zl-secure">
             <Lock size={12} />
             اتصال مشفر وآمن

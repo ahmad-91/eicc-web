@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useTheme } from "context/ThemeContext";
 import { LogoHeader } from "./logo";
 
@@ -14,6 +14,7 @@ const NAV_LINKS = [
 export default function Header() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { dark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,6 +24,9 @@ export default function Header() {
     const newLang = i18n.language === "ar" ? "en" : "ar";
     i18n.changeLanguage(newLang);
   };
+
+  const isActive = (path) =>
+    path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
 
   return (
     <>
@@ -44,7 +48,11 @@ export default function Header() {
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map(([path, , key]) => (
-            <button key={path} className="nav-link" onClick={() => navigate(path)}>
+            <button
+              key={path}
+              className={`nav-link ${isActive(path) ? "active" : ""}`}
+              onClick={() => navigate(path)}
+            >
               {t(`nav.${key}`)}
             </button>
           ))}
@@ -128,9 +136,10 @@ export default function Header() {
                 navigate(path);
                 setMobileOpen(false);
               }}
-              className="flex items-center gap-3 px-4 py-3 rounded-xl text-right font-semibold
-      text-slate-600 dark:text-slate-300
-      hover:bg-primary/5 dark:hover:bg-white/5"
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-right font-semibold
+                ${isActive(path)
+                  ? "bg-primary/10 text-primary dark:bg-white/10 dark:text-sky"
+                  : "text-slate-600 dark:text-slate-300 hover:bg-primary/5 dark:hover:bg-white/5"}`}
             >
               <i className={`fa-solid ${icon} w-5 text-primary dark:text-sky`} />
               {t(`nav.${key}`)}

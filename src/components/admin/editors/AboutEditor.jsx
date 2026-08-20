@@ -1,6 +1,5 @@
-import { useState, useEffect, useRef, useMemo, useCallback } from "react";
-import { createPortal } from "react-dom";
-import { Plus, Trash2 } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Trash2 } from "lucide-react";
 import * as HiIcons from "react-icons/hi2";
 import { LIMITS } from "../constants";
 import Card from "../forms/Card";
@@ -10,8 +9,16 @@ import ImagePicker from "../pickers/ImagePicker";
 import { IconPicker } from "../pickers/IconPicker";
 import { isServerUrl, uploadLocalUrl } from "../utils/fileHandling";
 import { deleteFile } from "../../../api/siteApi";
-
-const ALL_ICON_NAMES = Object.keys(HiIcons).filter((n) => n !== "default");
+import {
+  FaImage,
+  FaInfoCircle,
+  FaChartBar,
+  FaFileAlt,
+  FaEye,
+  FaBullhorn,
+  FaStar,
+  FaClipboardList,
+} from "react-icons/fa";
 
 export default function AboutEditor({
   data,
@@ -95,6 +102,7 @@ export default function AboutEditor({
     icons[i] = { ...icons[i], icon: iconName };
     set("value_icons", icons);
   };
+
   const addValueItem = () => {
     onChange({
       ...data,
@@ -106,6 +114,7 @@ export default function AboutEditor({
       },
     });
   };
+
   const removeValueItem = (i) => {
     onChange({
       ...data,
@@ -126,7 +135,6 @@ export default function AboutEditor({
     [onRemove]
   );
 
-  // ── منطق الحفظ الخاص بـ About بالكامل ──────────────────────────────
   const handleSave = useCallback(async () => {
     const featureTitles = (data.features || []).map((f) => f.title?.trim()).filter(Boolean);
     if (new Set(featureTitles).size !== featureTitles.length) {
@@ -221,7 +229,7 @@ export default function AboutEditor({
 
   return (
     <>
-      <Card title="صورة القسم" icon="🖼️">
+      <Card title="صورة القسم" icon={<FaImage style={{ color: "#fb8500" }} />}>
         <ImagePicker
           label="الصورة الرئيسية"
           value={data.images?.[0]}
@@ -235,7 +243,7 @@ export default function AboutEditor({
         />
       </Card>
 
-      <Card title="معلومات الشركة" icon="ℹ️" tabs={langTabs}>
+      <Card title="معلومات الشركة" icon={<FaInfoCircle style={{ color: "#00b4d8" }} />} tabs={langTabs}>
         <Field
           label={label("العنوان", "Title")}
           value={current.title || ""}
@@ -254,7 +262,7 @@ export default function AboutEditor({
         />
       </Card>
 
-      <Card title="الإحصائيات" icon="📊">
+      <Card title="الإحصائيات" icon={<FaChartBar style={{ color: "#06d6a0" }} />}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
           <Field
             label="سنوات الخبرة"
@@ -282,15 +290,15 @@ export default function AboutEditor({
           />
         </div>
       </Card>
-
-      <Card title="السجلات والاعتمادات" icon="📄">
-        <Field label="سجل تجاري" value={data.commercialRegister || ""} onChange={(v) => set("commercialRegister", v)} />
+      <Card title="السجلات والاعتمادات" icon={<FaFileAlt style={{ color: "#a8dadc" }} />}>
+       <div className="adm-grid-2">
+ <Field label="سجل تجاري" value={data.commercialRegister || ""} onChange={(v) => set("commercialRegister", v)} />
         <Field label="الرقم الضريبي" value={data.taxNumber || ""} onChange={(v) => set("taxNumber", v)} />
         <Field label="عضوية غرفة الرياض" value={data.riyadhMembership || ""} onChange={(v) => set("riyadhMembership", v)} />
         <Field label="شهادة ISO" value={data.isoCertificate || ""} onChange={(v) => set("isoCertificate", v)} />
-      </Card>
-
-      <Card title="الرؤية" icon="🔭" tabs={langTabs}>
+      </div>
+</Card>
+      <Card title="الرؤية" icon={<FaEye style={{ color: "#8ecae6" }} />} tabs={langTabs}>
         <TextArea
           label={label("الوصف", "Description")}
           value={currentVision.description || ""}
@@ -301,7 +309,7 @@ export default function AboutEditor({
         />
       </Card>
 
-      <Card title="الرسالة" icon="📢" tabs={langTabs}>
+      <Card title="الرسالة" icon={<FaBullhorn style={{ color: "#ffb703" }} />} tabs={langTabs}>
         <TextArea
           label={label("الوصف", "Description")}
           value={currentMission.description || ""}
@@ -312,7 +320,7 @@ export default function AboutEditor({
         />
       </Card>
 
-      <Card title="القيم" icon="⭐" tabs={langTabs}>
+      <Card title="القيم" icon={<FaStar style={{ color: "#f4a261" }} />} tabs={langTabs}>
         <TextArea
           label={label("الوصف", "Description")}
           value={currentValues.description || ""}
@@ -327,7 +335,9 @@ export default function AboutEditor({
         <div className="ct-table-container">
           <div className="ct-items-header border-bottom">
             <div className="ct-items-header-left">
-              <span className="ct-items-header-icon">📋</span>
+              <span className="ct-items-header-icon">
+                <FaClipboardList className="text-white" />
+              </span>
               <div className="ct-items-header-text">
                 <span className="ct-items-header-group">{label("عناصر القيم", "Value items")}</span>
               </div>

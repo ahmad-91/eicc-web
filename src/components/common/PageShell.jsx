@@ -1,34 +1,23 @@
 import React from "react";
 import { Icon } from "components/common/Icon";
 import { Link } from "react-router-dom";
+import i18n from "i18next"; // أو من الـ hook تبعك: const { i18n } = useTranslation();
 
-/**
- * PageHero
- *
- * Props:
- *   title       – heading text
- *   subtitle    – optional subheading
- *   tag         – optional pill badge above the title
- *   image       – optional hero background image
- *   crumb       – legacy: single string shown after الرئيسية
- *   breadcrumb  – array: [{ label, onClick? }, …]
- *                 • items WITH onClick  → clickable button (intermediate level)
- *                 • last item (no onClick) → highlighted current page
- */
 export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
+  const isRTL = i18n.language === "ar" || i18n.dir() === "rtl";
 
-  /* ── breadcrumb items after الرئيسية ── */
+  // بالـ RTL: البريدكرمب بيجي من اليمين (fade-right)
+  // بالـ LTR: بيجي من الشمال (fade-left)
+  const crumbDirection = isRTL ? "fade-right" : "fade-left";
+
   const renderCrumbs = () => {
-    // New array-based breadcrumb
     if (breadcrumb?.length) {
       return breadcrumb.map((item, i) => {
         const isLast = i === breadcrumb.length - 1;
         return (
           <React.Fragment key={i}>
             <span className="opacity-40 select-none">/</span>
-
             {item.onClick ? (
-              /* Intermediate level — clickable */
               <button
                 onClick={item.onClick}
                 className="text-white/80 hover:text-white transition-colors duration-200 cursor-pointer"
@@ -36,7 +25,6 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
                 {item.label}
               </button>
             ) : (
-              /* Current page — highlighted */
               <span className={`font-bold ${isLast ? "text-skylight" : "text-white/80"}`}>
                 {item.label}
               </span>
@@ -46,7 +34,6 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
       });
     }
 
-    // Legacy single crumb fallback
     return (
       <>
         <span className="opacity-40 select-none">/</span>
@@ -82,35 +69,54 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
       <div className="hero-light-sweep" aria-hidden />
 
       {/* Content */}
-      <div className="relative max-w-[1280px] mx-auto text-center">
+      <div className="relative max-w-[1280px] mx-auto flex flex-col items-center text-center">
+
         {tag && (
-          <span className="hero-fade inline-block px-4 py-1.5 rounded-full bg-white/15 text-skylight text-xs font-bold mb-5 ring-1 ring-skylight/40 backdrop-blur">
+          <span
+            className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-skylight text-xs font-bold mb-5 ring-1 ring-skylight/40 backdrop-blur"
+            data-aos="fade-down"
+            data-aos-duration="600"
+            data-aos-delay="0"
+            data-aos-offset="-500"
+            data-aos-once="true"
+          >
             {tag}
           </span>
         )}
 
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-          <span className="title-sweep" data-aos="zoom-in">
-            {title}
-          </span>
+        <h1
+          className="text-4xl md:text-6xl font-extrabold mb-4"
+          data-aos="zoom-in"
+          data-aos-duration="700"
+          data-aos-delay="150"
+          data-aos-offset="-500"
+          data-aos-once="true"
+        >
+          {title}
         </h1>
 
         {subtitle && (
           <p
-            className="hero-fade max-w-2xl mx-auto text-white/85 leading-loose"
-            style={{ animationDelay: ".25s" }}
+            className="max-w-2xl mx-auto text-white/85 leading-loose"
+            data-aos="fade-up"
+            data-aos-duration="600"
+            data-aos-delay="300"
+            data-aos-offset="-500"
+            data-aos-once="true"
           >
             {subtitle}
           </p>
         )}
 
-        {/* Breadcrumb nav */}
         <nav
-          className="crumb hero-fade mt-8 inline-flex mx-auto items-center gap-2 text-xs md:text-sm text-white/70 bg-white/10 backdrop-blur px-4 py-2 rounded-full ring-1 ring-white/20"
-          style={{ animationDelay: ".4s" }}
+          className="crumb mt-8 inline-flex items-center gap-2 text-xs md:text-sm text-white/70 bg-white/10 backdrop-blur px-4 py-2 rounded-full ring-1 ring-white/20"
+          data-aos={crumbDirection}
+          data-aos-duration="600"
+          data-aos-delay="450"
+          data-aos-offset="-500"
+          data-aos-once="true"
           aria-label="breadcrumbs"
         >
-          {/* Always starts with الرئيسية */}
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors duration-200"
@@ -118,7 +124,6 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
             <Icon name="work" size={14} />
             الرئيسية
           </Link>
-
           {renderCrumbs()}
         </nav>
       </div>

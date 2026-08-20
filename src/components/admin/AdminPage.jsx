@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import "css/admin.css";
-import { Copy, RefreshCw, Menu } from "lucide-react";
+import { Copy, RefreshCw, Menu, UserCircle } from "lucide-react";
 import { clearAuth, fetchAccount } from "store/authSlice";
 
 import { createContactModel } from "../../types/contact";
@@ -308,8 +308,7 @@ export default function ZHAAdmin() {
             <div><Logo /></div>
             <div className="adm-sidebar-logo-text">
               <p>لوحة التحكم</p>
-              <p>ZHA Admin Panel</p>
-            </div>
+             </div>
           </div>
 
           <div className="adm-nav">
@@ -327,7 +326,7 @@ export default function ZHAAdmin() {
                       onClick={() => toggleGroup(item.key)}
                       className={`adm-nav-item${isGroupActive ? " active" : ""}`}
                     >
-                      <span style={{ fontSize: 16, flexShrink: 0 }}>{item.emoji}</span>
+                      <item.icon size={16} style={{ flexShrink: 0, color: item.color }} />
                       <span style={{ flex: 1, textAlign: "right" }}>{item.label}</span>
                       {groupHasChanges && (
                         <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--amber)", flexShrink: 0 }} />
@@ -346,7 +345,7 @@ export default function ZHAAdmin() {
                               onClick={() => handleNavChange(child.key)}
                               className={`adm-nav-item adm-nav-item--sub${active === child.key ? " active" : ""}`}
                             >
-                              <span style={{ fontSize: 14, flexShrink: 0 }}>{child.emoji}</span>
+                              {child.icon && <child.icon size={14} style={{ flexShrink: 0, color: child.color }} />}
                               <span style={{ flex: 1, textAlign: "right" }}>{child.label}</span>
                               {childHasChanges && (
                                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--amber)", flexShrink: 0 }} />
@@ -365,8 +364,8 @@ export default function ZHAAdmin() {
                 <button key={item.key}
                   onClick={() => item.key === "logout" ? handleLogout() : handleNavChange(item.key)}
                   className={`adm-nav-item${active === item.key ? " active" : ""}`}
-                  style={item.key === "logout" ? { color: "rgba(239,68,68,0.7)" } : {}}>
-                  <span style={{ fontSize: 16, flexShrink: 0 }}>{item.emoji}</span>
+                >
+                  <item.icon size={16} style={{ flexShrink: 0, color: item.color }} />
                   <span style={{ flex: 1, textAlign: "right" }}>{item.label}</span>
                   {dotSections[item.key] && (
                     <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--amber)", flexShrink: 0 }} />
@@ -377,15 +376,7 @@ export default function ZHAAdmin() {
             })}
           </div>
 
-          <div className="adm-sidebar-footer">
-            <div className="adm-sidebar-tip">
-              <strong style={{ color: "var(--sky)" }}>ZHA Admin</strong><br />
-              كل بيانات الموقع من هنا
-            </div>
-            <button onClick={exportJson} className="adm-btn-secondary" style={{ width: "100%", marginTop: 6 }}>
-              <Copy size={14} /> نسخ JSON للتشخيص
-            </button>
-          </div>
+          
         </aside>
 
         {/* ── Main ── */}
@@ -402,7 +393,7 @@ export default function ZHAAdmin() {
                 <RefreshCw size={14} />
               </button>
               <div className="adm-user-badge sm:hidden md:block">
-                <span style={{ fontSize: 16, flexShrink: 0 }}>👤</span>
+                <UserCircle size={16} style={{ flexShrink: 0, color: "#3b82f6" }} />
                 <span className="adm-user-email">admin@zha.com</span>
               </div>
             </div>

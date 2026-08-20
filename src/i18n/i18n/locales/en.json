@@ -335,6 +335,7 @@
         "expiry": "19/01/2026"
       }
     }
+    
   },"projectsPage": {
   "hero": {
     "tag": "Projects",
@@ -345,6 +346,9 @@
     "all": "All",
     "ongoing": "Ongoing",
     "completed": "Completed"
+  },"empty": {
+    "all": "No projects yet",
+    "filtered": "No projects in this category"
   }
 },
 "projectCard": {

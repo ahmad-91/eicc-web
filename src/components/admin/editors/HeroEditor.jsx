@@ -5,6 +5,7 @@ import TextArea from "../forms/TextArea";
 import ImagePicker from "../pickers/ImagePicker";
 import { isServerUrl, uploadLocalUrl } from "../utils/fileHandling";
 import { deleteFile } from "../../../api/siteApi";
+import { FaImage, FaAlignLeft } from "react-icons/fa";
 
 export default function HeroEditor({
   data,
@@ -90,17 +91,17 @@ export default function HeroEditor({
 
   return (
     <>
-      <Card title="خلفية الواجهة الرئيسية" icon="🖼️">
+      <Card title="خلفية الواجهة الرئيسية" icon={<FaImage style={{ color: "#fb8500" }} />}>
         <ImagePicker
           label="صورة الخلفية"
           value={safeData.image}
           onChange={(v) => set("image", v)}
-          height={180}
           onRemove={handleRemove}
+          height={180}
         />
       </Card>
 
-      <Card title="العنوان والوصف" icon="📝" tabs={langTabs}>
+      <Card title="العنوان والوصف" icon={<FaAlignLeft style={{ color: "#00b4d8" }} />} tabs={langTabs}>
         <div className="adm-field">
           <label className="adm-label">{activeLang === "ar" ? "العنوان" : "Title"}</label>
           <input

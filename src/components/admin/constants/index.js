@@ -1,7 +1,16 @@
-// ─────────────────────────────────────────────────────────────────────────────
-//  CONSTANTS — LIMITS, IMAGE/VIDEO RULES, NAV, TITLES
-// ─────────────────────────────────────────────────────────────────────────────
-import { Home, Info, Users, Briefcase, UserRound, Phone, Star, LogOut, Award } from "lucide-react";
+import {
+  FaHome,
+  FaInfoCircle,
+  FaUsers,
+  FaBriefcase,
+  FaFolderOpen,
+  FaUserFriends,
+  FaUsersCog,
+  FaAward,
+  FaPhoneAlt,
+  FaSignOutAlt,
+  FaLock,
+} from "react-icons/fa";
 
 export const LIMITS = {
   heroDescription:        { min: 0, max: 210 },
@@ -19,6 +28,7 @@ export const LIMITS = {
   teamMembers:            { min: 1, max: 30 },
   certifications:         { min: 0, max: 20 },
 };
+
 export const IMAGE_RULES = {
   maxSizeMB:    2,
   maxSizeBytes: 2 * 1024 * 1024,
@@ -42,25 +52,40 @@ export const IMAGE_RULES_WITH_VIDEO = {
   hint:         IMAGE_RULES.hint + "، MP4",
 };
 
-export const NAV = [
-  { key: "hero",        label: "الواجهة الرئيسية", icon: Home,      emoji: "🏠" },
-  { key: "about",       label: "من نحن",            icon: Info,      emoji: "ℹ️" },
-  { key: "clients",     label: "العملاء",           icon: Users,     emoji: "🤝" },
-  { key: "contractors", label: "المقاولون",         icon: Briefcase, emoji: "🏗️" },
-  { key: "projects",    label: "المشاريع",          icon: Briefcase, emoji: "🏗️" },
- {
-  key: "team", label: "الفريق", icon: UserRound, emoji: "👥",
-  children: [
-    { key: "team_members", label: "الأعضاء",   emoji: "👤" },
-    { key: "team_groups",  label: "المجموعات", emoji: "🗂️" },
-  ],
-},
-  { key: "certifications", label: "الشهادات",       icon: Award,     emoji: "🏆" },
-  { key: "contact",     label: "التواصل",            icon: Phone,     emoji: "📞" },
-  { key: "account", label: "إعدادات الحساب", emoji: "🔒" },
+export const NAV_COLORS = {
+  hero: "#0284c7",
+  about: "#0e7490",
+  clients: "#7c3aed",
+  contractors: "#b45309",
+  projects: "#0f766e",
+  team: "#be185d",
+  teamMembers: "#be185d",
+  teamGroups: "#a21caf",
+  certifications: "#a16207",
+  contact: "#0284c7",
+  account: "#0284c7",
+  logout: "#b91c1c",
+};
 
-  { key: "logout", label: "تسجيل الخروج", icon: LogOut, emoji: "🚪" },
+export const NAV = [
+  { key: "hero",        label: "الواجهة الرئيسية", icon: FaHome,        color: NAV_COLORS.hero },
+  { key: "about",       label: "من نحن",            icon: FaInfoCircle,  color: NAV_COLORS.about },
+  { key: "clients",     label: "العملاء",           icon: FaUsers,       color: NAV_COLORS.clients },
+  { key: "contractors", label: "المقاولون",         icon: FaBriefcase,   color: NAV_COLORS.contractors },
+  { key: "projects",    label: "المشاريع",          icon: FaFolderOpen,  color: NAV_COLORS.projects },
+  {
+    key: "team", label: "الفريق", icon: FaUserFriends, color: NAV_COLORS.team,
+    children: [
+      { key: "team_members", label: "الأعضاء",   icon: FaUserFriends, color: NAV_COLORS.teamMembers },
+      { key: "team_groups",  label: "المجموعات", icon: FaUsersCog,    color: NAV_COLORS.teamGroups },
+    ],
+  },
+  { key: "certifications", label: "الشهادات",       icon: FaAward,     color: NAV_COLORS.certifications },
+  { key: "contact",     label: "التواصل",            icon: FaPhoneAlt,  color: NAV_COLORS.contact },
+  { key: "account", label: "إعدادات الحساب", icon: FaLock,           color: NAV_COLORS.account },
+  { key: "logout", label: "تسجيل الخروج", icon: FaSignOutAlt,        color: NAV_COLORS.logout },
 ];
+
 export const TITLES = {
   hero:         "الواجهة الرئيسية",
   about:        "من نحن",
@@ -71,6 +96,6 @@ export const TITLES = {
   certifications: "الشهادات",
   contact:      "التواصل",
   account:      "إعدادات الحساب",
-};// ✅ فقط الأقسام يلي بتستخدم SaveBar (شاشة واحدة بتنحفظ دفعة وحدة)
-// clients / contractors / team هني list-editors بتستخدم ListEditBar بدالها
-export const SIMPLE_SECTIONS = ["hero", "about", "contact","account"];
+};
+
+export const SIMPLE_SECTIONS = ["hero", "about", "contact", "account"];

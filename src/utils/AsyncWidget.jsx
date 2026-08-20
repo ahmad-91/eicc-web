@@ -50,7 +50,7 @@ export default function AsyncWidget({
   return (
     <>
       
-      {children} {skeleton}
+      {children} 
     </>
   );
 }

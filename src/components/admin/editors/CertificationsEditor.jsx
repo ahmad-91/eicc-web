@@ -10,6 +10,13 @@ import Card from "../forms/Card";
 import Field from "../forms/Field";
 import ImagePicker from "../pickers/ImagePicker";
 import ConfirmDeleteDialog from "../dialogs/ConfirmDeleteDialog";
+import {
+  FaAward,
+  FaImage,
+  FaFileAlt,
+  FaSearch,
+  FaPenNib,
+} from "react-icons/fa";
 
 export default function CertificationsEditor({ onBarChange, onToast, onStateChange, onSaveRef }) {
   const dispatch = useDispatch();
@@ -26,12 +33,10 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
   const editItemRef = useRef(editItem); editItemRef.current = editItem;
   const pendingDeletes = useRef([]);
 
-  // ── حذف جماعي ──
   const [selectedIds, setSelectedIds] = useState(new Set());
   const [bulkDeleting, setBulkDeleting] = useState(false);
   const [confirmBulk, setConfirmBulk] = useState(false);
 
-  // ── بحث وترتيب ──
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
 
@@ -194,7 +199,6 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
     setSaving(false);
   };
 
-  // ── حذف جماعي: helpers ──
   const toggleSelect = useCallback((id, e) => {
     if (e) e.stopPropagation();
     setSelectedIds((prev) => {
@@ -230,15 +234,12 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
   const confirmBulkDelete = async () => {
     setBulkDeleting(true);
     const ids = Array.from(selectedIds);
-
     try {
       const results = await Promise.allSettled(
         ids.map((id) => dispatch(deleteCertification(id)).unwrap())
       );
-
       const failed = results.filter((r) => r.status === "rejected").length;
       const succeeded = ids.length - failed;
-
       if (succeeded > 0) {
         onToast?.(
           failed > 0
@@ -249,7 +250,6 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
       } else {
         onToast?.("❌ فشل حذف الشهادات المختارة", "error");
       }
-
       dispatch(fetchCertifications());
     } catch (e) {
       console.error(e);
@@ -261,10 +261,8 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
     }
   };
 
-  // ── فلترة وترتيب القائمة المعروضة ──
   const displayedItems = useMemo(() => {
     let list = items.map((c, idx) => ({ ...c, __origIndex: idx }));
-
     const q = search.trim().toLowerCase();
     if (q) {
       list = list.filter((c) => {
@@ -279,12 +277,9 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
         );
       });
     }
-
-    list = [...list].sort((a, b) => {
-      if (sortOrder === "oldest") return a.__origIndex - b.__origIndex;
-      return b.__origIndex - a.__origIndex;
-    });
-
+    list = [...list].sort((a, b) =>
+      sortOrder === "oldest" ? a.__origIndex - b.__origIndex : b.__origIndex - a.__origIndex
+    );
     return list;
   }, [items, search, sortOrder]);
 
@@ -295,7 +290,7 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
     </div>
   );
 
-  /* ─── Detail / Edit view ───────────────────────── */
+  /* ─── Detail / Edit view ─────────────────────────────────────── */
   if (editItem !== null) {
     if (loadingItem) return (
       <div style={{ textAlign: "center", padding: 60, color: "var(--blue)", fontWeight: 700 }}>
@@ -309,17 +304,23 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
 
     return (
       <div>
-        <Card title={`${editItem.id ? "تعديل" : "شهادة جديدة"}: ${editItem.translations?.ar?.name}`} icon="🏆">
-                   <div className="adm-grid-2">
-
-          <ImagePicker label="صورة الشهادة (عربي)" value={editItem.image_ar}
-            onChange={(v) => setF("image_ar", v)} onRemove={addPendingDelete} />
-          <ImagePicker label="صورة الشهادة (إنجليزي)" value={editItem.image_en}
-            onChange={(v) => setF("image_en", v)} onRemove={addPendingDelete} />
-           </div>
+        <Card
+          title={`${editItem.id ? "تعديل" : "شهادة جديدة"}: ${editItem.translations?.ar?.name}`}
+          icon={<FaImage style={{ color: "#fb8500" }} />}
+        >
+          <div className="adm-grid-2">
+            <ImagePicker label="صورة الشهادة (عربي)" value={editItem.image_ar}
+              onChange={(v) => setF("image_ar", v)} onRemove={addPendingDelete} />
+            <ImagePicker label="صورة الشهادة (إنجليزي)" value={editItem.image_en}
+              onChange={(v) => setF("image_en", v)} onRemove={addPendingDelete} />
+          </div>
         </Card>
-        <Card title={`${editItem.id ? "تعديل" : "شهادة جديدة"}: ${editItem.translations?.ar?.name}`} icon="🏆">
-           <div className="adm-grid-2">
+
+        <Card
+          title={`${editItem.id ? "تعديل" : "شهادة جديدة"}: ${editItem.translations?.ar?.name}`}
+          icon={<FaFileAlt style={{ color: "#a8dadc" }} />}
+        >
+          <div className="adm-grid-2">
             <Field label="الشارة" value={editItem.badge ?? ""} onChange={(v) => setF("badge", v)} placeholder="ISO" dir="ltr" />
             <Field label="الرقم" value={editItem.number ?? ""} onChange={(v) => setF("number", v)} dir="ltr" />
             <Field label="تاريخ الإصدار" value={editItem.issue ?? ""} onChange={(v) => setF("issue", v)} placeholder="2025-01-01" dir="ltr" />
@@ -327,7 +328,7 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
           </div>
         </Card>
 
-        <Card title="المحتوى" icon="📝" tabs={<LangTabs />}>
+        <Card title="المحتوى" icon={<FaPenNib style={{ color: "#00b4d8" }} />} tabs={<LangTabs />}>
           <Field label={activeLang === "ar" ? "اسم الشهادة" : "Certification Name"}
             value={t.name ?? ""} onChange={(v) => setT(activeLang, "name", v)} dir={dir} />
           <Field label={activeLang === "ar" ? "الموضوع" : "Subject"}
@@ -344,22 +345,27 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
     );
   }
 
-  /* ─── List view (table) ─────────────────────────────────────── */
+  /* ─── List view ──────────────────────────────────────────────── */
   return (
     <>
-      <SectionBanner variant="certifications" icon="🏆" title="الشهادات"
-        desc="أدر شهادات الأيزو والتراخيص الرسمية للشركة" label="قسم الشهادات" />
+      <SectionBanner
+        variant="certifications"
+        icon={<FaAward />}
+        title="الشهادات"
+        desc="أدر شهادات الأيزو والتراخيص الرسمية للشركة"
+        label="قسم الشهادات"
+      />
 
       <div className="ct-wrapper">
         {items.length === 0 ? (
           <div className="ct-empty-state">
-            <span className="ct-empty-state__icon">🏆</span>
+            <span className="ct-empty-state__icon"><FaAward size={36} /></span>
             <p className="ct-empty-state__text">لا توجد شهادات حتى الآن</p>
             <p className="ct-empty-state__hint">اضغط «إضافة شهادة جديدة» للبدء</p>
           </div>
         ) : displayedItems.length === 0 ? (
           <div className="ct-empty-state">
-            <span className="ct-empty-state__icon">🔍</span>
+            <span className="ct-empty-state__icon"><FaSearch size={36} /></span>
             <p className="ct-empty-state__text">لا توجد نتائج مطابقة</p>
             <p className="ct-empty-state__hint">جرّب كلمة بحث مختلفة</p>
           </div>
@@ -388,70 +394,45 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
                 {displayedItems.map((c, i) => {
                   const ar = c.translations?.ar || {};
                   const isChecked = selectedIds.has(c.id);
-
                   return (
-                    <tr
-                      key={c.id ?? i}
-                      className="ct-row ct-row--clickable"
-                      onClick={() => openEdit(c)}
-                    >
+                    <tr key={c.id ?? i} className="ct-row ct-row--clickable" onClick={() => openEdit(c)}>
                       <td className="ct-td ct-td--index" onClick={(e) => e.stopPropagation()}>
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={(e) => toggleSelect(c.id, e)}
-                        />
+                        <input type="checkbox" checked={isChecked} onChange={(e) => toggleSelect(c.id, e)} />
                       </td>
-
                       <td className="ct-td ct-td--index">{i + 1}</td>
-
                       <td className="ct-td" style={{ width: 56, padding: "8px 8px 8px 0" }}>
                         <div className="pt-thumb">
                           {c.image_ar
                             ? <img src={c.image_ar} alt="" loading="lazy" />
-                            : <span>🏆</span>
+                            : <FaAward size={20} color="var(--text2)" />
                           }
                         </div>
                       </td>
-
                       <td className="ct-td">
                         <span className="pt-title" dir="rtl">
                           {ar.name || <span className="ct-empty">بدون اسم</span>}
                         </span>
-                        {c.number && (
-                          <span className="pt-sub" dir="ltr">{c.number}</span>
-                        )}
+                        {c.number && <span className="pt-sub" dir="ltr">{c.number}</span>}
                       </td>
-
                       <td className="ct-td ct-td--badge">
                         {c.badge
                           ? <span className="ct-badge ct-badge--active">{c.badge}</span>
                           : <span className="ct-badge ct-badge--new">—</span>
                         }
                       </td>
-
                       <td className="ct-td" style={{ width: 90 }}>
                         <span style={{ fontSize: "0.8rem", color: "var(--text2)", fontWeight: 600 }}>
                           {c.expiry || "—"}
                         </span>
                       </td>
-
                       <td className="ct-td ct-td--actions" onClick={(e) => e.stopPropagation()}>
                         <div className="ct-actions">
-                          <button
-                            type="button"
-                            className="ct-action-btn ct-action-btn--edit"
-                            onClick={() => openEdit(c)}
-                            title="تعديل"
-                          >
+                          <button type="button" className="ct-action-btn ct-action-btn--edit"
+                            onClick={() => openEdit(c)} title="تعديل">
                             <Edit3 size={13} />
                           </button>
-                          <button
-                            type="button"
-                            className="ct-action-btn ct-action-btn--delete"
-                            onClick={(e) => requestDelete(c.id, ar.name, e)}
-                            title="حذف"
-                          >
+                          <button type="button" className="ct-action-btn ct-action-btn--delete"
+                            onClick={(e) => requestDelete(c.id, ar.name, e)} title="حذف">
                             <Trash2 size={13} />
                           </button>
                         </div>

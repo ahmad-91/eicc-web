@@ -12,6 +12,17 @@ import ImagePicker from "../pickers/ImagePicker";
 import GalleryPicker from "../pickers/GalleryPicker";
 import ConfirmDeleteDialog from "../dialogs/ConfirmDeleteDialog";
 
+const STATUS_OPTIONS = {
+  ar: [
+    { value: "ongoing",   label: "قيد التنفيذ" },
+    { value: "completed", label: "مكتمل" },
+  ],
+  en: [
+    { value: "ongoing",   label: "Ongoing" },
+    { value: "completed", label: "Completed" },
+  ],
+};
+
 export default function ProjectsEditor({ onBarChange, onToast, onStateChange, onSaveRef }) {
   const dispatch = useDispatch();
   const items = useSelector(selectProjects);
@@ -27,12 +38,10 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
   const editItemRef = useRef(editItem); editItemRef.current = editItem;
   const pendingDeletes = useRef([]);
 
-  // ── حذف جماعي ──
   const [selectedIds, setSelectedIds] = useState(new Set());
   const [bulkDeleting, setBulkDeleting] = useState(false);
   const [confirmBulk, setConfirmBulk] = useState(false);
 
-  // ── بحث وترتيب ──
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
 
@@ -194,7 +203,6 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
     setSaving(false);
   };
 
-  // ── حذف جماعي: helpers ──
   const toggleSelect = useCallback((id, e) => {
     if (e) e.stopPropagation();
     setSelectedIds((prev) => {
@@ -230,15 +238,12 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
   const confirmBulkDelete = async () => {
     setBulkDeleting(true);
     const ids = Array.from(selectedIds);
-
     try {
       const results = await Promise.allSettled(
         ids.map((id) => dispatch(deleteProject(id)).unwrap())
       );
-
       const failed = results.filter((r) => r.status === "rejected").length;
       const succeeded = ids.length - failed;
-
       if (succeeded > 0) {
         onToast?.(
           failed > 0
@@ -249,7 +254,6 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
       } else {
         onToast?.("❌ فشل حذف المشاريع المختارة", "error");
       }
-
       dispatch(fetchProjects());
     } catch (e) {
       console.error(e);
@@ -261,10 +265,8 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
     }
   };
 
-  // ── فلترة وترتيب القائمة المعروضة ──
   const displayedItems = useMemo(() => {
     let list = items.map((p, idx) => ({ ...p, __origIndex: idx }));
-
     const q = search.trim().toLowerCase();
     if (q) {
       list = list.filter((p) => {
@@ -279,14 +281,14 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
         );
       });
     }
-
     list = [...list].sort((a, b) => {
       if (sortOrder === "oldest") return a.__origIndex - b.__origIndex;
       return b.__origIndex - a.__origIndex;
     });
-
     return list;
   }, [items, search, sortOrder]);
+
+  const STATUS_LABEL = { ongoing: "قيد التنفيذ", completed: "مكتمل" };
 
   const LangTabs = () => (
     <div className="adm-lang-tabs" style={{ margin: 0, background: "transparent", padding: 0 }}>
@@ -316,17 +318,46 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
         </Card>
 
         <Card title="المحتوى" icon="📝" tabs={<LangTabs />}>
-          <Field label={activeLang === "ar" ? "عنوان المشروع" : "Project Title"}
-            value={t.title ?? ""} onChange={(v) => setT(activeLang, "title", v)} dir={dir} />
-          <Field label={activeLang === "ar" ? "الوصف" : "Description"}
-            value={t.description ?? ""} onChange={(v) => setT(activeLang, "description", v)} dir={dir} />
+          <Field
+            label={activeLang === "ar" ? "عنوان المشروع" : "Project Title"}
+            value={t.title ?? ""} onChange={(v) => setT(activeLang, "title", v)} dir={dir}
+          />
+          <Field
+            label={activeLang === "ar" ? "الوصف" : "Description"}
+            value={t.description ?? ""} onChange={(v) => setT(activeLang, "description", v)} dir={dir}
+          />
           <div className="adm-grid-2">
-            <Field label={activeLang === "ar" ? "الحالة" : "Status"}
-              value={t.status ?? ""} onChange={(v) => setT(activeLang, "status", v)} dir={dir} placeholder={activeLang === "ar" ? "مكتمل" : "Completed"} />
+            {/* ── حقل الحالة — قائمة منسدلة بقيم ثابتة ── */}
+          <div className="adm-field">
+  <label className="adm-label">
+    {activeLang === "ar" ? "الحالة" : "Status"}
+  </label>
+  <select
+    className="adm-input"
+    style={{ height: "45px" }}   // ← نفس ارتفاع حقول Field
+    value={t.status ?? ""}
+    onChange={(e) => setT(activeLang, "status", e.target.value)}
+    dir={dir}
+  >
+    <option value="">
+      {activeLang === "ar" ? "— اختر الحالة —" : "— Select status —"}
+    </option>
+    {STATUS_OPTIONS[activeLang].map((opt) => (
+      <option key={opt.value} value={opt.value}>
+        {opt.label}
+      </option>
+    ))}
+  </select>
+</div>
+
+
+
             <Field label={activeLang === "ar" ? "المدة" : "Duration"}
-              value={t.duration ?? ""} onChange={(v) => setT(activeLang, "duration", v)} dir={dir} placeholder={activeLang === "ar" ? "18 شهر" : "18 months"} />
+              value={t.duration ?? ""} onChange={(v) => setT(activeLang, "duration", v)} dir={dir}
+              placeholder={activeLang === "ar" ? "18 شهر" : "18 months"} />
             <Field label={activeLang === "ar" ? "الموقع" : "Location"}
-              value={t.location ?? ""} onChange={(v) => setT(activeLang, "location", v)} dir={dir} placeholder={activeLang === "ar" ? "الرياض" : "Riyadh"} />
+              value={t.location ?? ""} onChange={(v) => setT(activeLang, "location", v)} dir={dir}
+              placeholder={activeLang === "ar" ? "الرياض" : "Riyadh"} />
             <Field label={activeLang === "ar" ? "التاريخ" : "Date"}
               value={t.date ?? ""} onChange={(v) => setT(activeLang, "date", v)} dir={dir} placeholder="2023" />
             <Field label={activeLang === "ar" ? "العميل" : "Client"}
@@ -351,7 +382,7 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
     );
   }
 
-  /* ─── List view (table) ─────────────────────────────────────── */
+  /* ─── List view ─────────────────────────────────────── */
   return (
     <>
       <SectionBanner variant="projects" icon="🏗️" title="المشاريع"
@@ -394,74 +425,41 @@ export default function ProjectsEditor({ onBarChange, onToast, onStateChange, on
               <tbody>
                 {displayedItems.map((p, i) => {
                   const ar = p.translations?.ar || {};
-                  const hasStatus = !!ar.status;
+                  const statusVal = ar.status || "";
+                  const statusLabel = STATUS_LABEL[statusVal] || statusVal;
                   const isChecked = selectedIds.has(p.id);
 
                   return (
-                    <tr
-                      key={p.id ?? i}
-                      className="ct-row ct-row--clickable"
-                      onClick={() => openEdit(p)}
-                    >
+                    <tr key={p.id ?? i} className="ct-row ct-row--clickable" onClick={() => openEdit(p)}>
                       <td className="ct-td ct-td--index" onClick={(e) => e.stopPropagation()}>
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={(e) => toggleSelect(p.id, e)}
-                        />
+                        <input type="checkbox" checked={isChecked} onChange={(e) => toggleSelect(p.id, e)} />
                       </td>
-
                       <td className="ct-td ct-td--index">{i + 1}</td>
-
                       <td className="ct-td" style={{ width: 56, padding: "8px 8px 8px 0" }}>
                         <div className="pt-thumb">
-                          {p.image
-                            ? <img src={p.image} alt="" loading="lazy" />
-                            : <span>🏗️</span>
-                          }
+                          {p.image ? <img src={p.image} alt="" loading="lazy" /> : <span>🏗️</span>}
                         </div>
                       </td>
-
                       <td className="ct-td">
                         <span className="pt-title" dir="rtl">
                           {ar.title || <span className="ct-empty">بدون عنوان</span>}
                         </span>
-                        {ar.location && (
-                          <span className="pt-sub" dir="rtl">{ar.location}</span>
-                        )}
+                        {ar.location && <span className="pt-sub" dir="rtl">{ar.location}</span>}
                       </td>
-
                       <td className="ct-td ct-td--badge">
-                        {hasStatus
-                          ? <span className="ct-badge ct-badge--active">{ar.status}</span>
-                          : <span className="ct-badge ct-badge--new">—</span>
-                        }
+                       <span className={`ct-badge ct-badge--${statusVal}`}>{statusLabel}</span>
                       </td>
-
                       <td className="ct-td" style={{ width: 90 }}>
                         <span style={{ fontSize: "0.8rem", color: "var(--text2)", fontWeight: 600 }}>
                           {ar.date || "—"}
                         </span>
                       </td>
-
                       <td className="ct-td ct-td--actions" onClick={(e) => e.stopPropagation()}>
                         <div className="ct-actions">
-                          <button
-                            type="button"
-                            className="ct-action-btn ct-action-btn--edit"
-                            onClick={() => openEdit(p)}
-                            title="تعديل"
-                          >
-                            <Edit3 size={13} />
-                          </button>
-                          <button
-                            type="button"
-                            className="ct-action-btn ct-action-btn--delete"
-                            onClick={(e) => requestDelete(p.id, ar.title, e)}
-                            title="حذف"
-                          >
-                            <Trash2 size={13} />
-                          </button>
+                          <button type="button" className="ct-action-btn ct-action-btn--edit"
+                            onClick={() => openEdit(p)} title="تعديل"><Edit3 size={13} /></button>
+                          <button type="button" className="ct-action-btn ct-action-btn--delete"
+                            onClick={(e) => requestDelete(p.id, ar.title, e)} title="حذف"><Trash2 size={13} /></button>
                         </div>
                       </td>
                     </tr>

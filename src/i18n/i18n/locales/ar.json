@@ -335,20 +335,24 @@
     }
     
   }
+  
  , "projectsPage": {
   "hero": {
     "tag": "مشاريعنا",
     "title": "أحدث مشاريعنا",
     "subtitle": "مشاريع نفتخر بتنفيذها بالجودة والاحترافية العالية."
   },
+   "empty": {
+    "all": "لا توجد مشاريع حالياً",
+    "filtered": "لا توجد مشاريع في هذه الحالة"
+  },
   "filters": {
     "all": "الكل",
     "ongoing": "قيد التنفيذ",
-    "completed": "منجز"
+    "completed": "مكتمل"
   }
 },
- 
-"projectCard": {
+ "projectCard": {
   "client": "العميل",
   "viewProject": "عرض المشروع"
 },"projects": {

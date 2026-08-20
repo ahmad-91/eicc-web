@@ -1,6 +1,6 @@
 
 
-export { default as ZHAAdmin } from "./ZHAAdmin";
+export { default as ZHAAdmin } from "./AdminPage";
 export { default as ConfirmDeleteDialog } from "./dialogs/ConfirmDeleteDialog";
 
 export { default as ImagePicker } from "./pickers/ImagePicker";
