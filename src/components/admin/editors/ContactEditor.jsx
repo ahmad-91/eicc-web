@@ -748,7 +748,7 @@ export default function ContactEditor({
               placeholder={
                 activeLang === "ar"
                   ? "  جدة"
-                  : "Damascus — Al-Zablatani"
+                  : " "
               }
               className="adm-input"
             />
@@ -766,7 +766,7 @@ export default function ContactEditor({
               placeholder={
                 activeLang === "ar"
                   ? " الرياض "
-                  : "Aleppo — Industrial Zone"
+                  : " "
               }
               className="adm-input"
             />
