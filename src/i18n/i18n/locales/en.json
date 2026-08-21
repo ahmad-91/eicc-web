@@ -561,6 +561,10 @@
     "subject": "Subject",
     "details": "Project Details",
     "submit": "Send Message",
+    "desc": "We'll get back to you within 24 hours.",
+    "sending": "Sending...",
+    "error": "Could not send your message. Please try again.",
+    "missingConfig": "Email settings are incomplete. Add EmailJS keys to the environment file.",
     "success": "Your message has been received — we'll get back to you soon."
   },
   "map": {

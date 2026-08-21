@@ -1,50 +1,40 @@
-/**
- * ProtectedRoute.jsx
- * المسار المقترح: src/components/ProtectedRoute.jsx
- *
- * الاستخدام في App.jsx:
- *   import ProtectedRoute from './components/ProtectedRoute';
- *   import ZHAAdmin      from './pages/ZHAAdmin';
- *
- *   function App() {
- *     return (
- *       <ProtectedRoute>
- *         <ZHAAdmin />
- *       </ProtectedRoute>
- *     );
- *   }
- */
-
-import { useSelector, useDispatch } from "react-redux";
-import { selectIsAuthenticated, clearAuth } from "../../store/authSlice"; // ← عدّل المسار
-import AdminLogin from "../../pages/AdminLogin"; // ← عدّل المسار
-import { BASE } from "../../api/siteApi"; // ← عدّل المسار
+import { useSelector } from "react-redux";
+import { selectAuthHydrated, selectIsAuthenticated } from "../../store/authSlice";
+import AdminLogin from "../../views/AdminLogin";
 
 export default function ProtectedRoute({ children }) {
-  const dispatch = useDispatch();
   const isAuthenticated = useSelector(selectIsAuthenticated);
+  const hydrated = useSelector(selectAuthHydrated);
 
-  // ── دالة تسجيل الخروج — مررها لـ ZHAAdmin إذا بدك زر خروج ──────────────
-  const handleLogout = async () => {
-    try {
-      const token = localStorage.getItem("zha_admin_token");
-      await fetch(`${BASE}/auth/logout`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-      });
-    } catch {
-      /* تجاهل الأخطاء — نمسح المحلي على أي حال */
-    }
-    dispatch(clearAuth());
-  };
+  if (!hydrated) {
+    return (
+      <div
+        style={{
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#03045e",
+        }}
+      >
+        <div
+          style={{
+            width: 36,
+            height: 36,
+            borderRadius: "50%",
+            border: "3px solid rgba(255,255,255,0.25)",
+            borderTopColor: "white",
+            animation: "spin 0.7s linear infinite",
+          }}
+        />
+        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return <AdminLogin />;
   }
 
-  // مرر onLogout لـ ZHAAdmin إذا أضفت زر خروج فيها
   return children;
 }

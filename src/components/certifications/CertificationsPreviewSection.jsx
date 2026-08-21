@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { SectionHeading } from "../common/SectionHeading";
 import { CertGrid } from "components/certifications/CertCard";
-import { Link } from "react-router-dom";
+import Link from 'next/link';
 import AsyncWidget from "utils/AsyncWidget";
 
 import {
@@ -71,7 +71,7 @@ export function CertificationsPreviewSection() {
             </div>
           }
         >
-          <Link to="/certifications" className="block">
+          <Link href="/certifications" className="block">
             <CertGrid
               items={isoCerts}
               fields={["number", "issue", "expiry", "body"]}

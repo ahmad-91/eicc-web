@@ -20,7 +20,7 @@ export default function SaveBar({ hasChanges, saving, saved, error, onSave, onAd
             style={{ display: "flex", alignItems: "center", gap: 5, border: "1.5px solid rgba(239,68,68,0.3)",
               background: "rgba(239,68,68,0.06)", color: "rgb(239,68,68)", borderRadius: 8,
               padding: "5px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer",
-              fontFamily: "'Cairo',sans-serif", marginRight: 8 }}>
+              fontFamily: "'IBM Plex Sans Arabic',sans-serif", marginRight: 8 }}>
             <RotateCcw size={12} /> إلغاء
           </button>
         )}

@@ -173,7 +173,7 @@ function TabButton({ active, onClick, iconName, label }) {
 export default function TeamSection() {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
-  const locale = i18n.language === "ar" ? "ar" : "en";
+  const locale = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   const groups  = useSelector(selectTeamGroups);
   const members = useSelector(selectTeamMembers);

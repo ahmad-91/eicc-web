@@ -109,7 +109,8 @@ export default function AccountSettingsEditor({
         saved: false,
         error: true,
       }));
-      onToast?.(`فشل الحفظ: ${e.message}`, "error");
+      const message = typeof e === "string" ? e : e?.message || "خطأ غير متوقع";
+      onToast?.(`فشل الحفظ: ${message}`, "error");
     }
   }, [data, dispatch, validate, onToast, onStateChange, onChange]);
 

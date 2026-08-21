@@ -1,119 +1,154 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { authApi } from '../api/siteApi';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { authApi } from "../api/siteApi";
 
-const stored = (() => {
+const TOKEN_KEY = "zha_admin_token";
+const USER_KEY = "zha_admin_user";
+
+function readStoredAuth() {
+  if (typeof window === "undefined") return { token: null, user: null };
   try {
     return {
-      token: localStorage.getItem('zha_admin_token'),
-      user: JSON.parse(localStorage.getItem('zha_admin_user') || 'null'),
+      token: localStorage.getItem(TOKEN_KEY),
+      user: JSON.parse(localStorage.getItem(USER_KEY) || "null"),
     };
   } catch {
     return { token: null, user: null };
   }
-})();
+}
 
 export const fetchAccount = createAsyncThunk(
-  'auth/fetchAccount',
-  authApi.getProfile,
+  "auth/fetchAccount",
+  async (_, { rejectWithValue }) => {
+    try {
+      return await authApi.getProfile();
+    } catch (err) {
+      return rejectWithValue({
+        message: err.message || "تعذر جلب الحساب",
+        status: err.status,
+      });
+    }
+  },
   {
     condition: (_, { getState }) => {
-      const { status } = getState().auth;
-      if (status === 'loading') return false;
+      const { token, status } = getState().auth;
+      if (!token) return false;
+      if (status === "loading") return false;
     },
   }
 );
 
 export const updateAccount = createAsyncThunk(
-  'auth/updateAccount',
+  "auth/updateAccount",
   async (payload, { rejectWithValue }) => {
     try {
-      const res = await authApi.updateProfile(payload);
+      const { new_password, new_password_confirmation, ...profile } = payload;
+      const res = await authApi.updateProfile(profile);
+      if (new_password) {
+        await authApi.changePassword({
+          current_password: payload.current_password,
+          new_password,
+        });
+      }
       return res;
     } catch (err) {
-      return rejectWithValue(err.message || 'صار خطأ، حاول مرة تانية');
+      return rejectWithValue(err.message || "صار خطأ، حاول مرة تانية");
     }
   }
 );
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState: {
-    token:           stored.token  ?? null,
-    user:            stored.user   ?? null,
-    isAuthenticated: !!stored.token,
-    status:          'idle',
-    error:           null,
+    token: null,
+    user: null,
+    isAuthenticated: false,
+    hydrated: false,
+    status: "idle",
+    error: null,
   },
   reducers: {
+    hydrateAuth(state) {
+      const stored = readStoredAuth();
+      state.token = stored.token ?? null;
+      state.user = stored.user ?? null;
+      state.isAuthenticated = !!stored.token;
+      state.hydrated = true;
+    },
     setAuth(state, { payload }) {
-      state.token           = payload.token;
-      state.user            = payload.user;
+      state.token = payload.token;
+      state.user = payload.user;
       state.isAuthenticated = true;
-      localStorage.setItem('zha_admin_token', payload.token);
-      localStorage.setItem('zha_admin_user',  JSON.stringify(payload.user));
+      state.hydrated = true;
+      localStorage.setItem(TOKEN_KEY, payload.token);
+      localStorage.setItem(USER_KEY, JSON.stringify(payload.user));
     },
     clearAuth(state) {
-      state.token           = null;
-      state.user            = null;
+      state.token = null;
+      state.user = null;
       state.isAuthenticated = false;
-      state.status          = 'idle';
-      state.error           = null;
-      localStorage.removeItem('zha_admin_token');
-      localStorage.removeItem('zha_admin_user');
+      state.status = "idle";
+      state.error = null;
+      state.hydrated = true;
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
     },
     resetAuthStatus(state) {
-      state.status = 'idle';
-      state.error  = null;
+      state.status = "idle";
+      state.error = null;
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(fetchAccount.pending, (state) => {
-        state.status = 'loading';
-        state.error  = null;
+        state.status = "loading";
+        state.error = null;
       })
       .addCase(fetchAccount.fulfilled, (state, { payload }) => {
-        state.status = 'succeeded';
-        state.user   = payload;
-        localStorage.setItem('zha_admin_user', JSON.stringify(payload));
+        state.status = "succeeded";
+        state.user = payload;
+        localStorage.setItem(USER_KEY, JSON.stringify(payload));
       })
-      .addCase(fetchAccount.rejected, (state, { error }) => {
-        state.status          = 'failed';
-        state.error           = error.message;
-        state.token           = null;
-        state.user            = null;
-        state.isAuthenticated = false;
-        localStorage.removeItem('zha_admin_token');
-        localStorage.removeItem('zha_admin_user');
+      .addCase(fetchAccount.rejected, (state, { payload, error }) => {
+        state.status = "failed";
+        state.error = payload?.message || error.message;
+        const status = payload?.status;
+        if (status === 401 || status === 403) {
+          state.token = null;
+          state.user = null;
+          state.isAuthenticated = false;
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(USER_KEY);
+        }
       })
 
       .addCase(updateAccount.pending, (state) => {
-        state.status = 'loading';
-        state.error  = null;
+        state.status = "loading";
+        state.error = null;
       })
       .addCase(updateAccount.fulfilled, (state, { payload }) => {
-        state.status = 'succeeded';
+        state.status = "succeeded";
         if (payload?.user) {
           state.user = payload.user;
-          localStorage.setItem('zha_admin_user', JSON.stringify(payload.user));
+          localStorage.setItem(USER_KEY, JSON.stringify(payload.user));
         } else if (payload?.recovery_email) {
           state.user = { ...state.user, recovery_email: payload.recovery_email };
-          localStorage.setItem('zha_admin_user', JSON.stringify(state.user));
+          localStorage.setItem(USER_KEY, JSON.stringify(state.user));
         }
       })
       .addCase(updateAccount.rejected, (state, { payload, error }) => {
-        state.status = 'failed';
-        state.error  = payload || error.message;
+        state.status = "failed";
+        state.error = payload || error.message;
       });
   },
 });
 
-export const { setAuth, clearAuth, resetAuthStatus } = authSlice.actions;
+export const { hydrateAuth, setAuth, clearAuth, resetAuthStatus } = authSlice.actions;
 
 export const selectIsAuthenticated = (state) => state.auth.isAuthenticated;
-export const selectAuthUser        = (state) => state.auth.user;
-export const selectAuthToken       = (state) => state.auth.token;
-export const selectAuthStatus      = (state) => state.auth.status;
-export const selectAuthError       = (state) => state.auth.error;
+export const selectAuthHydrated = (state) => state.auth.hydrated;
+export const selectAuthUser = (state) => state.auth.user;
+export const selectAuthToken = (state) => state.auth.token;
+export const selectAuthStatus = (state) => state.auth.status;
+export const selectAuthError = (state) => state.auth.error;
 
 export default authSlice.reducer;

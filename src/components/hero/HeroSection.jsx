@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 
-import { Icon }        from "components/common/Icon";
+import { isVideo } from "functions/IsVideo";
+import { Icon } from "components/common/Icon";
 import AsyncWidget     from "utils/AsyncWidget";
  
 import {
@@ -35,7 +36,7 @@ export function HeroSectionSkeleton() {
 
 export function HeroSection() {
   const { t, i18n } = useTranslation();
-    const isRtl = i18n.language === "ar";
+    const isRtl = i18n.language?.startsWith("ar");
   
   const dispatch  = useDispatch();
   const lang      = i18n.language?.startsWith("ar") ? "ar" : "en";
@@ -51,9 +52,10 @@ export function HeroSection() {
   }, [dispatch]);
 
   // صورة/فيديو — يرجع للـ asset المحلي لو ما في داتا بعد
-  const bgImage = hero?.image ?? null;
-  const bgVideo = hero?.video ?? null;
-  const autoplay = hero?.videoAutoplay ?? false;
+  const mediaUrl = hero?.image ?? null;
+  const bgVideo = hero?.video || (isVideo(mediaUrl) ? mediaUrl : null);
+  const bgImage = bgVideo ? null : mediaUrl;
+  const autoplay = hero?.videoAutoplay ?? true;
 
   const tr          = hero?.translations?.[lang] ?? {};
   const title       = tr.title       ?? t("company.name");

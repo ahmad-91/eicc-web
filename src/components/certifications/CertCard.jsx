@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import GLightbox from "glightbox";
 import "glightbox/dist/css/glightbox.min.css";
 import { Eye } from "lucide-react";
 
@@ -93,17 +92,26 @@ export function CertCard({
 export function CertGrid({ items, fields }) {
   useEffect(() => {
     if (!items?.length) return;
-    const lb = GLightbox({
-      selector: ".glightbox",
-      touchNavigation: true,
-      loop: false,
-      zoomable: true,
-      draggable: true,
-      openEffect: "zoom",
-      closeEffect: "zoom",
-      descPosition: "bottom",
-    });
-    return () => lb.destroy();
+    let lb;
+    let cancelled = false;
+    (async () => {
+      const { default: GLightbox } = await import("glightbox");
+      if (cancelled) return;
+      lb = GLightbox({
+        selector: ".glightbox",
+        touchNavigation: true,
+        loop: false,
+        zoomable: true,
+        draggable: true,
+        openEffect: "zoom",
+        closeEffect: "zoom",
+        descPosition: "bottom",
+      });
+    })();
+    return () => {
+      cancelled = true;
+      lb?.destroy();
+    };
   }, [items]);
 
   return (

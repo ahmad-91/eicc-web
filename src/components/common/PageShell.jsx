@@ -1,10 +1,11 @@
 import React from "react";
 import { Icon } from "components/common/Icon";
-import { Link } from "react-router-dom";
-import i18n from "i18next"; // أو من الـ hook تبعك: const { i18n } = useTranslation();
+import Link from "next/link";
+import { useTranslation } from "react-i18next";
 
 export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
-  const isRTL = i18n.language === "ar" || i18n.dir() === "rtl";
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language?.startsWith("ar") || i18n.dir() === "rtl";
 
   // بالـ RTL: البريدكرمب بيجي من اليمين (fade-right)
   // بالـ LTR: بيجي من الشمال (fade-left)
@@ -118,11 +119,11 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
           aria-label="breadcrumbs"
         >
           <Link
-            to="/"
+            href="/"
             className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors duration-200"
           >
             <Icon name="work" size={14} />
-            الرئيسية
+            {t("nav.home")}
           </Link>
           {renderCrumbs()}
         </nav>

@@ -38,12 +38,6 @@ export const IMAGE_RULES = {
   hint:         "الحد الأقصى: 2 ميغابايت · الصيغ: JPG، PNG، WEBP",
 };
 
-export const VIDEO_RULES = {
-  maxSizeMB:    50,
-  maxSizeBytes: 50 * 1024 * 1024,
-  hint:         "MP4 فقط · الحد الأقصى 50 ميغابايت",
-};
-
 export const IMAGE_RULES_WITH_VIDEO = {
   ...IMAGE_RULES,
   allowedTypes: [...IMAGE_RULES.allowedTypes, "video/mp4"],

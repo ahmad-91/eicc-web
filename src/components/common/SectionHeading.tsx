@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Link } from "react-router-dom";
+import Link from 'next/link';
 import { useTranslation } from "react-i18next";
 import { Icon } from "./Icon";
 import React from "react";
@@ -49,12 +49,12 @@ export function SectionHeading({
   action,
 }: SectionHeadingProps) {
   const { i18n } = useTranslation();
-  const isRtl = i18n.language === "ar";
+  const isRtl = i18n.language?.startsWith("ar");
 
   const cta =
     action ??
     (buttonLabel && buttonTo ? (
-      <Link to={buttonTo} className="btn-soft shrink-0">
+      <Link href={buttonTo} className="btn-soft shrink-0">
         {buttonLabel} <Icon name={buttonIcon} size={16} />
       </Link>
     ) : null);

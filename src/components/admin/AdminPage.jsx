@@ -5,7 +5,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import "css/admin.css";
 import { Copy, RefreshCw, Menu, UserCircle } from "lucide-react";
-import { clearAuth, fetchAccount } from "store/authSlice";
+import { clearAuth, fetchAccount, selectAuthUser } from "store/authSlice";
 
 import { createContactModel } from "../../types/contact";
 import { createHeroModel } from "../../types/hero";
@@ -16,44 +16,52 @@ import {
   updateHero as updateHeroThunk,
   selectHero,
   selectHeroLoading,
+  resetHeroStatus,
 } from "store/heroSlice";
 import {
   fetchAbout,
   updateAbout as updateAboutThunk,
   selectAbout,
   selectAboutLoading,
+  resetAboutStatus,
 } from "store/aboutSlice";
 import {
   fetchContact,
   updateContact as updateContactThunk,
   selectContact,
   selectContactLoading,
+  resetContactStatus,
 } from "store/contactSlice";
 import {
   fetchProjects,
   selectProjects,
   selectProjectsLoading,
+  resetProjectsStatus,
 } from "store/projectsSlice";
 import {
   fetchClients,
   selectClients,
   selectClientsLoading,
+  resetClientsStatus,
 } from "store/clientsSlice";
 import {
   fetchContractors,
   selectContractors,
   selectContractorsLoading,
+  resetContractorsStatus,
 } from "store/contractorsSlice";
 import {
   fetchTeam,
   selectTeamMembers,
   selectTeamGroups,
   selectTeamLoading,
+  resetTeamStatus,
 } from "store/teamSlice";
 import {
   fetchCertifications,
   selectCertifications,
   selectCertificationsLoading,
+  resetCertificationsStatus,
 } from "store/certificationsSlice";
 
 import { BASE } from "../../api/siteApi";
@@ -93,6 +101,7 @@ const INIT_SAVE = {
 
 export default function ZHAAdmin() {
   const dispatch = useDispatch();
+  const authUser = useSelector(selectAuthUser);
 
   const heroData = useSelector(selectHero);
   const aboutData = useSelector(selectAbout);
@@ -230,6 +239,14 @@ export default function ZHAAdmin() {
     setTeamGroupsBar(null);
     setTeamMembersBar(null);
     setCertificationsBar(null);
+    dispatch(resetHeroStatus());
+    dispatch(resetAboutStatus());
+    dispatch(resetContactStatus());
+    dispatch(resetProjectsStatus());
+    dispatch(resetClientsStatus());
+    dispatch(resetContractorsStatus());
+    dispatch(resetTeamStatus());
+    dispatch(resetCertificationsStatus());
     dispatch(fetchHero());
     dispatch(fetchAbout());
     dispatch(fetchContact());
@@ -394,7 +411,7 @@ export default function ZHAAdmin() {
               </button>
               <div className="adm-user-badge sm:hidden md:block">
                 <UserCircle size={16} style={{ flexShrink: 0, color: "#3b82f6" }} />
-                <span className="adm-user-email">admin@zha.com</span>
+                <span className="adm-user-email">{authUser?.email ?? ""}</span>
               </div>
             </div>
           </div>

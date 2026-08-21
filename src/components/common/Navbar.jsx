@@ -1,32 +1,44 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useRouter, usePathname } from 'next/navigation';
 import { useTheme } from "context/ThemeContext";
 import { LogoHeader } from "./logo";
 
 const NAV_LINKS = [
   ["/", "fa-house", "home"],
   ["/about", "fa-building", "about"],
-   ["/projects", "fa-star", "projects"],
+  ["/services", "fa-gears", "services"],
+  ["/projects", "fa-star", "projects"],
   ["/certifications", "fa-diagram-project", "certifications"],
 ];
 
 export default function Header() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const { dark, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   const toggleLang = () => {
-    const newLang = i18n.language === "ar" ? "en" : "ar";
+    const newLang = i18n.language?.startsWith("ar") ? "en" : "ar";
     i18n.changeLanguage(newLang);
   };
 
   const isActive = (path) =>
-    path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
+    path === "/" ? pathname === "/" : pathname.startsWith(path);
 
   return (
     <>
@@ -40,7 +52,7 @@ export default function Header() {
         {/* Logo */}
         <button
           className="flex items-center gap-3 cursor-pointer shrink-0"
-          onClick={() => navigate("/")}
+          onClick={() => router.push("/")}
         >
           <LogoHeader />
         </button>
@@ -51,7 +63,7 @@ export default function Header() {
             <button
               key={path}
               className={`nav-link ${isActive(path) ? "active" : ""}`}
-              onClick={() => navigate(path)}
+              onClick={() => router.push(path)}
             >
               {t(`nav.${key}`)}
             </button>
@@ -62,13 +74,13 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleLang}
-            title={i18n.language === "ar" ? "English" : "العربية"}
+            title={i18n.language?.startsWith("ar") ? "English" : "العربية"}
             className="w-10 h-10 rounded-lg flex items-center justify-center
               text-slate-500 dark:text-slate-300 font-bold text-xs
               hover:bg-primary/10 hover:text-primary
               dark:hover:bg-white/10 dark:hover:text-sky transition-colors"
           >
-            {i18n.language === "ar" ? "EN" : "ع"}
+            {i18n.language?.startsWith("ar") ? "EN" : "ع"}
           </button>
 
           <button
@@ -87,7 +99,7 @@ export default function Header() {
             className="hidden md:inline-flex px-6 py-2.5 rounded-lg
               bg-gradient-to-l from-primary to-sky text-white text-sm font-bold
               shadow-md hover:-translate-y-0.5 transition-all"
-            onClick={() => navigate("/contact")}
+            onClick={() => router.push("/contact")}
           >
             {t("nav.contact")}
           </button>
@@ -133,7 +145,7 @@ export default function Header() {
             <button
               key={path}
               onClick={() => {
-                navigate(path);
+                router.push(path);
                 setMobileOpen(false);
               }}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl text-right font-semibold
@@ -151,7 +163,7 @@ export default function Header() {
           className="w-full py-3.5 rounded-xl bg-gradient-to-l from-primary to-sky
             text-white font-bold shadow-md"
           onClick={() => {
-            navigate("/contact");
+            router.push("/contact");
             setMobileOpen(false);
           }}
         >

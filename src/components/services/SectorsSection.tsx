@@ -34,7 +34,7 @@ export function SectorsSection2() {
 
   return (
     <section className="call-to-action">
-      <img src={heroAbout} alt="" />
+      <img src={typeof heroAbout === "string" ? heroAbout : heroAbout.src} alt="" />
       <div className="container max-w-8xl mx-auto">
         <SectionHeading
         desc={t("sectorsSection.desc")}

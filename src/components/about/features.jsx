@@ -19,7 +19,7 @@ export default function WhyUs() {
     ...item,
     ...FEATURE_META[num],
   }));
-  const isRtl = i18n.language === "ar";
+  const isRtl = i18n.language?.startsWith("ar");
 
   const aosDirection = isRtl ? "fade-left" : "fade-right";
 

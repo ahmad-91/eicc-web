@@ -6,7 +6,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        cairo: ['"Cairo"', "sans-serif"],
+        cairo: ['"IBM Plex Sans Arabic"', "sans-serif"],
+        sans: ['"IBM Plex Sans Arabic"', "sans-serif"],
       },
       colors: {
         navy: "#03045e",

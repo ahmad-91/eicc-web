@@ -1,15 +1,7 @@
-import { createAboutModel } from "../../../types/about";
-import { createContactModel } from "../../../types/contact";
-import { createHeroModel } from "../../../types/hero";
 import { createProjectModel } from "../../../types/project";
- 
- import { printEntityAttributes } from "../../../types/index";
 import { createCertificationModel } from "types/certification";
 
- export const normalizeProject = (raw) => createProjectModel(raw ?? {});
- export const normalizeHero    = (raw) => createHeroModel(raw ?? {});
-export const normalizeAbout   = (raw) => createAboutModel(raw ?? {});
-export const normalizeContact = (raw) => createContactModel(raw ?? {});
+export const normalizeProject = (raw) => createProjectModel(raw ?? {});
 export const normalizeCertification = (raw) => createCertificationModel(raw ?? {});
  // utils/normalizeTeam.js
 // الباك اند بيرجع كل عنصر بلغة وحدة (حسب query param locale) بشكل flat:
@@ -78,5 +70,3 @@ export function normalizeTeamGroup(raw = {}) {
     items: (raw.items || []).map(normalizeTeamGroupItem),
   };
 }
-/** يطبع attributes أي عنصر حسب نوعه: service | project | product | hero | about | contact | why */
-export const logAttributes = (type, data) => printEntityAttributes(type, data);

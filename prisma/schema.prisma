@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  name            String
+  email           String    @unique
+  recoveryEmail   String?   @map("recovery_email")
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  password        String
+  isAdmin         Boolean   @default(false) @map("is_admin")
+  avatar          String?
+  status          String    @default("active")
+  rememberToken   String?   @map("remember_token")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model PasswordResetToken {
+  email     String   @id
+  token     String
+  createdAt DateTime? @map("created_at")
+
+  @@map("password_reset_tokens")
+}
+
+model Hero {
+  id           Int      @id @default(autoincrement())
+  image        String?
+  translations Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("heroes")
+}
+
+model About {
+  id                 Int      @id @default(autoincrement())
+  statYears          Int      @default(0) @map("stat_years")
+  statServices       Int      @default(0) @map("stat_services")
+  statProjects       Int      @default(0) @map("stat_projects")
+  statIso            Int      @default(0) @map("stat_iso")
+  commercialRegister String?  @map("commercial_register")
+  taxNumber          String?  @map("tax_number")
+  riyadhMembership   String?  @map("riyadh_membership")
+  image1             String?
+  image2             String?
+  image3             String?
+  image4             String?
+  isoCertificate     String?  @map("iso_certificate")
+  visionImage        String?  @map("vision_image")
+  missionImage       String?  @map("mission_image")
+  valuesImage        String?  @map("values_image")
+  valueIcons         Json     @default("[]") @map("value_icons")
+  translations       Json     @default("{}")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@map("abouts")
+}
+
+model Contact {
+  id           Int      @id @default(autoincrement())
+  email1       String?
+  email2       String?
+  phone1       String?
+  phone2       String?
+  mapEmbed     String?  @map("map_embed")
+  whatsapp     String?
+  facebook     String?
+  instagram    String?
+  linkedin     String?
+  twitter      String?
+  tiktok       String?
+  snapchat     String?
+  telegram     String?
+  youtube      String?
+  translations Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("contacts")
+}
+
+model TeamGroup {
+  id           Int             @id @default(autoincrement())
+  key          String          @unique
+  translations Json            @default("{}")
+  sortOrder    Int             @default(0) @map("sort_order")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+  items        TeamGroupItem[]
+
+  @@map("team_groups")
+}
+
+model TeamGroupItem {
+  id           Int       @id @default(autoincrement())
+  teamGroupId  Int       @map("team_group_id")
+  translations Json      @default("{}")
+  icon         String?
+  color        String?
+  count        Int       @default(0)
+  sortOrder    Int       @default(0) @map("sort_order")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  group        TeamGroup @relation(fields: [teamGroupId], references: [id], onDelete: Cascade)
+
+  @@map("team_group_items")
+}
+
+model TeamMember {
+  id           Int      @id @default(autoincrement())
+  photo        String?
+  type         String   @default("staff")
+  translations Json     @default("{}")
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("team_members")
+}
+
+model Client {
+  id           Int      @id @default(autoincrement())
+  translations Json     @default("{}")
+  image        String?
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("clients")
+}
+
+model Contractor {
+  id           Int      @id @default(autoincrement())
+  translations Json     @default("{}")
+  image        String?
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("contractors")
+}
+
+model Project {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  image        String?
+  gallery      Json     @default("[]")
+  value        String?
+  translations Json     @default("{}")
+  sortOrder    Int      @default(0) @map("sort_order")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("projects")
+}
+
+model Certificate {
+  id           Int       @id @default(autoincrement())
+  slug         String    @unique
+  imageAr      String?   @map("image_ar")
+  imageEn      String?   @map("image_en")
+  badge        String?
+  number       String?
+  issue        DateTime? @db.Date
+  expiry       DateTime? @db.Date
+  translations Json      @default("{}")
+  sortOrder    Int       @default(0) @map("sort_order")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("certificates")
+}

@@ -13,7 +13,7 @@ export default function CallToAction() {
             <div className="text-center   ">
               <h3 className="mb-2">{t("callToAction.title")}</h3>
               <p className="mb-2">{t("callToAction.desc")}</p>
-              <a className="cta-btn" href="#">{t("callToAction.buttonLabel")}</a>
+              <a className="cta-btn" href="/contact">{t("callToAction.buttonLabel")}</a>
             </div>
           </div>
         </div>

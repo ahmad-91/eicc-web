@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import Link from "next/link";
 import {
   fetchContact,
   selectContact,
@@ -25,8 +25,6 @@ import {
 import {
   BsLinkedin, BsTwitterX, BsTiktok, BsSnapchat, BsTelegram, BsYoutube, BsGlobe2,
 } from "react-icons/bs";
-import Logo, { LogoHeader } from "./logo";
-import { useScrollTo } from "utils/useScrollTo";
 
 // المنصات بالكلاسات (بدل الألوان الـ inline) — الكلاسات لازم تكون معرّفة بالـ CSS
 const SOCIAL_META = {
@@ -98,9 +96,6 @@ export default function Footer() {
 
   const lang = i18n.language?.startsWith("en") ? "en" : "ar";
   const tr = contact?.translations?.[lang] ?? {};
-
-  const navigate = useNavigate();
-  const scrollTo = useScrollTo();
 
   const NAV_LINKS = [
     { sectionId: "/", icon: "fa-house", label: t("footer.nav.home") },
@@ -200,8 +195,7 @@ export default function Footer() {
               <li key={link.sectionId}>
                 <Link
                   className="hover:text-sky cursor-pointer transition-colors"
-                  to={link.sectionId}
-                  onClick={() => scrollTo(link.sectionId)}
+                  href={link.sectionId}
                 >
                   {link.label}
                 </Link>
@@ -235,8 +229,8 @@ export default function Footer() {
                   </span>
                   <div className="leading-snug flex flex-col gap-1" dir="ltr">
                     {contact?.phone1 && (
-                     <a 
-                        href={`https://wa.me/${contact.phone1}`}
+                     <a
+                        href={`https://wa.me/${String(contact.phone1).replace(/\D/g, "")}`}
                         className="hover:text-sky transition-colors"
                       >
                         {contact.phone1}
@@ -244,7 +238,7 @@ export default function Footer() {
                     )}
                     {contact?.phone2 && (
                       <a
-                        href={`https://wa.me/${contact.phone2}`}
+                        href={`https://wa.me/${String(contact.phone2).replace(/\D/g, "")}`}
                         className="hover:text-sky transition-colors"
                       >
                         {contact.phone2}

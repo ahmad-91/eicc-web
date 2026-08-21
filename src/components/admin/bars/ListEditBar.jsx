@@ -46,7 +46,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
                       style={{ display: "flex", alignItems: "center", gap: 5, border: "1.5px solid rgba(239,68,68,0.3)",
                         background: "rgba(239,68,68,0.06)", color: "rgb(239,68,68)", borderRadius: 8,
                         padding: "5px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer",
-                        fontFamily: "'Cairo',sans-serif" }}>
+                        fontFamily: "'IBM Plex Sans Arabic',sans-serif" }}>
                       <RotateCcw size={12} /> إلغاء
                     </button>
                   )}
@@ -63,7 +63,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
                   <input value={searchValue || ""} onChange={(e) => onSearchChange(e.target.value)}
                     placeholder="بحث..."
                     style={{ border: "none", outline: "none", background: "transparent",
-                      fontFamily: "'Cairo',sans-serif", fontSize: 13, color: "var(--text)",
+                      fontFamily: "'IBM Plex Sans Arabic',sans-serif", fontSize: 13, color: "var(--text)",
                       flex: 1, direction: "rtl" }} />
                   {searchValue && (
                     <button onClick={() => onSearchChange("")}
@@ -81,7 +81,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
                   <ArrowUpDown size={14} color="var(--blue)" />
                   <select value={sortOrder} onChange={(e) => onSortChange(e.target.value)}
                     style={{ border: "none", outline: "none", background: "transparent",
-                      fontFamily: "'Cairo',sans-serif", fontSize: 13, fontWeight: 600,
+                      fontFamily: "'IBM Plex Sans Arabic',sans-serif", fontSize: 13, fontWeight: 600,
                       color: "var(--navy)", cursor: "pointer", direction: "rtl" }}>
                     {defaultSortOptions.map((opt) => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>

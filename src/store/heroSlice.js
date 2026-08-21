@@ -33,7 +33,9 @@ const heroSlice = createSlice({
     error: null,
     status: "idle", // ← الحقل الجديد: 'idle' | 'loading' | 'succeeded' | 'failed'
   },
-  reducers: {},
+  reducers: {
+    resetHeroStatus: (s) => { s.status = "idle"; },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchHero.pending, (s) => {
@@ -67,6 +69,7 @@ const heroSlice = createSlice({
 });
 
 export default heroSlice.reducer;
+export const { resetHeroStatus } = heroSlice.actions;
 
 // Selectors
 export const selectHero = (s) => s.hero.data;

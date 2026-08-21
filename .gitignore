@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -8,16 +6,31 @@
 # testing
 /coverage
 
-# production
+# next.js
+/.next/
+/out/
+
+# production leftovers
 /build
+/dist
+/static
 
 # misc
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+.env
+.env*.local
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# local uploads
+/public/uploads/**
+!/public/uploads/.gitkeep
+
+# extracts / archives
+/_lovable_extract
+*.zip
+
+# IDE
+.idea
+.vscode

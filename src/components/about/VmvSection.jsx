@@ -19,7 +19,7 @@ const AllIcons = { ...HiIcons, ...BsIcons };
 export function VmvSection() {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
-  const locale = i18n.language === "ar" ? "ar" : "en";
+  const locale = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   const about = useSelector(selectAbout);
   const loading = useSelector(selectAboutLoading);
@@ -39,13 +39,8 @@ export function VmvSection() {
     ...item,
     icon: rawIcons[i]?.icon ?? rawIcons[i] ?? null,
   }));
-  console.log("locale:", locale);
-  console.log("about:", about);
-  console.log("tr:", tr);
-  console.log("vision:", vision);
 
-
-   const isRtl = i18n.language === "ar";
+  const isRtl = i18n.language?.startsWith("ar");
 
   const aosDirection = isRtl ? "fade-left" : "fade-right";
 

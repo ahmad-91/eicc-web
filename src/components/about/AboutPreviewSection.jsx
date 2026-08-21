@@ -29,7 +29,7 @@ const STAT_KEYS = [
 export function AboutPreviewSection() {
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
-  const locale = i18n.language === "ar" ? "ar" : "en";
+  const locale = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   const about = useSelector(selectAbout);
   const loading = useSelector(selectAboutLoading);

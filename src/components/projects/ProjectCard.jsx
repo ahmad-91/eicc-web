@@ -1,7 +1,7 @@
 import React from "react";
 import { DollarSign, Clock, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from 'next/navigation';
 
 const STATUS_LABELS = {
   completed: { ar: "مكتمل",       en: "Completed" },
@@ -11,11 +11,11 @@ const STATUS_LABELS = {
 export default function ProjectCard({ p, delay }) {
   const { t: translate, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("ar") ? "ar" : "en";
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const t = p.translations?.[lang] ?? p.translations?.ar ?? p.translations?.en ?? {};
 
-  const statusVal   = p.translations?.ar?.status ?? p.status ?? "";
+  const statusVal   = p.translations?.ar?.status || p.translations?.en?.status || p.status || "";
   const statusLabel = STATUS_LABELS[statusVal]?.[lang] ?? statusVal;
   const statusClass = statusVal === "completed" ? "done" : "wip";
 
@@ -24,7 +24,7 @@ export default function ProjectCard({ p, delay }) {
       className="proj-card h-100"
       data-aos="fade-up"
       data-aos-delay={delay}
-      onClick={() => navigate(`/projects/${p.slug}`)}
+      onClick={() => router.push(`/projects/${p.slug}`)}
       style={{ cursor: "pointer" }}
     >
       <div className="proj-img-wrap">
@@ -80,7 +80,7 @@ export default function ProjectCard({ p, delay }) {
           className="inline-flex flex-row items-center justify-center gap-2 w-fit mt-3.5 px-5 py-2.5 rounded-full border border-white/25 bg-white/10 text-white text-[13px] font-bold tracking-wide backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-navy hover:border-white hover:-translate-y-0.5 hover:shadow-lg"
           onClick={(e) => {
             e.stopPropagation();
-            navigate(`/projects/${p.slug}`);
+            router.push(`/projects/${p.slug}`);
           }}
         >
           <Eye size={15} />

@@ -10,7 +10,7 @@ import { selectContact } from "../../store/contactSlice";
 
 export default function FloatingButtons() {
   const contact = useSelector(selectContact);
-  const waNumber = contact?.whatsapp || contact?.phone1 || "";
+  const waNumber = String(contact?.social?.whatsapp || contact?.phone1 || "").replace(/\D/g, "");
 
   const [show, setShow] = useState(false);
 
@@ -42,14 +42,14 @@ export default function FloatingButtons() {
 
       {/* ── زر الواتساب — يمين ── */}
       <div
-        className={`fixed bottom-6 left-7 z-[2000] transition-all duration-300 ${show ? visible : hidden}`}
+        className={`fixed bottom-6 left-7 z-[2000] transition-all duration-300 ${show && waNumber ? visible : hidden}`}
       >
         {/* حلقة الـ pulse */}
         <span className="wa-pulse" aria-hidden="true" />
 
         <button
           title="تواصل عبر واتساب"
-          onClick={() => window.open(`https://wa.me/${waNumber}`, "_blank")}
+          onClick={() => waNumber && window.open(`https://wa.me/${waNumber}`, "_blank")}
           className="relative w-[60px] h-[60px] rounded-full
             bg-gradient-to-br from-[#25d366] to-[#128c7e] text-white
             flex items-center justify-center

@@ -1,8 +1,10 @@
+@import "./fonts.css";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
-  --font-cairo: "Cairo", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", sans-serif;
+  --font-cairo: "IBM Plex Sans Arabic", sans-serif;
 
   /* EICC brand — deep indigo blue derived from logo */
   --color-navy: #0f1147;
@@ -37,9 +39,10 @@
   html {
      scroll-behavior: smooth;
     overflow-x: clip;
+    font-family: "IBM Plex Sans Arabic", sans-serif;
   }
   body {
-    font-family: "Cairo", sans-serif;
+    font-family: "IBM Plex Sans Arabic", sans-serif;
     background-color: var(--color-cream);
     color: #0a1628;
     overflow-x: clip;
@@ -79,11 +82,11 @@
     box-shadow: 0 12px 30px -12px rgba(43, 37, 133, 0.55);
   }
   /* ─── Buttons ─── */
-.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;background:linear-gradient(135deg,var(--navy) 0%,var(--primary) 35%,var(--sky) 100%);color:#fff;font-weight:700;font-family:'Cairo',sans-serif;font-size:14px;border:none;cursor:pointer;transition:all .3s;box-shadow:var(--shadow-brand)}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;background:linear-gradient(135deg,var(--navy) 0%,var(--primary) 35%,var(--sky) 100%);color:#fff;font-weight:700;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;border:none;cursor:pointer;transition:all .3s;box-shadow:var(--shadow-brand)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(43,37,133,.42)}
-.btn-outline-light{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);font-weight:700;font-family:'Cairo',sans-serif;font-size:14px;cursor:pointer;transition:all .3s}
+.btn-outline-light{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);font-weight:700;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;cursor:pointer;transition:all .3s}
 .btn-outline-light:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
-.btn-soft3{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:14px;background:rgba(43,37,133,.08);color:var(--primary);font-weight:700;font-family:'Cairo',sans-serif;font-size:14px;border:none;cursor:pointer;transition:all .3s}
+.btn-soft3{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:14px;background:rgba(43,37,133,.08);color:var(--primary);font-weight:700;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14px;border:none;cursor:pointer;transition:all .3s}
 .btn-soft:hover{background:var(--color-primary);color:#fff;transform:translateY(-1px)}
 
   .btn-cta:hover {
