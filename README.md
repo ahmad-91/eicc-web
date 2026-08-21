@@ -63,17 +63,20 @@ npm run dev
 
 1. اربط المستودع وأضف المتغيرات من `.env.example`
 2. تأكد من وجود:
-   - `DATABASE_URL` (Neon)
+   - `DATABASE_URL` (Neon / Netlify DB)
    - `JWT_SECRET` (قوي، ≥ 16 حرف)
    - `ADMIN_EMAIL` / `ADMIN_PASSWORD`
    - `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`
-3. البناء عبر `netlify.toml` (`npm run build` + `@netlify/plugin-nextjs`)
-4. بعد أول نشر شغّل مرة واحدة (محلياً مع نفس `DATABASE_URL`):
+3. البناء عبر `netlify.toml` يشغّل تلقائياً: `prisma generate` → **`prisma db push`** → `next build`
+4. أول مرة فقط أنشئ الأدمن:
    ```bash
-   npx prisma db push
    npm run db:seed
    ```
+   (محلياً مع نفس `DATABASE_URL`)
 5. غيّر كلمة مرور الأدمن فوراً من لوحة التحكم
+
+> تغيير شكل الجداول في `prisma/schema.prisma` يُطبَّق مع كل نشر تلقائياً.  
+> `db:seed` لا يُشغَّل مع النشر حتى لا تُستبدل كلمة مرور الأدمن.
 
 ## الهيكل
 
