@@ -16,10 +16,56 @@ import {
 } from "store/heroSlice";
 import { selectAbout } from "store/aboutSlice";
 
+const FALLBACK_HERO = "/assets/hero.jpg";
+
+function mediaSrc(value) {
+  if (!value) return null;
+  return typeof value === "object" && value.src ? value.src : value;
+}
+
+function heroStillSrc(hero) {
+  const image = mediaSrc(hero?.image);
+  if (image && !isVideo(image)) return image;
+  return FALLBACK_HERO;
+}
+
+function isRemoteUnoptimized(src) {
+  return typeof src === "string" && src.startsWith("http") && !src.includes("cloudinary");
+}
+
+function HeroStill({ src, animate }) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      priority
+      sizes="100vw"
+      className={`object-cover object-center ${animate ? "hero-zoom" : ""}`}
+      unoptimized={isRemoteUnoptimized(src)}
+    />
+  );
+}
+
+function HeroOverlay({ rtl }) {
+  return (
+    <div
+      className={
+        rtl
+          ? "absolute inset-0 bg-gradient-to-l from-navy via-navy/80 to-navy/35"
+          : "absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/35"
+      }
+      aria-hidden
+    />
+  );
+}
+
 export function HeroSectionSkeleton() {
   return (
-    <section className="hero-block relative min-h-[88vh] flex items-center overflow-hidden bg-navy animate-pulse">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24 w-full">
+    <section className="hero-block relative min-h-[70vh] md:min-h-[88vh] flex items-center overflow-hidden bg-navy">
+      <HeroStill src={FALLBACK_HERO} animate={false} />
+      <HeroOverlay rtl />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24 w-full animate-pulse">
         <div className="h-6 w-40 rounded-full bg-white/20 mb-6" />
         <div className="h-14 w-3/4 rounded bg-white/20 mb-4" />
         <div className="h-14 w-1/2 rounded bg-white/20 mb-8" />
@@ -32,11 +78,6 @@ export function HeroSectionSkeleton() {
       </div>
     </section>
   );
-}
-
-function mediaSrc(value) {
-  if (!value) return null;
-  return typeof value === "object" && value.src ? value.src : value;
 }
 
 export function HeroSection() {
@@ -65,9 +106,10 @@ export function HeroSection() {
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  const mediaUrl = mediaSrc(hero?.image);
-  const bgVideo = mediaSrc(hero?.video) || (isVideo(mediaUrl) ? mediaUrl : null);
-  const bgImage = bgVideo ? null : mediaUrl;
+  const stillSrc = heroStillSrc(hero);
+  const cmsImage = mediaSrc(hero?.image);
+  const bgVideo = mediaSrc(hero?.video) || (isVideo(cmsImage) ? cmsImage : null);
+  const showVideo = Boolean(bgVideo) && !reduceMotion;
   const autoplay = (hero?.videoAutoplay ?? true) && !reduceMotion;
 
   const tr = hero?.translations?.[lang] ?? {};
@@ -104,40 +146,25 @@ export function HeroSection() {
       skeleton={<HeroSectionSkeleton />}
       dataList={hero ? 1 : 0}
     >
-      <section className="hero-block relative min-h-[88vh] flex items-center overflow-hidden">
-        {bgVideo ? (
+      <section className="hero-block relative min-h-[70vh] md:min-h-[88vh] flex items-center overflow-hidden bg-navy">
+        <HeroStill src={stillSrc} animate={!reduceMotion && !showVideo} />
+
+        {showVideo && (
           <video
             ref={videoRef}
             src={bgVideo}
+            poster={stillSrc}
             autoPlay={autoplay}
             muted
             loop
             playsInline
-            className={`absolute inset-0 w-full h-full object-cover ${reduceMotion ? "" : "hero-zoom"}`}
+            className="absolute inset-0 w-full h-full object-cover object-center"
           />
-        ) : bgImage ? (
-          <Image
-            src={bgImage}
-            alt={title}
-            fill
-            priority
-            sizes="100vw"
-            className={`object-cover ${reduceMotion ? "" : "hero-zoom"}`}
-            unoptimized={!String(bgImage).includes("cloudinary") && String(bgImage).startsWith("http")}
-          />
-        ) : (
-          <div className="absolute inset-0 bg-navy" />
         )}
 
-        <div
-          className={
-            lang === "ar"
-              ? "absolute inset-0 bg-gradient-to-l from-navy via-navy/75 to-navy/25"
-              : "absolute inset-0 bg-gradient-to-r from-navy via-navy/75 to-navy/25"
-          }
-        />
+        <HeroOverlay rtl={lang === "ar"} />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-28 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24 md:py-28 w-full">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skylight/20 text-skylight text-xs font-bold mb-6 ring-1 ring-skylight/40">
             <span className="w-2 h-2 rounded-full bg-skylight" />
             {t("heroSection.badge", companyVars)}
@@ -177,11 +204,12 @@ export function HeroSection() {
           )}
         </div>
 
-        {bgVideo && (
+        {showVideo && (
           <button
             type="button"
             className="hero-media-toggle"
             onClick={toggleVideo}
+            aria-pressed={!paused}
           >
             {paused ? t("a11y.playVideo") : t("a11y.pauseVideo")}
           </button>
