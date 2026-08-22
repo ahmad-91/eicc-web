@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { Icon, toneVars } from "components/common/Icon";
 import { SectionHeading } from "components/common/SectionHeading";
 import { PageHero } from "components/common/PageShell";
 import { SectorsSection } from "components/services/SectorsSection";
-import { serviceKeys } from "components/services/ServicesSection";
+import { ServiceCard } from "components/services/ServiceCard";
+import { serviceAnchorId, serviceKeys } from "components/services/serviceData";
 import heroServices from "assets/hero-services.jpg";
 
-// أسماء علامات تجارية — ثابتة بالإنجليزي بالحالتين، ما بتحتاج ترجمة
 const LIGHTING_BRANDS = ["LEDS C4", "Salvi", "B.Lux", "Flossirari", "Mazda"];
 
 export default function ServicesPage() {
@@ -33,27 +32,20 @@ export default function ServicesPage() {
             }
             desc={t("servicesSection.desc")}
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {serviceKeys.map((s, i) => (
-              <div key={s.key} data-aos="fade-up" data-aos-delay={i * 55}>
-                <div className="card-surface p-6 hover:-translate-y-1 hover:shadow-lift transition h-full">
-                  <div className="tile mb-4" style={toneVars(s.tone)}>
-                    <Icon name={s.icon} size={26} />
-                  </div>
-                  <h3 className="font-bold text-navy mb-2">
-                    {t(`servicesSection.items.${s.key}.title`)}
-                  </h3>
-                  <p className="text-sm text-slate-500 leading-relaxed">
-                    {t(`servicesSection.items.${s.key}.desc`)}
-                  </p>
-                </div>
-              </div>
+              <ServiceCard
+                key={s.key}
+                serviceKey={s.key}
+                IconCmp={s.Icon}
+                index={i}
+                id={serviceAnchorId(s.key)}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Sectors / Applications — dark section */}
       <SectorsSection />
 
       <section className="py-[88px] px-[5%] bg-pale/40">
@@ -63,7 +55,8 @@ export default function ServicesPage() {
             num={t("servicesPage.lighting.kicker")}
             title={
               <>
-                {t("servicesPage.lighting.titlePrefix")} <em>{t("servicesPage.lighting.titleEm")}</em>
+                {t("servicesPage.lighting.titlePrefix")}{" "}
+                <em>{t("servicesPage.lighting.titleEm")}</em>
               </>
             }
             desc={t("servicesPage.lighting.desc")}

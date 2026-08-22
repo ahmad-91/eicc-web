@@ -165,6 +165,7 @@
     "titleSuffix": "for Every Project",
     "desc": "From civil works to electromechanical, clean rooms, solar energy, and building management systems.",
     "buttonLabel": "View All Services",
+    "learnMore": "Service details",
     "items": {
       "civil":         { "title": "Civil & Architectural Contracting",      "desc": "Turnkey execution of civil and architectural construction projects." },
       "industrial":    { "title": "Specialized Construction",               "desc": "Industrial facilities and steel structures." },

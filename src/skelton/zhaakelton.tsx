@@ -69,58 +69,39 @@ function SkCircle({
 
 export function AboutPreviewSkeleton() {
   return (
-    <section className="py-[88px] px-[5%]">
-      <div className="max-w-[1280px] mx-auto grid md:grid-cols-2 gap-12 items-start">
-
-        {/* الصورة — order-2 */}
-        <div className="order-2 md:order-2 relative">
-          {/* الصورة الرئيسية */}
-          <SkBlock w="100%" h="420px" rounded="24px" />
-
-          {/* شارة ISO */}
-          <div className="absolute bottom-6 left-6 bg-white dark:bg-darksurface rounded-2xl shadow-lift px-4 py-3 flex items-center gap-3 max-w-[240px]">
-            <SkBlock w="44px" h="44px" rounded="12px" className="shrink-0" />
-            <div className="flex flex-col gap-2 flex-1">
-              <SkLine w="90px" h="12px" rounded="5px" />
-              <SkLine w="120px" h="10px" rounded="5px" />
+    <section className="section bg-white dark:bg-darkbg">
+      <div className="max-w-8xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="flex flex-col">
+            <SkLine w="75%" h="36px" rounded="8px" className="mb-2" />
+            <SkLine w="55%" h="36px" rounded="8px" className="mb-6" />
+            <div className="flex flex-col gap-[10px] mt-2">
+              <SkLine w="100%" h="14px" rounded="6px" />
+              <SkLine w="97%"  h="14px" rounded="6px" />
+              <SkLine w="90%"  h="14px" rounded="6px" />
+              <SkLine w="70%"  h="14px" rounded="6px" />
             </div>
+          </div>
+          <div className="relative">
+            <SkBlock w="100%" h="420px" rounded="24px" />
           </div>
         </div>
 
-        {/* النص — order-1 */}
-        <div className="order-1 md:order-1 flex flex-col">
-
-          {/* Kicker */}
-          <SkLine w="80px" h="13px" rounded="100px" className="mb-4" />
-
-          {/* العنوان */}
-          <SkLine w="75%" h="36px" rounded="8px" className="mb-2" />
-          <SkLine w="55%" h="36px" rounded="8px" className="mb-6" />
-
-          {/* الوصف */}
-          <div className="flex flex-col gap-[10px] mt-2">
-            <SkLine w="100%" h="14px" rounded="6px" />
-            <SkLine w="97%"  h="14px" rounded="6px" />
-            <SkLine w="90%"  h="14px" rounded="6px" />
-            <SkLine w="70%"  h="14px" rounded="6px" />
-          </div>
-
-          {/* الإحصائيات */}
-          <div className="mt-8 grid grid-cols-3 gap-5 bg-white/50 dark:bg-white/5 p-4 rounded-3xl">
+        <div className="mt-12 lg:mt-16 rounded-3xl border border-primary/10 dark:border-white/10 overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-3 rounded-xl p-4">
-                {/* أيقونة */}
-                <SkBlock w="30px" h="30px" rounded="8px" className="shrink-0" />
-                <div className="flex flex-col gap-2">
-                  {/* الرقم */}
-                  <SkLine w="40px" h="22px" rounded="6px" />
-                  {/* التسمية */}
-                  <SkLine w="55px" h="10px" rounded="5px" />
-                </div>
+              <div
+                key={i}
+                className={`flex flex-col items-center gap-3 px-4 py-10 ${
+                  i > 0 ? "border-t sm:border-t-0 sm:border-s border-primary/10 dark:border-white/10" : ""
+                }`}
+              >
+                <SkBlock w="48px" h="48px" rounded="16px" />
+                <SkLine w="56px" h="28px" rounded="8px" />
+                <SkLine w="110px" h="12px" rounded="6px" />
               </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>
@@ -132,7 +113,7 @@ export function AboutPreviewSkeleton() {
    ════════════════════════════════════════════════════════════════ */
 export function VmvSkeleton() {
   return (
-    <div className="vmv-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="vmv-grid">
       {Array.from({ length: 3 }).map((_, i) => (
         <div key={i} className="sticky-card">
 

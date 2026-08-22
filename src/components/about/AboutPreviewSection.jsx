@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { Award, Building2, ShieldCheck, Layers } from "lucide-react";
-import { Kicker, SectionHeading } from "../common/SectionHeading";
-import { Icon } from "../common/Icon";
+import { SectionHeading } from "../common/SectionHeading";
 import AsyncWidget from "utils/AsyncWidget";
 import {
   fetchAbout,
@@ -16,15 +15,30 @@ import { AboutPreviewSkeleton } from "skelton/zhaakelton";
 const STAT_ICONS = {
   award: Award,
   building: Building2,
-  "shield-check": ShieldCheck,
   layers: Layers,
 };
 
-const STAT_KEYS = [
-  { key: "award", icon: "award" },
-  { key: "building", icon: "building" },
-  { key: "layers", icon: "layers" },
-];
+function StatCell({ icon, value, label }) {
+  const StatIcon = STAT_ICONS[icon] || Award;
+
+  return (
+    <div className="flex flex-col items-center justify-center text-center gap-3 px-4 py-8 sm:py-10">
+      <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:bg-sky/15 dark:text-sky flex items-center justify-center shrink-0">
+        <StatIcon size={22} strokeWidth={1.8} aria-hidden />
+      </div>
+      <p
+        className="font-extrabold text-3xl md:text-[2.15rem] text-navy dark:text-white tabular-nums leading-none tracking-tight"
+        dir="ltr"
+      >
+        <span className="text-primary dark:text-sky">+</span>
+        {value}
+      </p>
+      <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed min-h-[2.6em] max-w-[11rem]">
+        {label}
+      </p>
+    </div>
+  );
+}
 
 export function AboutPreviewSection() {
   const dispatch = useDispatch();
@@ -40,17 +54,16 @@ export function AboutPreviewSection() {
   }, [dispatch]);
 
   const tr = about?.translations?.[locale] || {};
-  const title = tr.title || "";
-  const desc = tr.description || "";
+  const title = tr.title || t("aboutPreview.title");
+  const desc = tr.description || t("aboutPage.hero.subtitle", { name: t("aboutPage.companyName") });
   const image = about?.images?.[0] || null;
+  const iso = about?.isoCertificate || t("aboutPreview.certifiedBadge.subtitle");
 
-  const stats = about?.stats
-    ? [
-        { value: `${about.stats.years}+`, icon: "award" },
-        { value: `${about.stats.services}+`, icon: "building" },
-        { value: `${about.stats.projects}+`, icon: "layers" },
-      ]
-    : STAT_KEYS.map((s) => ({ value: "—", icon: s.icon }));
+  const stats = [
+    { key: "award", icon: "award", value: about?.stats?.years ?? 0 },
+    { key: "building", icon: "building", value: about?.stats?.projects ?? 0 },
+    { key: "layers", icon: "layers", value: about?.stats?.services ?? 0 },
+  ];
 
   return (
     <AsyncWidget
@@ -58,67 +71,75 @@ export function AboutPreviewSection() {
       error={error}
       skeleton={<AboutPreviewSkeleton />}
     >
-      <section className=" bg-white  ">
-        <div className="max-w-8xl mx-auto grid md:grid-cols-2 gap-12 items-start">
-          {/* الصورة */}
-          <div className="order-2 md:order-2 relative" data-aos="fade-left">
-            {image && (
-              <img
-                src={image}
-                alt={t("aboutPreview.images.team")}
-                className="w-full h-120 object-cover rounded-3xl shadow-lift"
+      <section className="section bg-white dark:bg-darkbg">
+        <div className="max-w-8xl mx-auto">
+          <div
+            className={
+              image
+                ? "grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
+                : "max-w-3xl mx-auto text-center"
+            }
+          >
+            <div data-aos="fade-up">
+              <SectionHeading
+                align={image ? "start" : "center"}
+                title={
+                  <span dangerouslySetInnerHTML={{ __html: title }} />
+                }
+                desc={desc}
               />
-            )}
-
-            {/* شارة ISO */}
-            <div className="absolute bottom-6 left-6 bg-white rounded-2xl shadow-lift px-4 py-3 flex items-center gap-3 max-w-[240px]">
-              <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <ShieldCheck size={20} />
-              </div>
-              <div className="text-start">
-                <div className="font-bold text-sm text-slate-700">
-                  {t("aboutPreview.certifiedBadge.title")}
-                </div>
-                <div className="text-xs text-slate-400 mt-0.5">
-                 {about?.isoCertificate}
-                </div>
-              </div>
             </div>
-          </div>
-          {/* النص */}
-          <div className="order-1 md:order-1" data-aos="fade-right">
-<SectionHeading
-  title={
-    <span
-      dangerouslySetInnerHTML={{ __html: title }}
-    />
-  }
- />            <p className="section-desc mx-0 mt-6 text-right">{desc}</p>
-            {/* الإحصائيات */}
-            <div className=" " data-aos="zoom-in" data-aos-delay={100}>
-              <div className="mt-8   grid grid-cols-3 gap-2 bg-white/50 p-4 rounded-3xl shadow-soft">
-                {stats.map((s, i) => {
-                  const StatIcon = STAT_ICONS[s.icon] || Award;
-                  return (
-                    <div
-                      key={i}
-                      className="flex items-center gap-3 rounded-xl p-4"
-                    >
-                      <StatIcon size={30} className="text-primary shrink-0" />
-                      <div className="text-start">
-                        <div className="font-bold text-2xl text-navy leading-none">
-                          {s.value}
-                        </div>
-                        <div className="text-xs text-slate-500 mt-1 leading-relaxed">
-                          {t(`aboutPreview.stats.${s.icon}`)}
-                        </div>
+
+            {image && (
+              <div className="relative" data-aos="fade-up" data-aos-delay={80}>
+                <img
+                  src={image}
+                  alt={t("aboutPreview.images.team")}
+                  className="w-full h-[380px] md:h-[460px] object-cover rounded-3xl shadow-lift"
+                />
+                {iso && (
+                  <div className="absolute bottom-5 start-5 bg-white dark:bg-darksurface rounded-2xl shadow-lift px-4 py-3 flex items-center gap-3 max-w-[250px]">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary dark:bg-sky/15 dark:text-sky flex items-center justify-center shrink-0">
+                      <ShieldCheck size={20} />
+                    </div>
+                    <div className="text-start min-w-0">
+                      <div className="font-bold text-sm text-navy dark:text-white">
+                        {t("aboutPreview.certifiedBadge.title")}
+                      </div>
+                      <div className="text-xs text-slate-400 mt-0.5 truncate">
+                        {iso}
                       </div>
                     </div>
-                  );
-                })}
+                  </div>
+                )}
               </div>
+            )}
+          </div>
+
+          <div
+            className="mt-12 lg:mt-16 rounded-3xl border border-primary/10 dark:border-white/10 bg-cream/80 dark:bg-darksurface shadow-soft overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay={120}
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-3">
+              {stats.map((s, i) => (
+                <div
+                  key={s.key}
+                  className={
+                    i > 0
+                      ? "border-t sm:border-t-0 sm:border-s border-primary/10 dark:border-white/10"
+                      : ""
+                  }
+                >
+                  <StatCell
+                    icon={s.icon}
+                    value={s.value}
+                    label={t(`aboutPreview.stats.${s.icon}`)}
+                  />
+                </div>
+              ))}
             </div>
-          </div>{" "}
+          </div>
         </div>
       </section>
     </AsyncWidget>

@@ -73,10 +73,13 @@ function StatIconCard({ icon, label, count, color }) {
       >
         <IconComp size={24} style={iconStyle} />
       </div>
-      <div>
+      <div className="text-center w-full">
         <p className="font-extrabold text-navy text-base">{label}</p>
         {count !== undefined && (
-          <p className="text-primary text-sm font-bold mt-1">{count}+</p>
+          <p className="text-primary text-sm font-bold mt-1" dir="ltr">
+            <span>+</span>
+            {count}
+          </p>
         )}
       </div>
     </div>
@@ -100,7 +103,10 @@ function StatIconCard2({ icon, label, count, color }) {
       <div className="text-center w-full">
         <p className="font-extrabold text-navy text-base">{label}</p>
         {count !== undefined && (
-          <p className="text-primary text-sm font-bold mt-1">{count}+</p>
+          <p className="text-primary text-sm font-bold mt-1" dir="ltr">
+            <span>+</span>
+            {count}
+          </p>
         )}
       </div>
     </div>
