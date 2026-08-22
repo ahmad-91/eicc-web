@@ -54,7 +54,12 @@
     "projects": "Projects",
     "certifications": "Certifications"
   },
-  "copyright": "All rights reserved © {{year}} Al-Emad Integrated Contracting."
+  "copyright": "All rights reserved © {{year}} Al-Emad Integrated Contracting.",
+  "errors": {
+    "social": "Could not load social links",
+    "company": "Could not load company information",
+    "contact": "Could not load contact details"
+  }
 },  "aboutPage": {
     "companyName": "Al-Emad Integrated Contracting Co.",
     "hero": {
@@ -234,7 +239,8 @@
   "clientsSection": {
     "kicker": "06 · Partners in Success",
     "title": "Contractors",
-    "titleEm": "Our Clients"
+    "titleEm": "Our Clients",
+    "empty": "Nothing to show yet"
   },
  "certCard": {
   "fields": {
@@ -453,7 +459,46 @@
   "description": "Integrated solutions in civil contracting, fit-out works, and electromechanical services — led by {{founder}} with {{founderExp}}.",
   "viewProjects": "View Our Projects",
   "requestQuote": "Request a Quote"
-},"errorPage": {
+},
+  "logo": { "alt": "EICC logo" },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "toggleTheme": "Toggle theme",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "breadcrumbs": "Breadcrumb",
+    "backToTop": "Back to top",
+    "whatsapp": "Contact via WhatsApp",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video",
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "twitter": "X",
+      "tiktok": "TikTok",
+      "snapchat": "Snapchat",
+      "telegram": "Telegram",
+      "youtube": "YouTube"
+    }
+  },
+  "projectDetail": {
+    "location": "Location",
+    "date": "Date",
+    "duration": "Duration",
+    "value": "Value",
+    "client": "Client",
+    "description": "Project description",
+    "gallery": "Project gallery",
+    "overview": "Overview",
+    "story": "Project story",
+    "photo": "Photo {{n}} of {{title}}",
+    "next": "Next photo",
+    "prev": "Previous photo"
+  },
+"errorPage": {
   "variants": {
     "net": {
       "code": "Network Error",
@@ -544,6 +589,8 @@
     "title": "Let's Start the Conversation",
     "desc": "Our team is ready to respond to your inquiries during official working hours."
   },
+  "infoHeading": "Contact details",
+  "infoLead": "Reach us through any of the channels below. Our team will respond as soon as possible.",
   "info": {
     "address": "Office Address",
     "phone": "Phone Numbers",

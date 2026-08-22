@@ -6,7 +6,7 @@ import { ServiceCard } from "components/services/ServiceCard";
 import { serviceAnchorId, serviceKeys } from "components/services/serviceData";
 import heroServices from "assets/hero-services.jpg";
 
-const LIGHTING_BRANDS = ["LEDS C4", "Salvi", "B.Lux", "Flossirari", "Mazda"];
+const LIGHTING_BRANDS = ["LEDS C4", "Salvi", "B.Lux", "Foscarini", "Mazda"];
 
 export default function ServicesPage() {
   const { t } = useTranslation();
@@ -20,8 +20,8 @@ export default function ServicesPage() {
         subtitle={t("servicesPage.hero.subtitle")}
       />
 
-      <section className="py-[88px] px-[5%]">
-        <div className="max-w-[1280px] mx-auto">
+      <section className="section bg-white dark:bg-darkbg">
+        <div className="max-w-7xl mx-auto">
           <SectionHeading
             align="center"
             num={t("servicesPage.services.kicker")}
@@ -37,7 +37,7 @@ export default function ServicesPage() {
               <ServiceCard
                 key={s.key}
                 serviceKey={s.key}
-                IconCmp={s.Icon}
+                icon={s.icon}
                 index={i}
                 id={serviceAnchorId(s.key)}
               />
@@ -48,8 +48,8 @@ export default function ServicesPage() {
 
       <SectorsSection />
 
-      <section className="py-[88px] px-[5%] bg-pale/40">
-        <div className="max-w-[1280px] mx-auto text-center">
+      <section className="section bg-pale/40 dark:bg-darksurface/40">
+        <div className="max-w-7xl mx-auto text-center">
           <SectionHeading
             align="center"
             num={t("servicesPage.lighting.kicker")}
@@ -65,7 +65,7 @@ export default function ServicesPage() {
             {LIGHTING_BRANDS.map((b) => (
               <span
                 key={b}
-                className="px-6 py-3 rounded-xl bg-white border border-primary/10 font-bold text-navy shadow-sm"
+                className="px-6 py-3 rounded-xl bg-white dark:bg-darksurface border border-primary/10 dark:border-white/10 font-bold text-navy dark:text-white shadow-sm"
               >
                 {b}
               </span>

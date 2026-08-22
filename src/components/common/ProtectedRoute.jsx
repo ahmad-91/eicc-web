@@ -14,7 +14,7 @@ export default function ProtectedRoute({ children }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#03045e",
+          background: "#0f1147",
         }}
       >
         <div

@@ -35,8 +35,8 @@ const items = contractors.map((c) => ({
   image: c.image ?? null,
 }));
   return (
-    <section className="bg-white">
-      <div className="max-w-8xl mx-auto">
+    <section className="bg-white dark:bg-darkbg">
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
           title={
             <>

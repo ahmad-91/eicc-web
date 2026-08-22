@@ -2,6 +2,21 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
+import Image from "next/image";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+  Twitter,
+  Send,
+  Music2,
+  MessageCircle,
+  Globe,
+} from "lucide-react";
 import {
   fetchContact,
   selectContact,
@@ -13,30 +28,18 @@ import {
   selectAbout,
   selectAboutError,
   selectAboutStatus,
-} from "../../store/aboutSlice"; // ← عدّل أسماء الـ selectors/actions حسب slice الحقيقي عندك
-import {
-  BiSolidPhone,
-  BiSolidEnvelope,
-  BiSolidMap,
-  BiLogoFacebook,
-  BiLogoInstagram,
-  BiLogoWhatsapp,
-} from "react-icons/bi";
-import {
-  BsLinkedin, BsTwitterX, BsTiktok, BsSnapchat, BsTelegram, BsYoutube, BsGlobe2,
-} from "react-icons/bs";
+} from "../../store/aboutSlice";
 
-// المنصات بالكلاسات (بدل الألوان الـ inline) — الكلاسات لازم تكون معرّفة بالـ CSS
 const SOCIAL_META = {
-  facebook:  { Icon: BiLogoFacebook,  cls: "social-fb" },
-  instagram: { Icon: BiLogoInstagram, cls: "social-ig" },
-  whatsapp:  { Icon: BiLogoWhatsapp,  cls: "social-wa" },
-  linkedin:  { Icon: BsLinkedin,      cls: "social-li" },
-  twitter:   { Icon: BsTwitterX,      cls: "social-x" },
-  tiktok:    { Icon: BsTiktok,        cls: "social-tiktok" },
-  snapchat:  { Icon: BsSnapchat,      cls: "social-snap" },
-  telegram:  { Icon: BsTelegram,      cls: "social-tg" },
-  youtube:   { Icon: BsYoutube,       cls: "social-yt" },
+  facebook:  { Icon: Facebook,  cls: "social-fb" },
+  instagram: { Icon: Instagram, cls: "social-ig" },
+  whatsapp:  { Icon: MessageCircle, cls: "social-wa" },
+  linkedin:  { Icon: Linkedin,      cls: "social-li" },
+  twitter:   { Icon: Twitter,       cls: "social-x" },
+  tiktok:    { Icon: Music2,        cls: "social-tiktok" },
+  snapchat:  { Icon: Send,          cls: "social-snap" },
+  telegram:  { Icon: Send,          cls: "social-tg" },
+  youtube:   { Icon: Youtube,       cls: "social-yt" },
 };
 
 // ترتيب ظهور الأيقونات بالفوتر — عدّل الترتيب هون إذا حبيت
@@ -119,41 +122,44 @@ export default function Footer() {
   const activeSocialKeys = SOCIAL_ORDER.filter((key) => contact?.social?.[key]);
 
   return (
-    <footer className="border-t bg-navy dark:bg-darkbg text-white px-[5%] pt-16 pb-8">
+    <footer className="border-t bg-navy dark:bg-darkbg text-white px-6 md:px-8 pt-16 pb-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:[grid-template-columns:2fr_1fr_0.6fr_1.2fr] gap-10 lg:gap-12 mb-12">
 
         {/* ── التعريف ── */}
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex flex-col items-start gap-0 mb-4 mt-0">
-            <img
+            <Image
               src="/logo22.png"
-              alt=""
-              className="w-auto h-16 h-auto object-contain"
+              alt={t("logo.alt")}
+              width={160}
+              height={48}
+              className="w-auto h-12 object-contain"
             />
             <span className="text-sm font-bold text-white">
               {t("footer.companyName")}
             </span>
           </div>
-          <p className="text-sm text-white/55 leading-loose mb-6">
+          <p className="text-sm text-white/80 leading-relaxed mb-6">
             {t("footer.description")}
           </p>
           <div className="flex gap-2.5 flex-wrap">
             {contactError ? (
-              <ErrorBlock message="تعذّر تحميل روابط التواصل الاجتماعي" />
+              <ErrorBlock message={t("footer.errors.social")} />
             ) : contactLoading ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <SkBlock key={`ph-${i}`} w="42px" h="42px" rounded="10px" className="!bg-white/10" />
               ))
             ) : (
               activeSocialKeys.map((key) => {
-                const { Icon, cls } = SOCIAL_META[key] || { Icon: BsGlobe2, cls: "" };
+                const { Icon, cls } = SOCIAL_META[key] || { Icon: Globe, cls: "" };
                 return (
                   <a
                     key={key}
                     href={contact.social[key]}
                     target="_blank"
                     rel="noreferrer"
-                    className={`social-icon-link ${cls} w-[42px] h-[42px] rounded-[10px] bg-white/10 flex items-center justify-center cursor-pointer transition-all duration-300 hover:-translate-y-1`}
+                    className={`social-icon-link ${cls} w-[42px] h-[42px] rounded-[10px] bg-white/10 flex items-center justify-center cursor-pointer transition-colors duration-200`}
+                    aria-label={t(`a11y.social.${key}`, { defaultValue: key })}
                   >
                     <Icon size={22} />
                   </a>
@@ -167,7 +173,7 @@ export default function Footer() {
         <div>
           <h4 className="font-bold mb-5">{t("footer.companyInfoTitle")}</h4>
           {aboutError ? (
-            <ErrorBlock message="تعذّر تحميل معلومات الشركة" />
+            <ErrorBlock message={t("footer.errors.company")} />
           ) : aboutLoading ? (
             <ul className="flex flex-col gap-4 mt-6">
               {Array.from({ length: 4 }).map((_, i) => (
@@ -177,7 +183,7 @@ export default function Footer() {
               ))}
             </ul>
           ) : (
-            <ul className="flex flex-col gap-2.5 text-sm text-white/55">
+            <ul className="flex flex-col gap-2.5 text-sm text-white/80">
               {COMPANY_INFO.map((item) => (
                 <li key={item.label}>
                   {item.label}: <span dir="ltr">{item.value}</span>
@@ -190,7 +196,7 @@ export default function Footer() {
         {/* ── روابط سريعة ── */}
         <div>
           <h4 className="font-bold mb-5">{t("footer.quickLinksTitle")}</h4>
-          <ul className="flex flex-col gap-2.5 text-sm text-white/55">
+          <ul className="flex flex-col gap-2.5 text-sm text-white/80">
             {NAV_LINKS.map((link) => (
               <li key={link.sectionId}>
                 <Link
@@ -208,7 +214,7 @@ export default function Footer() {
         <div>
           <h4 className="font-bold mb-5">{t("footer.contactTitle")}</h4>
           {contactError ? (
-            <ErrorBlock message="تعذّر تحميل بيانات التواصل" />
+            <ErrorBlock message={t("footer.errors.contact")} />
           ) : contactLoading ? (
             <ul className="flex flex-col gap-4 mt-6">
               {Array.from({ length: 3 }).map((_, i) => (
@@ -221,11 +227,11 @@ export default function Footer() {
               ))}
             </ul>
           ) : (
-            <ul className="flex flex-col gap-4 text-sm text-white/70">
+            <ul className="flex flex-col gap-4 text-sm text-white/85">
               {(contact?.phone1 || contact?.phone2) && (
                 <li className="flex items-start gap-3">
                   <span className="w-7 h-7 rounded-[7px] bg-white/10 flex items-center justify-center shrink-0">
-                    <BiSolidPhone size={16} className="text-skylight" />
+                    <Phone size={16} className="text-skylight" />
                   </span>
                   <div className="leading-snug flex flex-col gap-1" dir="ltr">
                     {contact?.phone1 && (
@@ -250,9 +256,9 @@ export default function Footer() {
               {(contact?.email1 || contact?.email2) && (
                 <li className="flex items-start gap-3">
                   <span className="w-7 h-7 rounded-[7px] bg-white/10 flex items-center justify-center shrink-0">
-                    <BiSolidEnvelope size={16} className="text-skylight" />
+                    <Mail size={16} className="text-skylight" />
                   </span>
-                  <div className="leading-snug flex flex-col gap-1" dir="rtl">
+                  <div className="leading-snug flex flex-col gap-1" dir="ltr">
                     {contact?.email1 && (
                       <a
                         href={`mailto:${contact.email1}`}
@@ -275,7 +281,7 @@ export default function Footer() {
               {(tr.address1 || tr.address2) && (
                 <li className="flex items-start gap-3">
                   <span className="w-7 h-7 rounded-[7px] bg-white/10 flex items-center justify-center shrink-0">
-                    <BiSolidMap size={16} className="text-skylight" />
+                    <MapPin size={16} className="text-skylight" />
                   </span>
                   <div className="leading-snug flex flex-col gap-1">
                     {tr.address1 && <span>{tr.address1}</span>}
@@ -288,7 +294,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/40">
+      <div className="max-w-7xl mx-auto pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 text-sm text-white/75">
         <p>{t("footer.copyright", { year: new Date().getFullYear() })}</p>
       </div>
     </footer>

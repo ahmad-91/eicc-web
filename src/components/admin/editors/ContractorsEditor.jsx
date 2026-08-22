@@ -60,7 +60,7 @@ function ContractorRow({ contractor, index, editing, onEdit, onCancel, onChange,
             className="adm-input ct-input" style={{ direction: "ltr", textAlign: "left" }} />
         ) : (
           <span style={{ direction: "ltr", display: "block", textAlign: "left", color: "var(--text)", fontSize: "0.875rem", fontWeight: 500 }}>
-            {en || <span style={{ color: "rgba(0,180,216,0.3)" }}>—</span>}
+            {en || <span style={{ color: "rgba(78,80,206,0.3)" }}>—</span>}
           </span>
         )}
       </td>

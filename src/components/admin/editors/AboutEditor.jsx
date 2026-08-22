@@ -243,7 +243,7 @@ export default function AboutEditor({
         />
       </Card>
 
-      <Card title="معلومات الشركة" icon={<FaInfoCircle style={{ color: "#00b4d8" }} />} tabs={langTabs}>
+      <Card title="معلومات الشركة" icon={<FaInfoCircle style={{ color: "#4e50ce" }} />} tabs={langTabs}>
         <Field
           label={label("العنوان", "Title")}
           value={current.title || ""}

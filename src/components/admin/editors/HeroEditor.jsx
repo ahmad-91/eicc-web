@@ -101,7 +101,7 @@ export default function HeroEditor({
         />
       </Card>
 
-      <Card title="العنوان والوصف" icon={<FaAlignLeft style={{ color: "#00b4d8" }} />} tabs={langTabs}>
+      <Card title="العنوان والوصف" icon={<FaAlignLeft style={{ color: "#4e50ce" }} />} tabs={langTabs}>
         <div className="adm-field">
           <label className="adm-label">{activeLang === "ar" ? "العنوان" : "Title"}</label>
           <input

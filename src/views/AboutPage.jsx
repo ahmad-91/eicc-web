@@ -12,8 +12,6 @@ import heroAbout from "assets/hero-about.jpg";
 import { PageHero } from "components/common/PageShell";
 import { AboutPreviewSection } from "components/about/AboutPreviewSection";
 import TeamSection from "components/about/teamSection";
-import CallToAction from "components/common/cta";
-
 import * as BsIcons from "react-icons/bs";
 
 const AllIcons = {  ...BsIcons };
@@ -59,7 +57,7 @@ function StatIconCard({ icon: IconComp, label, count, color = "blue" }) {
         {IconComp && <IconComp size={24} className="text-white" />}
       </div>
       <div>
-        <p className="font-extrabold text-navy text-base">{label}</p>
+        <p className="font-bold text-navy text-base">{label}</p>
         {count !== undefined && (
           <p className="text-primary text-sm font-bold mt-1">{count}</p>
         )}
@@ -159,7 +157,6 @@ export default function AboutPage() {
 
         <VmvSection />
         <TeamSection />
-        <CallToAction />
         {/* ── Tabs: فريق التنفيذ / الشركاء والعمالة ── 
         <section className="py-[88px] px-[5%] bg-pale/40">
           <div className="max-w-[1280px] mx-auto">

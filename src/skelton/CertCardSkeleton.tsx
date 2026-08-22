@@ -5,7 +5,7 @@ import { SkBlock ,SkLine} from "./zhaakelton";
   return (
     <div data-aos="fade-up" data-aos-delay={delay}>
       <div className="relative block overflow-hidden rounded-xl border border-primary/10 bg-white shadow-[0_3px_10px_rgba(15,17,71,0.06),0_1px_2px_rgba(15,17,71,0.04)]">
-        <div className="relative h-100 w-full overflow-hidden bg-slate-100">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
           {/* الصورة */}
           <SkBlock w="100%" h="100%" rounded="0" />
 

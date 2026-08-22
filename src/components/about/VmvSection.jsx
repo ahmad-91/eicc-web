@@ -63,7 +63,7 @@ export function VmvSection() {
 
   return (
     <section className="section bg-cream dark:bg-darkbg">
-      <div className="max-w-8xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
           align="center"
           title={

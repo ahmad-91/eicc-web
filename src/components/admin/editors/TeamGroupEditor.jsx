@@ -69,7 +69,7 @@ function ColorPicker({ value, onChange }) {
   const svRef = useRef(null);
   const hueRef = useRef(null);
 
-  const current = /^#[0-9a-fA-F]{6}$/.test(value || "") ? value : "#00b4d8";
+  const current = /^#[0-9a-fA-F]{6}$/.test(value || "") ? value : "#2b2585";
   const { r, g, b } = hexToRgb(current);
   const { h, s, v } = rgbToHsv(r, g, b);
 
@@ -210,7 +210,7 @@ function ColorPicker({ value, onChange }) {
 
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 12, paddingTop: 12, borderTop: "1px solid #eee" }}>
             <span style={{ width: 30, height: 30, borderRadius: 8, background: current, flexShrink: 0, border: "1px solid rgba(0,0,0,0.12)" }} />
-            <input className="adm-input" dir="ltr" value={current} placeholder="#00b4d8"
+            <input className="adm-input" dir="ltr" value={current} placeholder="#2b2585"
               onChange={(e) => onChange(e.target.value)}
               style={{ flex: 1, fontFamily: "monospace", fontSize: 12, textAlign: "center" }} />
           </div>
@@ -356,7 +356,7 @@ function ItemRow({ item, index, editing, arVal, enVal, iconVal, colorVal, countV
   const isDraft = !item.id && item._draftId;
   const Icon = BsIcons[editing ? iconVal : item.icon] || BsIcons.BsPersonFill;
   const color = editing ? (colorVal ?? item.color) : item.color;
-  const displayColor = color || "#00b4d8";
+  const displayColor = color || "#2b2585";
   const rowRef = useRef(null);
 
   const handleBlur = (e) => {
@@ -671,7 +671,7 @@ export default function TeamGroupsEditor({ onToast, onStateChange, onSaveRef, on
           ar:    item.translations?.ar?.title ?? "",
           en:    item.translations?.en?.title ?? "",
           icon:  item.icon  ?? "BsPersonFill",
-          color: item.color ?? "#00b4d8",
+          color: item.color ?? "#2b2585",
           count: item.count ?? 0,
         },
       };
@@ -712,7 +712,7 @@ export default function TeamGroupsEditor({ onToast, onStateChange, onSaveRef, on
     const draftId = `idraft-${Date.now()}`;
     const draft   = {
       id: null, _draftId: draftId,
-      icon: "BsPersonFill", color: "#00b4d8", count: 0,
+      icon: "BsPersonFill", color: "#2b2585", count: 0,
       translations: { ar: { title: "" }, en: { title: "" } },
     };
     setIDrafts((prev) => ({ ...prev, [gKey]: [draft, ...(prev[gKey] || [])] }));
@@ -723,7 +723,7 @@ export default function TeamGroupsEditor({ onToast, onStateChange, onSaveRef, on
     });
     setIValues((v) => ({
       ...v,
-      [`${gKey}::${draftId}`]: { ar: "", en: "", icon: "BsPersonFill", color: "#00b4d8", count: 0 },
+      [`${gKey}::${draftId}`]: { ar: "", en: "", icon: "BsPersonFill", color: "#2b2585", count: 0 },
     }));
   }, []);
 
@@ -788,7 +788,7 @@ export default function TeamGroupsEditor({ onToast, onStateChange, onSaveRef, on
         return {
           sort_order: it.sort_order ?? 0,
           icon:  iVal ? iVal.icon  : (it.icon  || "BsPersonFill"),
-          color: (iVal ? iVal.color : it.color) || "#00b4d8",
+          color: (iVal ? iVal.color : it.color) || "#2b2585",
           count: iVal ? Number(iVal.count) : Number(it.count) || 0,
           translations: {
             ar: { title: iVal ? iVal.ar : (it.translations?.ar?.title ?? "") },
@@ -817,7 +817,7 @@ export default function TeamGroupsEditor({ onToast, onStateChange, onSaveRef, on
           return {
             sort_order: it.sort_order ?? 0,
             icon:  iVal ? iVal.icon  : (it.icon  || "BsPersonFill"),
-            color: (iVal ? iVal.color : it.color) || "#00b4d8",
+            color: (iVal ? iVal.color : it.color) || "#2b2585",
             count: iVal ? Number(iVal.count) : Number(it.count) || 0,
             translations: {
               ar: { title: iVal ? iVal.ar : (it.translations?.ar?.title ?? "") },

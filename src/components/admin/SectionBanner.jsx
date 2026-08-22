@@ -1,11 +1,11 @@
 const BANNER_THEMES = {
   services: {
     iconBg: "linear-gradient(135deg,#e0f0fb,#c5e8f5)",
-    leftBar: "linear-gradient(180deg,#0077b6,#00b4d8)",
-    borderColor: "rgba(0,180,216,0.2)",
-    labelBg: "rgba(0,119,182,0.1)",
-    labelColor: "#0077b6",
-    decoBg: "radial-gradient(circle,#00b4d8,transparent)",
+    leftBar: "linear-gradient(180deg,#2b2585,#4e50ce)",
+    borderColor: "rgba(78,80,206,0.2)",
+    labelBg: "rgba(43,37,133,0.1)",
+    labelColor: "#2b2585",
+    decoBg: "radial-gradient(circle,#4e50ce,transparent)",
   },
   projects: {
     iconBg: "linear-gradient(135deg,#fff3e0,#ffdfb0)",

@@ -1,5 +1,5 @@
 /**
- * ZHA Admin Panel — ZHAAdmin.jsx
+ * Alemad Admin Panel
  */
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";

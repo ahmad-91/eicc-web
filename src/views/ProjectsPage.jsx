@@ -71,12 +71,12 @@ export default function ProjectsPage() {
           dataList={projects.length}
           skeleton={
             <>
-              <div className="max-w-8xl mx-auto flex flex-wrap gap-3 justify-center mb-10">
+              <div className="max-w-7xl mx-auto flex flex-wrap gap-3 justify-center mb-10">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <SkBlock key={i} w="90px" h="38px" rounded="100px" />
                 ))}
               </div>
-              <div className="max-w-8xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <ProjectCardSkeleton key={i} delay={i * 60} />
                 ))}
@@ -86,7 +86,7 @@ export default function ProjectsPage() {
           onRetry={() => dispatch(fetchProjects())}
         >
           {/* الفلاتر */}
-          <div className="max-w-8xl mx-auto flex flex-wrap gap-3 justify-center mb-10">
+          <div className="max-w-7xl mx-auto flex flex-wrap gap-3 justify-center mb-10">
             {FILTERS.map(({ key, labelKey }) => (
               <button
                 key={key}
@@ -99,7 +99,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* الشبكة */}
-          <div className="max-w-8xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visible.map((p, i) => (
               <div key={p.id ?? i} data-aos="fade-up" data-aos-delay={i * 60}>
                 <ProjectCard p={p} />

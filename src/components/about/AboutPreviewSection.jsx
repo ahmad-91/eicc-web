@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import Image from "next/image";
 import { Award, Building2, ShieldCheck, Layers } from "lucide-react";
 import { SectionHeading } from "../common/SectionHeading";
 import AsyncWidget from "utils/AsyncWidget";
@@ -27,7 +28,7 @@ function StatCell({ icon, value, label }) {
         <StatIcon size={22} strokeWidth={1.8} aria-hidden />
       </div>
       <p
-        className="font-extrabold text-3xl md:text-[2.15rem] text-navy dark:text-white tabular-nums leading-none tracking-tight"
+        className="font-bold text-3xl md:text-[2.15rem] text-navy dark:text-white tabular-nums leading-none"
         dir="ltr"
       >
         <span className="text-primary dark:text-sky">+</span>
@@ -72,7 +73,7 @@ export function AboutPreviewSection() {
       skeleton={<AboutPreviewSkeleton />}
     >
       <section className="section bg-white dark:bg-darkbg">
-        <div className="max-w-8xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div
             className={
               image
@@ -84,7 +85,7 @@ export function AboutPreviewSection() {
               <SectionHeading
                 align={image ? "start" : "center"}
                 title={
-                  <span dangerouslySetInnerHTML={{ __html: title }} />
+                  <span>{String(title).replace(/<[^>]+>/g, "")}</span>
                 }
                 desc={desc}
               />
@@ -92,10 +93,14 @@ export function AboutPreviewSection() {
 
             {image && (
               <div className="relative" data-aos="fade-up" data-aos-delay={80}>
-                <img
+                <Image
                   src={image}
                   alt={t("aboutPreview.images.team")}
-                  className="w-full h-[380px] md:h-[460px] object-cover rounded-3xl shadow-lift"
+                  width={960}
+                  height={640}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="w-full h-[380px] md:h-[460px] object-cover rounded-3xl"
+                  unoptimized={typeof image === "string" && image.startsWith("http") && !image.includes("cloudinary")}
                 />
                 {iso && (
                   <div className="absolute bottom-5 start-5 bg-white dark:bg-darksurface rounded-2xl shadow-lift px-4 py-3 flex items-center gap-3 max-w-[250px]">

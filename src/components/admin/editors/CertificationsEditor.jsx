@@ -328,7 +328,7 @@ export default function CertificationsEditor({ onBarChange, onToast, onStateChan
           </div>
         </Card>
 
-        <Card title="المحتوى" icon={<FaPenNib style={{ color: "#00b4d8" }} />} tabs={<LangTabs />}>
+        <Card title="المحتوى" icon={<FaPenNib style={{ color: "#4e50ce" }} />} tabs={<LangTabs />}>
           <Field label={activeLang === "ar" ? "اسم الشهادة" : "Certification Name"}
             value={t.name ?? ""} onChange={(v) => setT(activeLang, "name", v)} dir={dir} />
           <Field label={activeLang === "ar" ? "الموضوع" : "Subject"}

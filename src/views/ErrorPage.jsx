@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 /* ─── Variant metadata (لون + أيقونة فقط، النص جاي من الترجمة) ──── */
 const VARIANT_META = {
   net: {
-    accent: ["#0077b6", "#00b4d8"],
+    accent: ["#2b2585", "#4e50ce"],
     Icon: () => (
       <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width={48} height={48}>
         <line x1="1" y1="1" x2="23" y2="23" />
@@ -27,7 +27,7 @@ const VARIANT_META = {
     ),
   },
   gone: {
-    accent: ["#03045e", "#0077b6"],
+    accent: ["#0f1147", "#2b2585"],
     Icon: () => (
       <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width={48} height={48}>
         <circle cx="11" cy="11" r="8" />
@@ -38,7 +38,7 @@ const VARIANT_META = {
     ),
   },
   srv: {
-    accent: ["#00b4d8", "#0077b6"],
+    accent: ["#4e50ce", "#2b2585"],
     Icon: () => (
       <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" width={48} height={48}>
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -114,7 +114,7 @@ export default function ZhaErrorPage({ variant = "gone" }) {
     setTimeout(() => setLoading(false), 2200);
   }, []);
 
-  const topGradient = `linear-gradient(135deg, #03045e 0%, ${v.accent[0]} 55%, ${v.accent[1]} 100%)`;
+  const topGradient = `linear-gradient(135deg, #0f1147 0%, ${v.accent[0]} 55%, ${v.accent[1]} 100%)`;
 
   return (
     <>
@@ -185,7 +185,7 @@ export default function ZhaErrorPage({ variant = "gone" }) {
             </span>
           </div>
 
-          <h2 className="relative z-[1] text-[clamp(22px,4vw,28px)] font-black text-white leading-[1.25] mb-2.5">
+          <h2 className="relative z-[1] text-[clamp(22px,4vw,28px)] font-bold text-white leading-[1.25] mb-2.5">
             {v.title}
           </h2>
           <p className="relative z-[1] text-[15px] text-white/75 leading-[1.8] max-w-[500px] mx-auto">
@@ -213,14 +213,14 @@ export default function ZhaErrorPage({ variant = "gone" }) {
               flex items-start gap-[14px] p-[18px_20px] mb-8
               rounded-[14px]
               bg-cream        dark:bg-darksurface
-              border          border-[rgba(0,180,216,.2)] dark:border-[rgba(0,180,216,.15)]
+              border          border-[rgba(78,80,206,.2)] dark:border-[rgba(78,80,206,.15)]
               border-r-4      border-r-primary
             ">
               <div className="
                 w-9 h-9 min-w-[36px] rounded-[10px]
                 flex items-center justify-center
                 bg-gradient-to-br from-primary to-sky
-                shadow-[0_4px_12px_rgba(0,119,182,.25)]
+                shadow-[0_4px_12px_rgba(43,37,133,.25)]
               ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width={18} height={18}>
                   <circle cx="12" cy="12" r="10" />
@@ -244,11 +244,11 @@ export default function ZhaErrorPage({ variant = "gone" }) {
                   flex-1 flex items-center justify-center gap-2
                   py-[15px] px-5 rounded-[14px]
                   bg-gradient-to-br from-primary to-sky
-                  text-white font-cairo text-[15px] font-extrabold
-                  shadow-[0_6px_20px_rgba(0,119,182,.3)]
+                  text-white font-cairo text-[15px] font-bold
+                  shadow-[0_6px_20px_rgba(43,37,133,.3)]
                   border-none cursor-pointer
                   transition-all duration-200
-                  hover:-translate-y-[2px] hover:shadow-[0_10px_28px_rgba(0,119,182,.4)]
+                  hover:-translate-y-[2px] hover:shadow-[0_10px_28px_rgba(43,37,133,.4)]
                   no-underline
                 "
               >
@@ -267,7 +267,7 @@ export default function ZhaErrorPage({ variant = "gone" }) {
                   bg-white          dark:bg-darksurface
                   text-primary      dark:text-skylight
                   font-cairo text-[15px] font-bold
-                  border border-[rgba(0,180,216,.3)] dark:border-[rgba(0,180,216,.2)]
+                  border border-[rgba(78,80,206,.3)] dark:border-[rgba(78,80,206,.2)]
                   cursor-pointer
                   transition-all duration-200
                   hover:-translate-y-[2px]
@@ -285,7 +285,7 @@ export default function ZhaErrorPage({ variant = "gone" }) {
             </div>
 
             {/* divider */}
-            <hr className="border-none border-t border-[rgba(0,180,216,.1)] dark:border-[rgba(0,180,216,.08)] my-7" />
+            <hr className="border-none border-t border-[rgba(78,80,206,.1)] dark:border-[rgba(78,80,206,.08)] my-7" />
 
             {/* footer */}
             <div className="flex items-center justify-center gap-2 text-[13px] text-[#829ab1] dark:text-slate-500">

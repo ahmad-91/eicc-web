@@ -1,62 +1,56 @@
-import { Kicker } from "../common/SectionHeading";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../common/Icon";
-import React from "react";
-import heroAbout from "assets/hero-about.jpg";
 import { SectionHeading } from "../common/SectionHeading";
 
-const sectorKeys: { key: string; icon: string; tone: string }[] = [
-  { key: "gov",         icon: "landmark",  tone: "indigo"  },
-  { key: "office",      icon: "briefcase", tone: "blue"    },
-  { key: "library",     icon: "book",      tone: "amber"   },
-  { key: "telecom",     icon: "radio",     tone: "purple"  },
-  { key: "hospital",    icon: "hospital",  tone: "rose"    },
-  { key: "mall",        icon: "shop",      tone: "fuchsia" },
-  { key: "residential", icon: "home",      tone: "teal"    },
-  { key: "power",       icon: "zap",       tone: "yellow"  },
-  { key: "palace",      icon: "landmark",  tone: "violet"  },
-  { key: "hotel",       icon: "hotel",     tone: "orange"  },
-  { key: "fuel",        icon: "fuel",      tone: "amber"   },
-  { key: "military",    icon: "guard",     tone: "slate"   },
-  { key: "education",   icon: "grad",      tone: "sky"     },
-  { key: "airport",     icon: "plane",     tone: "cyan"    },
-  { key: "factory",     icon: "factory",   tone: "zinc"    },
-  { key: "financial",   icon: "bank",      tone: "emerald" },
-  { key: "mosque",      icon: "mosque",    tone: "green"   },
-  { key: "sports",      icon: "trophy",    tone: "red"     },
-  { key: "industrial",  icon: "warehouse", tone: "slate"   },
-  { key: "cleanroom",   icon: "clean",     tone: "cyan"    },
+const sectorKeys: { key: string; icon: string }[] = [
+  { key: "gov", icon: "landmark" },
+  { key: "office", icon: "briefcase" },
+  { key: "library", icon: "book" },
+  { key: "telecom", icon: "radio" },
+  { key: "hospital", icon: "hospital" },
+  { key: "mall", icon: "shop" },
+  { key: "residential", icon: "home" },
+  { key: "power", icon: "zap" },
+  { key: "palace", icon: "landmark" },
+  { key: "hotel", icon: "hotel" },
+  { key: "fuel", icon: "fuel" },
+  { key: "military", icon: "guard" },
+  { key: "education", icon: "grad" },
+  { key: "airport", icon: "plane" },
+  { key: "factory", icon: "factory" },
+  { key: "financial", icon: "bank" },
+  { key: "mosque", icon: "mosque" },
+  { key: "sports", icon: "trophy" },
+  { key: "industrial", icon: "warehouse" },
+  { key: "cleanroom", icon: "clean" },
 ];
 
-export function SectorsSection2() {
+export function SectorsSection() {
   const { t } = useTranslation();
-      /*    desc={t("servicesSection.desc")}*/
 
   return (
-    <section className="call-to-action">
-      <img src={typeof heroAbout === "string" ? heroAbout : heroAbout.src} alt="" />
-      <div className="container max-w-8xl mx-auto">
+    <section className="bg-primary">
+      <div className="max-w-7xl mx-auto px-6 md:px-8">
         <SectionHeading
-        desc={t("sectorsSection.desc")}
-titleStyle={{
-  backgroundImage: "linear-gradient(135deg,#fff,#a5b4fc)",
-  WebkitBackgroundClip: "text",
-  backgroundClip: "text",
-  color: "transparent",
-}}          align="center"
-                   title={
-                    <>
-  {t("sectorsSection.title")}                    </>
-                  }
-                 />
-        
-        
+          num={t("sectorsSection.kicker")}
+          align="center"
+          kickerVariant="light"
+          title={
+            <>
+              {t("sectorsSection.title")}{" "}
+              <em style={{ color: "#c7d2fe" }}>{t("sectorsSection.titleEm")}</em>
+            </>
+          }
+          desc={t("sectorsSection.desc")}
+          titleStyle={{ color: "#fff" }}
+          descStyle={{ color: "rgba(255,255,255,0.88)" }}
+        />
 
         <div className="apps-grid">
           {sectorKeys.map((a, i) => (
-            <div key={a.key} data-aos="zoom-in" data-aos-delay={(i + 1) * 50}>
+            <div key={a.key} data-aos="fade-up" data-aos-delay={Math.min((i + 1) * 30, 240)}>
               <div className="app-tile">
-                <span className={`app-icon tone-${a.tone}`}>
+                <span className="app-icon tone-indigo">
                   <Icon name={a.icon} size={30} />
                 </span>
                 <span className="app-label">{t(`sectorsSection.items.${a.key}`)}</span>
@@ -68,57 +62,3 @@ titleStyle={{
     </section>
   );
 }
- 
- 
-export function SectorsSection() {
-  const { t } = useTranslation();
-
-  return (
-    <section className=" bg-primary">
-      <div className="max-w-8xl mx-auto">
-               <SectionHeading
-          num={t("sectorsSection.kicker")}
-          align="center"
-          kickerVariant="light"
-          title={
-            <>
-              {t("sectorsSection.title")}{" "}
-              <em
-                style={{
-                  background: "#a5b4fc",
-                  WebkitBackgroundClip: "text",
-                  backgroundClip: "text",
-                  color: "transparent",
-                }}
-              >
-                {t("sectorsSection.titleEm")}
-              </em>
-            </>
-          }
-          desc={t("sectorsSection.desc")}
-          titleStyle={{
-            backgroundImage: "linear-gradient(135deg,#fff,#a5b4fc)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
-          }}
-          descStyle={{ color: "rgba(255,255,255,0.7)" }}
-        />
- 
-
-        <div className="apps-grid">
-          {sectorKeys.map((a, i) => (
-            <div key={a.key} data-aos="zoom-in" data-aos-delay={(i+1) * 50}>
-              <div className="app-tile">
-                <span className={`app-icon tone-${a.tone}`}>
-                  <Icon name={a.icon} size={30} />
-                </span>
-                <span className="app-label">{t(`sectorsSection.items.${a.key}`)}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-} 

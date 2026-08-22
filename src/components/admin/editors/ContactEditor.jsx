@@ -659,7 +659,7 @@ export default function ContactEditor({
     <>
       <Card
         title="أرقام الهاتف"
-        icon={<FaPhoneAlt style={{ color: "#0077b6" }} />}
+        icon={<FaPhoneAlt style={{ color: "#2b2585" }} />}
       >
         <div className="adm-grid-2">
           <div className="adm-input-wrap">

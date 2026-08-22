@@ -5,24 +5,43 @@ import "css/index.css";
 
 export const dynamic = "force-dynamic";
 
+const SITE_NAME_AR = "شركة العماد المتكاملة للمقاولات";
+const SITE_DESC_AR =
+  "شركة العماد المتكاملة للمقاولات — أعمال مدنية، تشطيبات، وأعمال كهروميكانيكية بجودة عالية على مستوى المملكة العربية السعودية.";
+const SITE_DESC_EN =
+  "EICC — civil works, fit-out, and electromechanical services across Saudi Arabia.";
+
 export const metadata: Metadata = {
-  title: "شركة العماد المتكاملة للمقاولات",
-  description:
-    "شركة العماد المتكاملة للمقاولات — أعمال مدنية، تشطيبات، وأعمال كهروميكانيكية بجودة عالية على مستوى المملكة العربية السعودية.",
+  title: {
+    default: SITE_NAME_AR,
+    template: `%s | ${SITE_NAME_AR}`,
+  },
+  description: SITE_DESC_AR,
+  applicationName: SITE_NAME_AR,
+  openGraph: {
+    type: "website",
+    locale: "ar_SA",
+    alternateLocale: ["en_US"],
+    siteName: SITE_NAME_AR,
+    title: SITE_NAME_AR,
+    description: `${SITE_DESC_AR} ${SITE_DESC_EN}`,
+    images: [{ url: "/logo22.png", width: 512, height: 512, alt: SITE_NAME_AR }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME_AR,
+    description: SITE_DESC_AR,
+    images: ["/logo22.png"],
+  },
 };
+
+const BOOTSTRAP_SCRIPT = `(function(){try{var lng=localStorage.getItem("i18nextLng")||"ar";var isAr=lng.indexOf("en")!==0;var html=document.documentElement;html.lang=isAr?"ar":"en";html.dir=isAr?"rtl":"ltr";var theme=localStorage.getItem("alemad-theme")||localStorage.getItem("zha-theme");if(theme==="dark")html.classList.add("dark");}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
-        />
+        <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP_SCRIPT }} />
       </head>
       <body>
         <Providers>

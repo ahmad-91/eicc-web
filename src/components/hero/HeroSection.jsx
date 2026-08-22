@@ -1,23 +1,25 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
+import Link from "next/link";
+import Image from "next/image";
 
 import { isVideo } from "functions/IsVideo";
 import { Icon } from "components/common/Icon";
-import AsyncWidget     from "utils/AsyncWidget";
- 
+import AsyncWidget from "utils/AsyncWidget";
+
 import {
   fetchHero,
   selectHero,
   selectHeroLoading,
   selectHeroError,
 } from "store/heroSlice";
+import { selectAbout } from "store/aboutSlice";
 
-// ─── sub-components ──────────────────────────────────────────────────────────
 export function HeroSectionSkeleton() {
   return (
-    <section className="relative min-h-[100vh] flex items-end overflow-hidden pb-0 bg-navy animate-pulse">
-      <div className="relative z-10 max-w-[1280px] mx-auto px-[5%] py-24 w-full">
+    <section className="hero-block relative min-h-[88vh] flex items-center overflow-hidden bg-navy animate-pulse">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24 w-full">
         <div className="h-6 w-40 rounded-full bg-white/20 mb-6" />
         <div className="h-14 w-3/4 rounded bg-white/20 mb-4" />
         <div className="h-14 w-1/2 rounded bg-white/20 mb-8" />
@@ -31,41 +33,69 @@ export function HeroSectionSkeleton() {
     </section>
   );
 }
- 
-// ─── main ────────────────────────────────────────────────────────────────────
+
+function mediaSrc(value) {
+  if (!value) return null;
+  return typeof value === "object" && value.src ? value.src : value;
+}
 
 export function HeroSection() {
   const { t, i18n } = useTranslation();
-    const isRtl = i18n.language?.startsWith("ar");
-  
-  const dispatch  = useDispatch();
-  const lang      = i18n.language?.startsWith("ar") ? "ar" : "en";
+  const dispatch = useDispatch();
+  const lang = i18n.language?.startsWith("ar") ? "ar" : "en";
 
-  const hero    = useSelector(selectHero);
+  const hero = useSelector(selectHero);
+  const about = useSelector(selectAbout);
   const loading = useSelector(selectHeroLoading);
-  const error   = useSelector(selectHeroError);
+  const error = useSelector(selectHeroError);
 
   const videoRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
     dispatch(fetchHero());
   }, [dispatch]);
 
-  // صورة/فيديو — يرجع للـ asset المحلي لو ما في داتا بعد
-  const mediaUrl = hero?.image ?? null;
-  const bgVideo = hero?.video || (isVideo(mediaUrl) ? mediaUrl : null);
-  const bgImage = bgVideo ? null : mediaUrl;
-  const autoplay = hero?.videoAutoplay ?? true;
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduceMotion(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
 
-  const tr          = hero?.translations?.[lang] ?? {};
+  const mediaUrl = mediaSrc(hero?.image);
+  const bgVideo = mediaSrc(hero?.video) || (isVideo(mediaUrl) ? mediaUrl : null);
+  const bgImage = bgVideo ? null : mediaUrl;
+  const autoplay = (hero?.videoAutoplay ?? true) && !reduceMotion;
+
+  const tr = hero?.translations?.[lang] ?? {};
   const companyVars = {
     founded: t("company.founded"),
     founder: t("company.founder"),
     founderExp: t("company.founderExp"),
   };
-  const title       = tr.title       ?? t("company.name");
+  const title = tr.title ?? t("company.name");
   const description = tr.description ?? t("heroSection.description", companyVars);
-  const stats       = hero?.stats    ?? [];
+
+  const stats = [
+    { value: about?.stats?.years ?? hero?.stats?.[0]?.value, label: t("aboutPreview.stats.award") },
+    { value: about?.stats?.projects ?? hero?.stats?.[1]?.value, label: t("aboutPreview.stats.building") },
+    { value: about?.isoCertificate ? "ISO" : about?.stats?.services, label: about?.isoCertificate || t("aboutPreview.stats.layers") },
+  ].filter((s) => s.value !== undefined && s.value !== null && s.value !== "");
+
+  const toggleVideo = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play();
+      setPaused(false);
+    } else {
+      el.pause();
+      setPaused(true);
+    }
+  };
 
   return (
     <AsyncWidget
@@ -74,8 +104,7 @@ export function HeroSection() {
       skeleton={<HeroSectionSkeleton />}
       dataList={hero ? 1 : 0}
     >
-<div className="relative min-h-[100vh] flex items-end  overflow-hidden pb-0">
-        {/* ── خلفية: فيديو أو صورة ── */}
+      <section className="hero-block relative min-h-[88vh] flex items-center overflow-hidden">
         {bgVideo ? (
           <video
             ref={videoRef}
@@ -84,63 +113,80 @@ export function HeroSection() {
             muted
             loop
             playsInline
-            className="absolute inset-0 w-full h-full object-cover hero-zoom"
+            className={`absolute inset-0 w-full h-full object-cover ${reduceMotion ? "" : "hero-zoom"}`}
           />
         ) : bgImage ? (
-          <img
+          <Image
             src={bgImage}
             alt={title}
-            width={1600}
-            height={1024}
-            className="absolute inset-0 w-full h-full object-cover hero-zoom"
+            fill
+            priority
+            sizes="100vw"
+            className={`object-cover ${reduceMotion ? "" : "hero-zoom"}`}
+            unoptimized={!String(bgImage).includes("cloudinary") && String(bgImage).startsWith("http")}
           />
-        ) : null}
+        ) : (
+          <div className="absolute inset-0 bg-navy" />
+        )}
 
-        {/* التدرج بياخد اتجاهه من اللغة: عربي = من اليسار (تحت النص)، إنجليزي = من اليمين */}
         <div
           className={
             lang === "ar"
-              ? "absolute inset-0 bg-gradient-to-l from-navy via-navy/70 to-navy/20"
-              : "absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-navy/20"
+              ? "absolute inset-0 bg-gradient-to-l from-navy via-navy/75 to-navy/25"
+              : "absolute inset-0 bg-gradient-to-r from-navy via-navy/75 to-navy/25"
           }
         />
-        <div className="hero-light-sweep" aria-hidden />
 
-        {/* ── محتوى ── */}
-        <section className="relative z-10 max-w-7xl mx-auto   w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-28 w-full">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skylight/20 text-skylight text-xs font-bold mb-6 ring-1 ring-skylight/40">
             <span className="w-2 h-2 rounded-full bg-skylight" />
             {t("heroSection.badge", companyVars)}
           </span>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6 max-w-4xl">
-            <span className="title-sweep"   data-aos={isRtl ? "wipe-right" : "wipe-left"}
->
-              {title}
-            </span>
+          <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight mb-6 max-w-4xl">
+            {title}
           </h1>
 
-          <p className="text-white/80 max-w-2xl text-lg leading-loose mb-8"
-          data-aos={isRtl ? "wipe-right" : "wipe-left"}>
+          <p className="text-white/90 max-w-2xl text-lg leading-relaxed mb-8">
             {description}
           </p>
 
-          <div className="flex flex-wrap gap-4 mb-12">
-            <a
+          <div className="flex flex-wrap gap-4 mb-10">
+            <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-skylight text-navy font-bold hover:bg-white transition"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[14px] bg-skylight text-navy font-bold hover:bg-white transition-colors"
             >
               <Icon name="briefcase" size={18} /> {t("heroSection.viewProjects")}
-            </a>
-            <a href="/contact" className="btn-outline-light">
+            </Link>
+            <Link href="/contact" className="btn-outline-light">
               <Icon name="send" size={18} /> {t("heroSection.requestQuote")}
-            </a>
+            </Link>
           </div>
 
-          {/* ── stats strip ── */}
-           
-        </section>
-      </div>
+          {stats.length > 0 && (
+            <ul className="flex flex-wrap gap-8 text-white">
+              {stats.map((s) => (
+                <li key={s.label}>
+                  <p className="text-2xl font-bold tabular-nums" dir="ltr">
+                    {String(s.value).match(/iso/i) ? s.value : `+${s.value}`}
+                  </p>
+                  <p className="text-sm text-white/85 mt-1">{s.label}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {bgVideo && (
+          <button
+            type="button"
+            className="hero-media-toggle"
+            onClick={toggleVideo}
+          >
+            {paused ? t("a11y.playVideo") : t("a11y.pauseVideo")}
+          </button>
+        )}
+      </section>
     </AsyncWidget>
   );
 }

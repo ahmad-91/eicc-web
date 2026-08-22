@@ -70,7 +70,7 @@ function SkCircle({
 export function AboutPreviewSkeleton() {
   return (
     <section className="section bg-white dark:bg-darkbg">
-      <div className="max-w-8xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="flex flex-col">
             <SkLine w="75%" h="36px" rounded="8px" className="mb-2" />
@@ -187,7 +187,7 @@ export function MarqueeSkeleton() {
 
   export function ProjectCardSkeleton({ delay = 0 }: { delay?: number }) {
   return (
-    <article className="proj-card h-100" data-aos="fade-up" data-aos-delay={delay}>
+    <article className="proj-card" data-aos="fade-up" data-aos-delay={delay}>
 
       {/* الصورة */}
       <div className="proj-img-wrap">
@@ -225,13 +225,13 @@ export function MarqueeSkeleton() {
 
 export function FooterSkeleton() {
   return (
-    <footer className=" border-t bg-navy dark:bg-darkbg text-white px-[5%] pt-16 pb-8">
+    <footer className="border-t bg-navy dark:bg-darkbg text-white px-6 md:px-8 pt-16 pb-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:[grid-template-columns:2fr_1fr_0.6fr_1.2fr] gap-10 lg:gap-12 mb-12">
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex flex-col items-start gap-0 mb-4 mt-0 mb-0">
             <img
               src="/logo22.png"
-              alt=""
+              alt="EICC"
               className="w-[110px] h-auto object-contain"
             />
             <span className="text-sm font-bold text-white">
@@ -428,7 +428,6 @@ export function ProjectDetailHeroSkeleton() {
         }}
         aria-hidden
       />
-      <div className="hero-light-sweep" aria-hidden />
 
       {/* Content */}
       <div className="relative max-w-[1280px] mx-auto text-center">

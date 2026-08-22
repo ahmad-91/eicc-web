@@ -57,7 +57,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
 
               {onSearchChange && (
                 <div style={{ display: "flex", alignItems: "center", gap: 6,
-                  background: "white", border: "1.5px solid rgba(0,180,216,0.2)",
+                  background: "white", border: "1.5px solid rgba(78,80,206,0.2)",
                   borderRadius: 10, padding: "6px 10px", minWidth: 200 }}>
                   <Search size={14} color="var(--gray)" />
                   <input value={searchValue || ""} onChange={(e) => onSearchChange(e.target.value)}
@@ -76,7 +76,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
 
               {onSortChange && (
                 <div style={{ display: "flex", alignItems: "center", gap: 6,
-                  background: "white", border: "1.5px solid rgba(0,180,216,0.2)",
+                  background: "white", border: "1.5px solid rgba(78,80,206,0.2)",
                   borderRadius: 10, padding: "6px 10px" }}>
                   <ArrowUpDown size={14} color="var(--blue)" />
                   <select value={sortOrder} onChange={(e) => onSortChange(e.target.value)}
@@ -136,7 +136,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
                 <button onClick={onAdd} className="adm-btn-primary"
                   style={{ padding: "8px 20px", fontSize: 13,
                     background: "white", color: "var(--blue)",
-                    border: "1.5px solid rgba(0,180,216,0.3)" }}>
+                    border: "1.5px solid rgba(78,80,206,0.3)" }}>
                   <Plus size={13} /> {addLabel || "إضافة"}
                 </button>
               )}
@@ -158,7 +158,7 @@ export default function ListEditBar({ hasChanges, saving, saved, error, isNew, o
             )}
             {hasChanges && !isNew && onCancel && !saving && (
               <button onClick={onCancel} disabled={saving} className="adm-btn-icon" title="إلغاء التعديلات"
-                style={{ background: "var(--cream)", color: "var(--text2)", border: "1.5px solid rgba(0,180,216,0.2)" }}>
+                style={{ background: "var(--cream)", color: "var(--text2)", border: "1.5px solid rgba(78,80,206,0.2)" }}>
                 <X size={16} />
               </button>
             )}

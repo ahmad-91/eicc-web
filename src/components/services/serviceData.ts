@@ -1,29 +1,6 @@
-import type { IconType } from "react-icons";
-import {
-  BsArrowUpSquareFill,
-  BsBrightnessHighFill,
-  BsBuildingFill,
-  BsCpuFill,
-  BsDoorClosedFill,
-  BsDropletFill,
-  BsFuelPumpFill,
-  BsGearFill,
-  BsGridFill,
-  BsHouseDoorFill,
-  BsHouseGearFill,
-  BsLightningChargeFill,
-  BsLightningFill,
-  BsShieldFill,
-  BsSnow2,
-  BsSunFill,
-  BsThermometerSun,
-  BsTreeFill,
-  BsWind,
-} from "react-icons/bs";
-
 export type ServiceItem = {
   key: string;
-  Icon: IconType;
+  icon: string;
 };
 
 /** Core services shown on the homepage (8 cards = balanced 3-col grid). */
@@ -39,25 +16,25 @@ export const HOME_SERVICE_KEYS = [
 ] as const;
 
 export const serviceKeys: ServiceItem[] = [
-  { key: "civil", Icon: BsBuildingFill },
-  { key: "industrial", Icon: BsHouseGearFill },
-  { key: "fuel", Icon: BsFuelPumpFill },
-  { key: "mep", Icon: BsGearFill },
-  { key: "fitout", Icon: BsHouseDoorFill },
-  { key: "carpentry", Icon: BsDoorClosedFill },
-  { key: "cleanrooms", Icon: BsShieldFill },
-  { key: "ductwork", Icon: BsWind },
-  { key: "metalwork", Icon: BsGridFill },
-  { key: "shading", Icon: BsSunFill },
-  { key: "water", Icon: BsDropletFill },
-  { key: "cooling", Icon: BsSnow2 },
-  { key: "bms", Icon: BsCpuFill },
-  { key: "lowvoltage", Icon: BsLightningChargeFill },
-  { key: "emergency", Icon: BsLightningFill },
-  { key: "hvac", Icon: BsThermometerSun },
-  { key: "elevators", Icon: BsArrowUpSquareFill },
-  { key: "solar", Icon: BsBrightnessHighFill },
-  { key: "landscape", Icon: BsTreeFill },
+  { key: "civil", icon: "building" },
+  { key: "industrial", icon: "factory" },
+  { key: "fuel", icon: "fuel" },
+  { key: "mep", icon: "cog" },
+  { key: "fitout", icon: "fitout" },
+  { key: "carpentry", icon: "door" },
+  { key: "cleanrooms", icon: "clean" },
+  { key: "ductwork", icon: "wind" },
+  { key: "metalwork", icon: "metal" },
+  { key: "shading", icon: "shade" },
+  { key: "water", icon: "water" },
+  { key: "cooling", icon: "snow" },
+  { key: "bms", icon: "bms" },
+  { key: "lowvoltage", icon: "zap" },
+  { key: "emergency", icon: "zap" },
+  { key: "hvac", icon: "hvac" },
+  { key: "elevators", icon: "elevator" },
+  { key: "solar", icon: "sun" },
+  { key: "landscape", icon: "landscape" },
 ];
 
 export function serviceAnchorId(key: string) {

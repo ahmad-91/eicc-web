@@ -119,9 +119,9 @@ export default function SectionError({
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none opacity-60
-          [background-image:radial-gradient(circle,rgba(0,119,182,.07)_1px,transparent_1px)]
+          [background-image:radial-gradient(circle,rgba(43,37,133,.07)_1px,transparent_1px)]
           [background-size:24px_24px]
-          dark:[background-image:radial-gradient(circle,rgba(0,180,216,.06)_1px,transparent_1px)]"
+          dark:[background-image:radial-gradient(circle,rgba(78,80,206,.06)_1px,transparent_1px)]"
       />
 
       {/* ── أيقونة ── */}
@@ -150,7 +150,7 @@ export default function SectionError({
       </div>
 
       {/* ── العنوان ── */}
-      <p className="relative z-10 mb-2 text-[17px] font-extrabold
+      <p className="relative z-10 mb-2 text-[17px] font-bold
         text-navy dark:text-white
         animate-[zhaSecFadeUp_.45s_.08s_cubic-bezier(.16,1,.3,1)_both]">
         {title ?? t(`sectionError.variants.${key}.title`)}
@@ -173,7 +173,7 @@ export default function SectionError({
             onClick={handleRetry}
             className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl
               bg-gradient-to-l from-primary to-sky text-white text-sm font-bold
-              shadow-[0_4px_16px_rgba(0,119,182,.28)]
+              shadow-[0_4px_16px_rgba(43,37,133,.28)]
               hover:-translate-y-0.5 hover:shadow-lg
               disabled:opacity-60 disabled:cursor-not-allowed
               transition-all duration-200"

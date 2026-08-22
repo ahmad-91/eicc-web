@@ -60,11 +60,11 @@ export function MembersContentSkeleton() {
     < >
 
         {/* الكروت */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="card-surface overflow-hidden">
               {/* الصورة */}
-              <SkBlock w="100%" h="144px" rounded="0" />
+              <SkBlock w="100%" h="220px" rounded="0" />
               {/* المعلومات */}
               <div className="p-2 flex flex-col items-center gap-2 mt-1">
                 <SkLine w="75%" h="13px" rounded="6px" />

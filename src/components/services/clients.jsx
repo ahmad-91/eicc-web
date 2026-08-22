@@ -2,14 +2,14 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 
 export default function ClientsSection({ clients = [], direction }) {
-  const { i18n } = useTranslation();
-  const locale = i18n.language;
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   if (!clients.length) {
     return (
       <div id="clients4" className={`clients4 ${locale === "ar" ? "rtl" : "ltr"}`}>
         <div className="container-fluid">
-          <p className="text-center text-sm text-navy/50">لا يوجد عملاء لعرضهم حالياً</p>
+          <p className="text-center text-sm text-navy/70 dark:text-white/80">{t("clientsSection.empty")}</p>
         </div>
       </div>
     );
@@ -38,7 +38,7 @@ const renderItem = (item, index) => (
       <img
         src={item.image}
         alt={item.name || ""}
-        className="bg-contain max-w-[150px] max-h-[60px] opacity-90 hover:opacity-50 transition-opacity"
+        className="bg-contain max-w-[150px] max-h-[60px] opacity-90 hover:opacity-100 transition-opacity"
       />
     ) : (
       <span className="text-sm font-bold text-navy/70 hover:text-primary transition-colors max-w-[150px] text-center px-4 leading-snug">

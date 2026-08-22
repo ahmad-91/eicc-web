@@ -1,6 +1,6 @@
 /**
  * AdminLogin.jsx
- * صفحة تسجيل الدخول — ZHA Admin
+ * صفحة تسجيل الدخول — لوحة العماد
  *
  * الاستخدام:
  *   import AdminLogin from './pages/AdminLogin';
@@ -26,16 +26,16 @@ import { BASE } from "../api/siteApi"; // ← عدّل المسار
 import Logo from "components/common/logo";
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  CSS — نفس هوية ZHA تماماً
+//  CSS — هوية العماد
 // ─────────────────────────────────────────────────────────────────────────────
 const LOGIN_CSS = `
 
   :root {
-    --navy: #03045e;
-    --blue: #0077b6;
-    --sky:  #00b4d8;
-    --light:#90e0ef;
-    --pale: #caf0f8;
+    --navy: #0f1147;
+    --blue: #2b2585;
+    --sky:  #4e50ce;
+    --light:#a5b4fc;
+    --pale: #eef1fb;
     --amber:#fb8500;
     --gold: #ffb703;
   }
@@ -62,8 +62,8 @@ const LOGIN_CSS = `
   .zl-grid {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(0,180,216,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,180,216,0.05) 1px, transparent 1px);
+      linear-gradient(rgba(78,80,206),0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,80,206),0.05) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
@@ -75,13 +75,13 @@ const LOGIN_CSS = `
   }
   .zl-orb-1 {
     width: 700px; height: 700px;
-    background: radial-gradient(circle, rgba(0,119,182,0.40), transparent 65%);
+    background: radial-gradient(circle, rgba(43,37,133),0.40), transparent 65%);
     top: -280px; right: -180px;
     animation-duration: 14s;
   }
   .zl-orb-2 {
     width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(0,180,216,0.28), transparent 65%);
+    background: radial-gradient(circle, rgba(78,80,206),0.28), transparent 65%);
     bottom: -200px; left: -120px;
     animation-duration: 10s;
     animation-direction: reverse;
@@ -103,7 +103,7 @@ const LOGIN_CSS = `
   /* نقاط زخرفية */
   .zl-dots {
     position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(0,180,216,0.12) 1.5px, transparent 1.5px);
+    background-image: radial-gradient(rgba(78,80,206),0.12) 1.5px, transparent 1.5px);
     background-size: 30px 30px;
     opacity: 0.6;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
@@ -118,11 +118,11 @@ const LOGIN_CSS = `
     border-radius: 28px;
     padding: 44px 40px 36px;
     box-shadow:
-      0 0 0 1px rgba(0,180,216,0.14),
+      0 0 0 1px rgba(78,80,206),0.14),
       0 2px 4px rgba(3,4,94,0.06),
       0 24px 60px rgba(3,4,94,0.45),
       0 48px 100px rgba(3,4,94,0.3),
-      0 0 80px rgba(0,119,182,0.14);
+      0 0 80px rgba(43,37,133),0.14);
     animation: zl-card-rise 0.55s cubic-bezier(0.16,1,0.3,1) both;
   }
   @keyframes zl-card-rise {
@@ -141,16 +141,16 @@ const LOGIN_CSS = `
     border-radius: 22px;
     background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 55%, var(--sky) 100%);
     display: flex; align-items: center; justify-content: center;
-    font-size: 26px; font-weight: 900; color: white; letter-spacing: -2px;
+    font-size: 26px; font-weight: 700; color: white; letter-spacing: normal;
     box-shadow:
-      0 0 0 5px rgba(0,119,182,0.12),
-      0 18px 42px rgba(0,119,182,0.48);
+      0 0 0 5px rgba(43,37,133),0.12),
+      0 18px 42px rgba(43,37,133),0.48);
     position: relative;
     animation: zl-badge-pulse 3s ease-in-out infinite;
   }
   @keyframes zl-badge-pulse {
-    0%,100% { box-shadow: 0 0 0 5px rgba(0,119,182,0.12), 0 18px 42px rgba(0,119,182,0.48); }
-    50%      { box-shadow: 0 0 0 8px rgba(0,119,182,0.08), 0 22px 52px rgba(0,119,182,0.38); }
+    0%,100% { box-shadow: 0 0 0 5px rgba(43,37,133),0.12), 0 18px 42px rgba(43,37,133),0.48); }
+    50%      { box-shadow: 0 0 0 8px rgba(43,37,133),0.08), 0 22px 52px rgba(43,37,133),0.38); }
   }
   .zl-badge::after {
     content: '';
@@ -161,7 +161,7 @@ const LOGIN_CSS = `
   }
   .zl-logo-text { text-align: center; }
   .zl-logo-text h1 {
-    font-size: 21px; font-weight: 900;
+    font-size: 21px; font-weight: 700;
     color: var(--navy); margin-bottom: 3px; letter-spacing: -0.3px;
   }
   .zl-logo-text p { font-size: 13px; color: #64748b; font-weight: 500; }
@@ -169,7 +169,7 @@ const LOGIN_CSS = `
   /* ── فاصل ── */
   .zl-sep {
     height: 1px;
-    background: linear-gradient(to left, transparent, rgba(0,180,216,0.22), transparent);
+    background: linear-gradient(to left, transparent, rgba(78,80,206),0.22), transparent);
     margin-bottom: 28px;
   }
 
@@ -177,8 +177,8 @@ const LOGIN_CSS = `
   .zl-field { margin-bottom: 18px; }
   .zl-label {
     display: block; font-size: 11.5px; font-weight: 700;
-    color: #64748b; text-transform: uppercase;
-    letter-spacing: 0.55px; margin-bottom: 7px;
+    color: #64748b;
+    letter-spacing: normal; margin-bottom: 7px;
   }
   .zl-inp-wrap { position: relative; }
   .zl-ico-r {
@@ -192,7 +192,7 @@ const LOGIN_CSS = `
   .zl-input {
     width: 100%;
     padding: 12px 44px 12px 44px;
-    border: 1.5px solid rgba(0,180,216,0.2);
+    border: 1.5px solid rgba(78,80,206),0.2);
     border-radius: 13px;
     font-family: 'IBM Plex Sans Arabic', sans-serif;
     font-size: 14px; color: var(--navy);
@@ -204,7 +204,7 @@ const LOGIN_CSS = `
   .zl-input:focus {
     border-color: var(--blue);
     background: white;
-    box-shadow: 0 0 0 3px rgba(0,119,182,0.1);
+    box-shadow: 0 0 0 3px rgba(43,37,133),0.1);
   }
   .zl-input.err { border-color: #ef4444; background: #fff8f8; }
   .zl-input::placeholder { color: #c0cfe0; font-size: 13px; }
@@ -241,13 +241,13 @@ const LOGIN_CSS = `
     background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 52%, var(--sky) 100%);
     color: white; border: none; border-radius: 14px;
     font-family: 'IBM Plex Sans Arabic', sans-serif;
-    font-size: 15.5px; font-weight: 800;
+    font-size: 15.5px; font-weight: 700;
     cursor: pointer; margin-top: 6px;
     display: flex; align-items: center; justify-content: center; gap: 9px;
-    box-shadow: 0 8px 28px rgba(0,119,182,0.42);
+    box-shadow: 0 8px 28px rgba(43,37,133),0.42);
     transition: all 0.25s;
     position: relative; overflow: hidden;
-    letter-spacing: 0.2px;
+    letter-spacing: normal;
   }
   .zl-btn::before {
     content: '';
@@ -257,7 +257,7 @@ const LOGIN_CSS = `
   }
   .zl-btn:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 14px 36px rgba(0,119,182,0.52);
+    box-shadow: 0 14px 36px rgba(43,37,133),0.52);
   }
   .zl-btn:active:not(:disabled) { transform: translateY(0); }
   .zl-btn:disabled { opacity: 0.68; cursor: not-allowed; }
@@ -279,7 +279,7 @@ const LOGIN_CSS = `
   .zl-secure {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     margin-top: 16px; padding-top: 16px;
-    border-top: 1px solid rgba(0,180,216,0.12);
+    border-top: 1px solid rgba(78,80,206),0.12);
     font-size: 11.5px; color: #94a3b8; font-weight: 600;
   }
 
@@ -364,7 +364,7 @@ export default function AdminLogin({ onLogin }) {
           <div className="zl-logo">
             <Logo logoType="logo-badge-admin" />
             <div className="zl-logo-text">
-              <p>شركة  العماد للمقاولات </p>
+              <p>EICC</p>
             </div>
           </div>
 

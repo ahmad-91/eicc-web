@@ -21,21 +21,14 @@ import { fetchProjects } from "store/projectsSlice";
 import { fetchTeam } from "store/teamSlice";
 import { fetchCertifications } from "store/certificationsSlice";
 
-const KNOWN_STATIC_PATHS = [
-  "/",
-  "/certifications",
-  "/about",
-  "/services",
-  "/projects",
-  "/contact",
-];
+const CTA_PATHS = ["/", "/services", "/projects", "/certifications"];
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const dispatch = useDispatch();
   const pathname = usePathname();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isAdmin = pathname === "/admin" || pathname?.startsWith("/admin/");
-  const showCTA = KNOWN_STATIC_PATHS.includes(pathname || "") && !isAdmin;
+  const showCTA = CTA_PATHS.includes(pathname || "") && !isAdmin;
 
   useEffect(() => {
     const applyDirection = (lng: string) => {
@@ -52,12 +45,14 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     (async () => {
       const { default: AOS } = await import("aos");
       if (cancelled) return;
       AOS.init({
-        duration: 1000,
+        duration: reduce ? 0 : 500,
         once: true,
+        disable: reduce,
         easing: "ease-out-cubic",
       });
     })();
@@ -78,10 +73,13 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        {t("a11y.skipToContent")}
+      </a>
       <ScrollToTop />
       {!isAdmin && <Header />}
       {!isAdmin && <FloatingButtons />}
-      {children}
+      <div id="main-content">{children}</div>
       {showCTA && <CallToAction />}
       {!isAdmin && <Footer />}
     </>

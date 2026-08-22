@@ -21,15 +21,15 @@ import {
 /* ── خريطة الألوان الاحتياطية: تُستخدم فقط إذا كانت القيمة المُرسلة اسم مفتاح جاهز
    (amber, blue...) بدل كود لون حقيقي. هاي بتضل موجودة كـ fallback للتوافق مع بيانات قديمة ── */
 const ICON_THEMES = {
-  amber:     "#B45309",
-  blue:      "#1E40AF",
-  orange:    "#C2410C",
-  green:     "#065F46",
-  skyblue:   "#0369A1",
-  olive:     "#3F6212",
-  teal:      "#0F766E",
-  darkgreen: "#064E3B",
-  red:       "#B91C1C",
+  amber:     "#2b2585",
+  blue:      "#2b2585",
+  orange:    "#2b2585",
+  green:     "#2b2585",
+  skyblue:   "#2b2585",
+  olive:     "#2b2585",
+  teal:      "#2b2585",
+  darkgreen: "#2b2585",
+  red:       "#2b2585",
 };
 
 /* ── helpers ── */
@@ -64,7 +64,7 @@ function StatIconCard({ icon, label, count, color }) {
 
   return (
     <div
-      className="card-surface bg-white border border-slate-100 p-6 flex flex-col items-center gap-4"
+      className="card-surface border border-slate-100 dark:border-white/10 p-6 flex flex-col items-center gap-4"
       data-aos="zoom-in"
     >
       <div
@@ -74,7 +74,7 @@ function StatIconCard({ icon, label, count, color }) {
         <IconComp size={24} style={iconStyle} />
       </div>
       <div className="text-center w-full">
-        <p className="font-extrabold text-navy text-base">{label}</p>
+        <p className="font-bold text-navy dark:text-white text-base">{label}</p>
         {count !== undefined && (
           <p className="text-primary text-sm font-bold mt-1" dir="ltr">
             <span>+</span>
@@ -91,7 +91,7 @@ function StatIconCard2({ icon, label, count, color }) {
 
   return (
     <div
-      className="card-surface bg-white border border-slate-100 p-6 flex flex-col items-center gap-4"
+      className="card-surface border border-slate-100 dark:border-white/10 p-6 flex flex-col items-center gap-4"
       data-aos="zoom-in"
     >
       <div
@@ -101,7 +101,7 @@ function StatIconCard2({ icon, label, count, color }) {
         <IconComp size={24} style={iconStyle} />
       </div>
       <div className="text-center w-full">
-        <p className="font-extrabold text-navy text-base">{label}</p>
+        <p className="font-bold text-navy dark:text-white text-base">{label}</p>
         {count !== undefined && (
           <p className="text-primary text-sm font-bold mt-1" dir="ltr">
             <span>+</span>
@@ -121,7 +121,7 @@ function TeamMemberCard({ name, role, country, image }) {
   return (
     <div className="card-surface overflow-hidden group"
     data-aos="zoom-in">
-      <div className="w-full h-36 relative overflow-hidden bg-slate-100">
+      <div className="w-full aspect-[4/5] relative overflow-hidden bg-slate-100">
         {showFallback ? (
           <div className="w-full h-full flex items-center justify-center bg-primary/10">
             <span className="text-4xl font-semibold text-primary">
@@ -134,18 +134,17 @@ function TeamMemberCard({ name, role, country, image }) {
             alt={name}
             loading="lazy"
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </div>
 
-      <div className="p-2 text-center">
-        <p className="font-extrabold text-navy text-base mb-1 truncate">{name}</p>
-        <p className="text-sm text-primary font-semibold mb-2 truncate">{role}</p>
+      <div className="p-4 text-center">
+        <p className="font-bold text-navy dark:text-white text-base mb-1">{name}</p>
+        <p className="text-sm text-primary font-semibold mb-2">{role}</p>
         {country && (
           <p className="text-xs text-slate-400 flex items-center justify-center gap-1">
-            <Icon name="map-pin" size={13} />
+            <Icon name="pin" size={13} />
             {country}
           </p>
         )}
@@ -163,8 +162,8 @@ function TabButton({ active, onClick, iconName, label }) {
       className={[
         "flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-t-lg border-b-2 transition-colors",
         active
-          ? "border-primary text-primary bg-white"
-          : "border-transparent text-slate-500 hover:text-primary hover:bg-white/60",
+          ? "border-primary text-primary bg-white dark:bg-darksurface dark:text-sky"
+          : "border-transparent text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-sky hover:bg-white/60 dark:hover:bg-white/5",
       ].join(" ")}
     >
       <Icon name={iconName} size={18} />
@@ -202,8 +201,8 @@ export default function TeamSection() {
 
   return (
     <>
-      <section className="  bg-pale/40">
-        <div className="max-w-8xl mx-auto">
+      <section className="bg-pale/40 dark:bg-darkbg">
+        <div className="max-w-7xl mx-auto">
 
           <SectionHeading
              title={<> <em>{t("aboutPage.teamSection.titleEm")}</em>{" "}
@@ -217,7 +216,7 @@ export default function TeamSection() {
           >
             {visibleGroups.length > 0 && (
               <>
-                <div className="flex gap-1 border-b border-slate-200 mb-8">
+                <div className="flex gap-1 border-b border-slate-200 dark:border-white/10 mb-8">
                   {visibleGroups.map((group) => (
                     <TabButton
                       key={group.key}
@@ -251,7 +250,7 @@ export default function TeamSection() {
 
       {(loading || members.length > 0) && (
         <section className=" ">
-          <div className="max-w-8xl mx-auto">
+          <div className="max-w-7xl mx-auto">
 
             <SectionHeading
                title={<em> {t("aboutPage.teamSection.membersTitle")}</em>}
@@ -262,7 +261,7 @@ export default function TeamSection() {
               error={error}
               skeleton={<MembersContentSkeleton />}
             >
-              <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-6 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                 {members.map((member) => {
                   const tr = member.translations[locale];
                   return (

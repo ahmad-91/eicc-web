@@ -7,7 +7,7 @@ import {
   FileSignature, ArrowLeft, Send, Ruler, Menu, X, MessageSquare, Briefcase,
   Diamond, ClipboardList, Contact, CalendarDays, Hash, Building,
   BookOpen, Building2 as HospitalIcon, Store, Home, Landmark, BedDouble, Plane,
-  GraduationCap, Trophy, MoonStar, Warehouse, Shield, Banknote, Package,
+  GraduationCap, Trophy, Warehouse, Shield, Banknote, Package,
   Eye, Crosshair,
   type LucideIcon,
 } from "lucide-react";
@@ -27,7 +27,7 @@ const map: Record<string, LucideIcon> = {
   work: Building, eye: Eye,
   book: BookOpen, hospital: HospitalIcon, shop: Store, home: Home,
   landmark: Landmark, hotel: BedDouble, plane: Plane, grad: GraduationCap,
-  trophy: Trophy, mosque: MoonStar, warehouse: Package, guard: Shield,
+  trophy: Trophy, mosque: Landmark, warehouse: Package, guard: Shield,
   bank: Banknote, industrial: Warehouse, ductwork: MonitorSpeaker,
 };
 
@@ -43,26 +43,28 @@ export function Icon({ name, className, size = 20, strokeWidth = 2 }: {
 
 /* ─── Tone palette: colored icon tiles ─── */
 /* Each tone -> { a: light gradient start, b: gradient end, c: icon/foreground } */
+const BRAND_TONE = { a: "#eef1fb", b: "#e0e7ff", c: "#2b2585" };
+
 export const tones: Record<string, { a: string; b: string; c: string }> = {
-  indigo: { a: "#e0e7ff", b: "#eef2ff", c: "#4f46e5" },
-  blue:   { a: "#dbeafe", b: "#eff6ff", c: "#2563eb" },
-  sky:    { a: "#e0f2fe", b: "#f0f9ff", c: "#0284c7" },
-  cyan:   { a: "#cffafe", b: "#ecfeff", c: "#0891b2" },
-  teal:   { a: "#ccfbf1", b: "#f0fdfa", c: "#0d9488" },
-  emerald:{ a: "#d1fae5", b: "#ecfdf5", c: "#059669" },
-  green:  { a: "#dcfce7", b: "#f0fdf4", c: "#16a34a" },
-  lime:   { a: "#ecfccb", b: "#f7fee7", c: "#65a30d" },
-  amber:  { a: "#fef3c7", b: "#fffbeb", c: "#d97706" },
-  orange: { a: "#ffedd5", b: "#fff7ed", c: "#ea580c" },
-  red:    { a: "#fee2e2", b: "#fef2f2", c: "#dc2626" },
-  rose:   { a: "#ffe4e6", b: "#fff1f2", c: "#e11d48" },
-  pink:   { a: "#fce7f3", b: "#fdf2f8", c: "#db2777" },
-  fuchsia:{ a: "#fae8ff", b: "#fdf4ff", c: "#c026d3" },
-  purple: { a: "#f3e8ff", b: "#faf5ff", c: "#9333ea" },
-  violet: { a: "#ede9fe", b: "#f5f3ff", c: "#7c3aed" },
-  slate:  { a: "#e2e8f0", b: "#f1f5f9", c: "#475569" },
-  zinc:   { a: "#e4e4e7", b: "#f4f4f5", c: "#52525b" },
-  yellow: { a: "#fef9c3", b: "#fefce8", c: "#ca8a04" },
+  indigo: BRAND_TONE,
+  blue: BRAND_TONE,
+  sky: BRAND_TONE,
+  cyan: BRAND_TONE,
+  teal: BRAND_TONE,
+  emerald: BRAND_TONE,
+  green: BRAND_TONE,
+  lime: BRAND_TONE,
+  amber: BRAND_TONE,
+  orange: BRAND_TONE,
+  red: BRAND_TONE,
+  rose: BRAND_TONE,
+  pink: BRAND_TONE,
+  fuchsia: BRAND_TONE,
+  purple: BRAND_TONE,
+  violet: BRAND_TONE,
+  slate: BRAND_TONE,
+  zinc: BRAND_TONE,
+  yellow: BRAND_TONE,
 };
 
 export function toneVars(tone: string): React.CSSProperties {

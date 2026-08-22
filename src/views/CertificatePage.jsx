@@ -53,8 +53,8 @@ export default function CertificationsPage() {
       />
 
       {/* ISO cards */}
-      <section className="  bg-gradient-to-br from-white via-pale to-white">
-        <div className="max-w-8xl mx-auto">
+      <section className="bg-gradient-to-br from-white via-pale to-white dark:from-darkbg dark:via-darksurface dark:to-darkbg">
+        <div className="max-w-7xl mx-auto">
           <AsyncWidget
             loading={status === "loading" || status === "idle"}
             error={status === "failed" ? error : null}
@@ -62,7 +62,7 @@ export default function CertificationsPage() {
             skeleton={
               <div className="mt-8 grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="h-100 rounded-xl bg-slate-100 animate-pulse" />
+                  <div key={i} className="aspect-[4/3] rounded-xl bg-slate-100 animate-pulse" />
                 ))}
               </div>
             }
@@ -74,7 +74,7 @@ export default function CertificationsPage() {
 
       {/* Standards
       <section className="  bg-pale/40">
-        <div className="max-w-8xl mx-auto text-center">
+        <div className="max-w-7xl mx-auto text-center">
           <SectionHeading
             align="center"
             num={t("certPage.standards.kicker")}
@@ -91,7 +91,7 @@ export default function CertificationsPage() {
                 key={s}
                 data-aos="fade-up"
                 data-aos-delay={i * 30}
-                className="text-sm px-4 py-2 rounded-full bg-white border border-primary/15 font-semibold text-navy shadow-sm"
+                className="text-sm px-4 py-2 rounded-full bg-white dark:bg-darksurface border border-primary/15 dark:border-white/10 font-semibold text-navy dark:text-white shadow-sm"
               >
                 {s}
               </span>

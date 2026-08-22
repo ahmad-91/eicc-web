@@ -27,8 +27,8 @@ const loading=useSelector(selectProjectsLoading)
   }, [status, dispatch]);
 
   return (
-    <section className="bg-pale/40">
-      <div className="max-w-8xl mx-auto">
+    <section className="bg-pale/40 dark:bg-darkbg">
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
           num={t("projectsSection.num")}
           title={<>{t("projectsSection.titlePrefix")} <em>{t("projectsSection.titleHighlight")}</em></>}
@@ -40,14 +40,14 @@ const loading=useSelector(selectProjectsLoading)
           loading={loading}
           error={status === "failed" ? error : null}
            skeleton={
-<div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-10">
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
               {Array.from({ length: 3 }).map((_, i) => (
                 <ProjectCardSkeleton key={i} delay={i * 60} />
               ))}
             </div>
           }
         >
-<div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-10">
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
             {projects.slice(0, 3).map((p,index) => (
               <ProjectCard key={p.id} p={p} delay={(index+1) * 100} />
             ))}

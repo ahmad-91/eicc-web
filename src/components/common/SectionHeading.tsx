@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from 'next/link';
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { Icon } from "./Icon";
 import React from "react";
@@ -17,7 +17,10 @@ export function Kicker({
 }) {
   const isLight = variant === "light";
   return (
-    <></>
+    <div className={`kicker ${center ? "justify-center" : ""}`}>
+      <span className="bar" aria-hidden />
+      <span className="num" style={isLight ? { color: "#c7d2fe" } : undefined}>{num}</span>
+    </div>
   );
 }
 
@@ -63,15 +66,11 @@ export function SectionHeading({
     return (
       <div className="section-head">
         {num && <Kicker num={num} center variant={kickerVariant} />}
-        <h2
-          className="section-title"
-          data-aos={isRtl ? "wipe-right" : "wipe-left"}
-          style={titleStyle}
-        >
+        <h2 className="section-title" style={titleStyle}>
           {title}
         </h2>
         {desc && (
-          <p className="section-desc  max-w-7xl mx-auto mt-2" style={descStyle}>
+          <p className="section-desc max-w-7xl mx-auto mt-2" style={descStyle}>
             {desc}
           </p>
         )}
@@ -83,11 +82,7 @@ export function SectionHeading({
     <div className="section-head-split" dir={isRtl ? "rtl" : "ltr"}>
       <div className="flex-1 min-w-0 text-start">
         {num && <Kicker num={num} variant={kickerVariant} />}
-        <h2
-          className="section-title"
-          data-aos={isRtl ? "wipe-right" : "wipe-left"}
-          style={titleStyle}
-        >
+        <h2 className="section-title" style={titleStyle}>
           {title}
         </h2>
         {desc && (
@@ -96,14 +91,7 @@ export function SectionHeading({
           </p>
         )}
       </div>
-      {cta && (
-        <div
-          className="shrink-0 mt-3 md:pb-2"
-          data-aos={isRtl ? "fade-right" : "fade-left"}
-        >
-          {cta}
-        </div>
-      )}
+      {cta && <div className="shrink-0 mt-3 md:pb-2">{cta}</div>}
     </div>
   );
 }

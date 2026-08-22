@@ -35,7 +35,7 @@ export default function ContactPage() {
   const tr = contact?.translations?.[lang] ?? {};
 
   return (
-    <>
+      <main>
       <PageHero
         image={heroContact}
         tag={t("contactPage.hero.tag")}
@@ -43,7 +43,7 @@ export default function ContactPage() {
         subtitle={t("contactPage.hero.subtitle")}
       />
 
-      <section className="  bg-cream/40">
+      <section className="bg-cream/40 dark:bg-darkbg">
         <div className="max-w-6xl mx-auto">
 
           <AsyncWidget
@@ -56,11 +56,11 @@ export default function ContactPage() {
               {/* الكروت */}
               <div className="flex flex-col gap-4 order-2 lg:order-1">
                 <div className="mb-2">
-                  <h3 className="text-2xl font-extrabold text-navy">
-                    بيانات التواصل
+                  <h3 className="text-2xl font-bold text-navy dark:text-white">
+                    {t("contactPage.infoHeading")}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mt-2">
-                    يسعدنا تواصلكم معنا عبر أي من القنوات التالية، وسيقوم فريقنا بالرد عليكم في أقرب وقت ممكن.
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-2">
+                    {t("contactPage.infoLead")}
                   </p>
                 </div>
 
@@ -115,7 +115,7 @@ export default function ContactPage() {
 
         </div>
       </section>
-    </>
+    </main>
   );
 }
 
@@ -159,13 +159,13 @@ function ContactForm({ t }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="h-full bg-white rounded-2xl shadow-[0_10px_30px_rgba(43,37,133,0.12)] py-10 md:py-12 px-8 md:px-10 flex flex-col gap-5 order-1 lg:order-2"
+      className="h-full rounded-2xl bg-white dark:bg-darksurface shadow-[0_10px_30px_rgba(43,37,133,0.12)] dark:shadow-none py-10 md:py-12 px-8 md:px-10 flex flex-col gap-5 order-1 lg:order-2"
     >
       <div className="mb-2">
-        <h3 className="text-2xl font-extrabold text-navy">
+        <h3 className="text-2xl font-bold text-navy dark:text-white">
           {t("contactPage.form.title")}
         </h3>
-        <p className="text-sm text-slate-600 leading-relaxed mt-2">
+        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-2">
           {t("contactPage.form.desc")}
         </p>
       </div>
@@ -175,11 +175,14 @@ function ContactForm({ t }) {
       <Field label={t("contactPage.form.phone")} name="phone" type="tel" />
       <Field label={t("contactPage.form.subject")} name="subject" required />
       <div className="flex flex-col gap-2 flex-1">
+        <label htmlFor="message" className="text-sm font-bold text-navy dark:text-white">
+          {t("contactPage.form.details")} *
+        </label>
         <textarea
           id="message"
           name="message"
           placeholder={t("contactPage.form.details")}
-          className="flex-1 min-h-[140px] rounded-xl border border-primary/10 bg-cream px-5 py-3.5 text-sm focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition resize-none"
+          className="flex-1 min-h-[140px] rounded-xl border border-primary/10 dark:border-white/10 bg-cream dark:bg-darkbg/60 px-5 py-3.5 text-sm text-navy dark:text-white focus:border-primary focus:bg-white dark:focus:bg-darksurface focus:outline-none focus:ring-4 focus:ring-primary/10 transition resize-none"
           required
         />
       </div>
@@ -187,7 +190,7 @@ function ContactForm({ t }) {
       <button
         type="submit"
         disabled={sending}
-        className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-primary text-white font-bold text-sm tracking-wide hover:bg-navy hover:-translate-y-0.5 hover:shadow-[0_6px_15px_rgba(43,37,133,0.3)] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
       >
         <Icon name="send" size={16} /> {sending ? t("contactPage.form.sending") : t("contactPage.form.submit")}
       </button>
@@ -217,8 +220,8 @@ function InfoCard({ icon, title, children }) {
       <div className="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
         <Icon name={icon} size={22} />
       </div>
-      <div className="text-sm text-slate-600 leading-relaxed">
-        <h4 className="text-base font-bold text-navy mb-1.5">{title}</h4>
+      <div className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <h4 className="text-base font-bold text-navy dark:text-white mb-1.5">{title}</h4>
         {children}
       </div>
     </div>
@@ -228,14 +231,16 @@ function InfoCard({ icon, title, children }) {
 function Field({ label, name, type = "text", required = false }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={name} className="sr-only">{label}</label>
+      <label htmlFor={name} className="text-sm font-bold text-navy dark:text-white">
+        {label}{required ? " *" : ""}
+      </label>
       <input
         id={name}
         name={name}
         type={type}
         placeholder={label}
         required={required}
-        className="rounded-xl border border-primary/10 bg-cream px-5 py-3.5 text-sm focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/10 transition"
+        className="rounded-xl border border-primary/10 dark:border-white/10 bg-cream dark:bg-darkbg/60 px-5 py-3.5 text-sm text-navy dark:text-white focus:border-primary focus:bg-white dark:focus:bg-darksurface focus:outline-none focus:ring-4 focus:ring-primary/10 transition"
       />
     </div>
   );

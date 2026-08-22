@@ -5,14 +5,16 @@ import "glightbox/dist/css/glightbox.min.css";
 import { MapPin, Calendar, Clock, DollarSign, User } from "lucide-react";
 import { PageHero } from "components/common/PageShell";
 import heroProjects from "assets/hero-projects.jpg";
- import CallToAction from "components/common/cta";
 /* ─── Photo Gallery ──────────────────────────────────────────────── */
-function PhotoGallery({ media, current, setCurrent }) {
+function PhotoGallery({ media, current, setCurrent, title }) {
+  const { t } = useTranslation();
   const moveSlide = (dir) => {
     setCurrent((c) => (c - dir + media.length) % media.length);
   };
 
   if (!media.length) return null;
+
+  const photoAlt = (i) => t("projectDetail.photo", { n: i + 1, title: title || "" });
 
   return (
     <div data-aos="fade-up">
@@ -22,8 +24,8 @@ function PhotoGallery({ media, current, setCurrent }) {
           style={{ transform: `translateX(${current * 100}%)` }}
         >
           {media.map((src, i) => (
-            <a key={i} href={src} className="min-w-full h-full glightbox" data-gallery="project-gallery">
-              <img src={src} className="w-full h-full object-cover" alt={`صورة ${i + 1}`} />
+            <a key={i} href={src} className="relative min-w-full h-full glightbox" data-gallery="project-gallery">
+              <img src={src} className="w-full h-full object-cover" alt={photoAlt(i)} />
             </a>
           ))}
         </div>
@@ -31,26 +33,32 @@ function PhotoGallery({ media, current, setCurrent }) {
         {media.length > 1 && (
           <>
             <button
+              type="button"
               onClick={() => moveSlide(1)}
-              className="absolute top-1/2 -translate-y-1/2 right-4 w-11 h-11 rounded-full bg-white/90 dark:bg-darksurface/90 text-navy dark:text-white flex items-center justify-center shadow-lift hover:bg-white transition-all duration-200 z-20"
+              className="absolute top-1/2 -translate-y-1/2 end-4 w-11 h-11 rounded-full bg-white/90 dark:bg-darksurface/90 text-navy dark:text-white flex items-center justify-center z-20"
+              aria-label={t("projectDetail.next")}
             >
-              <i className="fa-solid fa-chevron-right text-sm" />
+              <span aria-hidden>›</span>
             </button>
             <button
+              type="button"
               onClick={() => moveSlide(-1)}
-              className="absolute top-1/2 -translate-y-1/2 left-4 w-11 h-11 rounded-full bg-white/90 dark:bg-darksurface/90 text-navy dark:text-white flex items-center justify-center shadow-lift hover:bg-white transition-all duration-200 z-20"
+              className="absolute top-1/2 -translate-y-1/2 start-4 w-11 h-11 rounded-full bg-white/90 dark:bg-darksurface/90 text-navy dark:text-white flex items-center justify-center z-20"
+              aria-label={t("projectDetail.prev")}
             >
-              <i className="fa-solid fa-chevron-left text-sm" />
+              <span aria-hidden>‹</span>
             </button>
           </>
         )}
 
         <div className="absolute bottom-4 inset-x-0 flex justify-center gap-2 z-20">
           {media.map((_, i) => (
-            <span
+            <button
+              type="button"
               key={i}
               onClick={() => setCurrent(i)}
-              className={`h-2.5 rounded-full bg-white/50 transition-all duration-300 cursor-pointer ${i === current ? "w-7 bg-white" : "w-2.5"}`}
+              aria-label={photoAlt(i)}
+              className={`h-2.5 rounded-full bg-white/50 transition-all duration-300 ${i === current ? "w-7 bg-white" : "w-2.5"}`}
             />
           ))}
         </div>
@@ -59,17 +67,18 @@ function PhotoGallery({ media, current, setCurrent }) {
       {media.length > 1 && (
         <div className="grid grid-cols-4 gap-3 mt-3">
           {media.map((src, i) => (
-            <div
+            <button
+              type="button"
               key={i}
               onClick={() => setCurrent(i)}
-              className={`w-full aspect-square rounded-[12px] overflow-hidden border-2 cursor-pointer transition-all duration-200 ${
+              className={`w-full aspect-square rounded-[12px] overflow-hidden border-2 ${
                 i === current
                   ? "border-primary opacity-100 shadow-md shadow-primary/20"
-                  : "border-transparent opacity-60 hover:opacity-100"
+                  : "border-primary/20 opacity-90 hover:opacity-100"
               }`}
             >
-              <img src={src} className="w-full h-full object-cover" alt="" />
-            </div>
+              <img src={src} className="w-full h-full object-cover" alt={photoAlt(i)} />
+            </button>
           ))}
         </div>
       )}
@@ -130,6 +139,7 @@ function InfoCard({ icon: Icon, label, value, ltr = false, full = false, delay =
 
 /* ─── Project Info Panel ─────────────────────────────────────────── */
 function ProjectInfo({ project, lang }) {
+  const { t } = useTranslation();
   const tr = project.translations?.[lang] ?? project.translations?.ar ?? {};
 
   return (
@@ -144,22 +154,22 @@ function ProjectInfo({ project, lang }) {
         {tr.title}
       </h1>
 
-      {/* Info cards grid */}
-      <div className="grid grid-cols-2 gap-3 mt-6">
+      <h2 className="text-sm font-bold text-primary mt-8 mb-3">{t("projectDetail.overview")}</h2>
+      <div className="grid grid-cols-2 gap-3">
         {tr.location && (
-          <InfoCard icon={MapPin} label="الموقع" value={tr.location} delay={150} />
+          <InfoCard icon={MapPin} label={t("projectDetail.location")} value={tr.location} delay={150} />
         )}
         {tr.date && (
-          <InfoCard icon={Calendar} label="التاريخ" value={tr.date} delay={200} />
+          <InfoCard icon={Calendar} label={t("projectDetail.date")} value={tr.date} delay={200} />
         )}
         {tr.duration && (
-          <InfoCard icon={Clock} label="المدة" value={tr.duration} delay={250} />
+          <InfoCard icon={Clock} label={t("projectDetail.duration")} value={tr.duration} delay={250} />
         )}
         {project.value && (
-          <InfoCard icon={DollarSign} label="القيمة" value={project.value} ltr delay={300} />
+          <InfoCard icon={DollarSign} label={t("projectDetail.value")} value={project.value} ltr delay={300} />
         )}
         {tr.client && (
-          <InfoCard icon={User} label="العميل" value={tr.client} full delay={350} />
+          <InfoCard icon={User} label={t("projectDetail.client")} value={tr.client} full delay={350} />
         )}
       </div>
 
@@ -172,9 +182,9 @@ function ProjectInfo({ project, lang }) {
         >
           <h3 className="flex items-center gap-2 text-sm font-bold text-navy dark:text-white mb-4">
             <span className="w-1 h-[18px] rounded-full bg-primary inline-block" />
-            وصف المشروع
+            {t("projectDetail.story")}
           </h3>
-          <p className="whitespace-pre-wrap text-[15px] text-[#486581] dark:text-slate-400 leading-[2]">
+          <p className="whitespace-pre-wrap text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
             {tr.description}
           </p>
         </div>
@@ -257,15 +267,17 @@ export default function ProjectDetail({ project, onBack }) {
         ]}
       />
 
-      <section className="px-[5%] pt-8 pb-16">
-        <div className="max-w-[1300px] mx-auto grid grid-cols-[1.1fr_1fr] gap-[52px] items-start max-[980px]:grid-cols-1 max-[980px]:gap-8">
-          <div className="sticky top-24 self-start max-[980px]:static" dir="rtl">
-            <PhotoGallery media={media} current={current} setCurrent={setCurrent} />
+      <section className="px-6 md:px-8 pt-8 pb-16">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div className="lg:sticky lg:top-24 self-start">
+            <p className="text-sm font-bold text-primary mb-3">{t("projectDetail.gallery")}</p>
+            <PhotoGallery media={media} current={current} setCurrent={setCurrent} title={tr.title} />
           </div>
-          <ProjectInfo project={project} lang={lang} />
+          <article>
+            <ProjectInfo project={project} lang={lang} />
+          </article>
         </div>
       </section>
-     <CallToAction />
     </div>
   );
 }

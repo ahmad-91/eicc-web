@@ -32,7 +32,7 @@ export default function GalleryPicker({ label, items, onChange, onRemove }) {
           </div>
         ))}
         <div className="adm-gallery-thumb" onClick={() => setMultiOpen(true)}
-          style={{ border: "2px dashed rgba(0,180,216,0.3)" }}>
+          style={{ border: "2px dashed rgba(78,80,206,0.3)" }}>
           <div className="adm-gallery-thumb-empty">
             <Plus size={22} color="var(--blue)" />
             <span style={{ color: "var(--blue)", fontWeight: 700 }}>إضافة</span>

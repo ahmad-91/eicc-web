@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 
 import { SectionHeading } from "../common/SectionHeading";
 import { CertGrid } from "components/certifications/CertCard";
-import Link from 'next/link';
 import AsyncWidget from "utils/AsyncWidget";
 
 import {
@@ -46,8 +45,8 @@ export function CertificationsPreviewSection() {
   });
 
   return (
-    <section className="    ">
-      <div className="max-w-8xl mx-auto">
+    <section className="section">
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
           num={t("certPreview.kicker")}
           title={
@@ -71,12 +70,10 @@ export function CertificationsPreviewSection() {
             </div>
           }
         >
-          <Link href="/certifications" className="block">
-            <CertGrid
-              items={isoCerts}
-              fields={["number", "issue", "expiry", "body"]}
-            />
-          </Link>
+          <CertGrid
+            items={isoCerts}
+            fields={["number", "issue", "expiry", "body"]}
+          />
         </AsyncWidget>
       </div>
     </section>

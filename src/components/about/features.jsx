@@ -24,8 +24,8 @@ export default function WhyUs() {
   const aosDirection = isRtl ? "fade-left" : "fade-right";
 
   return (
-    <section className="bg-white" dir={isRtl ? "rtl" : "ltr"}>
-      <div className="max-w-8xl mx-auto">
+    <section className="bg-white dark:bg-darkbg" dir={isRtl ? "rtl" : "ltr"}>
+      <div className="max-w-7xl mx-auto px-2">
 
         {/* ── الكروت ────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[440px] md:max-w-none mx-auto">
@@ -43,12 +43,8 @@ export default function WhyUs() {
             >
               {/* رقم الكرت في الخلفية */}
               <span
-                className="absolute top-[14px] left-[20px] text-[52px] font-[900] leading-none
-                           select-none pointer-events-none
-                           transition-colors duration-[400ms]"
-                style={{
-                  color: "rgba(43,37,133,.06)",
-                }}
+                className="absolute top-[14px] start-5 text-5xl font-bold leading-none
+                           select-none pointer-events-none text-primary/10"
               >
                 {num}
               </span>
@@ -67,22 +63,17 @@ export default function WhyUs() {
                   <Icon
                     size={34}
                     strokeWidth={1.8}
-                    style={{ color: "#2b2585" }}
+                    className="text-primary dark:text-sky"
                   />
                 </div>
               </div>
 
               {/* العنوان */}
-              <h3
-                className="relative text-[18px] font-[800] mb-[10px] z-[1]"
-                style={{ color: "#0f1147" }}
-              >
+              <h3 className="relative z-[1] mb-[10px] text-lg font-bold text-navy dark:text-white">
                 {title}
               </h3>
 
-              {/* الوصف */}
-              <p className="relative text-[13.5px] leading-[1.85] z-[1]"
-                 style={{ color: "#64748b" }}>
+              <p className="relative z-[1] text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 {desc}
               </p>
             </div>

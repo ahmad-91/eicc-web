@@ -1,14 +1,17 @@
-// src/context/ThemeContext.js
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 const ThemeContext = createContext();
+const THEME_KEY = "alemad-theme";
+const LEGACY_THEME_KEY = "zha-theme";
+const MANUAL_KEY = "alemad-theme-manual";
+const LEGACY_MANUAL_KEY = "zha-theme-manual";
 
 function readInitialDark() {
   if (typeof window === "undefined") return false;
   try {
-    const saved = localStorage.getItem("zha-theme");
+    const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
     if (saved) return saved === "dark";
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   } catch {
@@ -28,12 +31,12 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     if (!ready) return;
     document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("zha-theme", dark ? "dark" : "light");
+    localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
   }, [dark, ready]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (localStorage.getItem("zha-theme-manual")) return;
+    if (localStorage.getItem(MANUAL_KEY) || localStorage.getItem(LEGACY_MANUAL_KEY)) return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const handler = (e) => setDark(e.matches);
     mq.addEventListener("change", handler);
@@ -41,7 +44,7 @@ export function ThemeProvider({ children }) {
   }, []);
 
   const toggleTheme = () => {
-    localStorage.setItem("zha-theme-manual", "1");
+    localStorage.setItem(MANUAL_KEY, "1");
     setDark((d) => !d);
   };
 

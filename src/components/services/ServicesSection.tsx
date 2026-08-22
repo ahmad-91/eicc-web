@@ -17,8 +17,8 @@ export function ServicesSection() {
   ).filter(Boolean) as typeof serviceKeys;
 
   return (
-    <section className="bg-white py-[88px] px-[5%]">
-      <div className="max-w-[1280px] mx-auto">
+    <section className="section bg-white dark:bg-darkbg">
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
           align="center"
           num={t("servicesSection.kicker")}
@@ -39,7 +39,7 @@ export function ServicesSection() {
             <ServiceCard
               key={s.key}
               serviceKey={s.key}
-              IconCmp={s.Icon}
+              icon={s.icon}
               index={i}
               href={`/services#${serviceAnchorId(s.key)}`}
             />

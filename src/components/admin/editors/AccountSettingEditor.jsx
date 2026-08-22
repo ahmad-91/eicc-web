@@ -120,7 +120,7 @@ export default function AccountSettingsEditor({
 
   return (
     <>
-      <Card title="بيانات الحساب الحالية" icon={<FaUserCircle style={{ color: "#0077b6" }} />}>
+      <Card title="بيانات الحساب الحالية" icon={<FaUserCircle style={{ color: "#2b2585" }} />}>
         <div className="adm-grid-2">
           <div className="adm-input-wrap">
             <label className="adm-label">البريد الإلكتروني (بريد الدخول)</label>
@@ -154,7 +154,7 @@ export default function AccountSettingsEditor({
         </div>
       </Card>
 
-      <Card title="تغيير بيانات الحساب" icon={<FaLock style={{ color: "#00b4d8" }} />}>
+      <Card title="تغيير بيانات الحساب" icon={<FaLock style={{ color: "#4e50ce" }} />}>
         {errors.general && (
           <div
             style={{

@@ -1,15 +1,12 @@
 import React from "react";
 import { Icon } from "components/common/Icon";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
 export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language?.startsWith("ar") || i18n.dir() === "rtl";
-
-  // بالـ RTL: البريدكرمب بيجي من اليمين (fade-right)
-  // بالـ LTR: بيجي من الشمال (fade-left)
-  const crumbDirection = isRTL ? "fade-right" : "fade-left";
+  const { t } = useTranslation();
+  const src = typeof image === "object" && image?.src ? image.src : image;
 
   const renderCrumbs = () => {
     if (breadcrumb?.length) {
@@ -17,16 +14,17 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
         const isLast = i === breadcrumb.length - 1;
         return (
           <React.Fragment key={i}>
-            <span className="opacity-40 select-none">/</span>
+            <span className="opacity-50 select-none" aria-hidden>/</span>
             {item.onClick ? (
               <button
+                type="button"
                 onClick={item.onClick}
-                className="text-white/80 hover:text-white transition-colors duration-200 cursor-pointer"
+                className="text-white/90 hover:text-white transition-colors duration-200"
               >
                 {item.label}
               </button>
             ) : (
-              <span className={`font-bold ${isLast ? "text-skylight" : "text-white/80"}`}>
+              <span className={isLast ? "text-skylight font-bold" : "text-white/90"}>
                 {item.label}
               </span>
             )}
@@ -37,90 +35,50 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
 
     return (
       <>
-        <span className="opacity-40 select-none">/</span>
+        <span className="opacity-50 select-none" aria-hidden>/</span>
         <span className="text-skylight font-bold">{crumb ?? title}</span>
       </>
     );
   };
 
   return (
-    <section className="relative overflow-hidden text-white py-24 md:py-32 px-[5%]">
-      {/* Background */}
-      {image ? (
-        <img
-          src={image}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover hero-zoom"
-          aria-hidden
+    <section className="page-hero relative overflow-hidden text-white py-24 md:py-28 px-6 md:px-8">
+      {src ? (
+        <Image
+          src={src}
+          alt={title || tag || ""}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          unoptimized={typeof src === "string" && src.startsWith("http") && !src.includes("cloudinary")}
         />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-navy via-primary to-navy" />
+        <div className="absolute inset-0 bg-navy" />
       )}
 
-      {/* Overlays */}
       <div className="absolute inset-0 page-hero-overlay" aria-hidden />
-      <div
-        className="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 30%, #a5b4fc 0, transparent 40%), radial-gradient(circle at 80% 70%, #6366f1 0, transparent 40%)",
-        }}
-        aria-hidden
-      />
-      <div className="hero-light-sweep" aria-hidden />
 
-      {/* Content */}
-      <div className="relative max-w-[1280px] mx-auto flex flex-col items-center text-center">
-
+      <div className="relative max-w-7xl mx-auto flex flex-col items-center text-center">
         {tag && (
-          <span
-            className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-skylight text-xs font-bold mb-5 ring-1 ring-skylight/40 backdrop-blur"
-            data-aos="fade-down"
-            data-aos-duration="600"
-            data-aos-delay="0"
-            data-aos-offset="-500"
-            data-aos-once="true"
-          >
+          <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 text-skylight text-xs font-bold mb-5 ring-1 ring-skylight/40">
             {tag}
           </span>
         )}
 
-        <h1
-          className="text-4xl md:text-6xl font-extrabold mb-4"
-          data-aos="zoom-in"
-          data-aos-duration="700"
-          data-aos-delay="150"
-          data-aos-offset="-500"
-          data-aos-once="true"
-        >
-          {title}
-        </h1>
+        <h1 className="text-4xl md:text-5xl font-bold mb-4">{title}</h1>
 
         {subtitle && (
-          <p
-            className="max-w-2xl mx-auto text-white/85 leading-loose"
-            data-aos="fade-up"
-            data-aos-duration="600"
-            data-aos-delay="300"
-            data-aos-offset="-500"
-            data-aos-once="true"
-          >
-            {subtitle}
-          </p>
+          <p className="max-w-2xl mx-auto text-white/90 leading-relaxed">{subtitle}</p>
         )}
 
         <nav
-          className="crumb mt-8 inline-flex items-center gap-2 text-xs md:text-sm text-white/70 bg-white/10 backdrop-blur px-4 py-2 rounded-full ring-1 ring-white/20"
-          data-aos={crumbDirection}
-          data-aos-duration="600"
-          data-aos-delay="450"
-          data-aos-offset="-500"
-          data-aos-once="true"
-          aria-label="breadcrumbs"
+          className="crumb mt-8 inline-flex items-center gap-2 text-sm text-white/85 bg-white/10 px-4 py-2 rounded-full ring-1 ring-white/20"
+          aria-label={t("a11y.breadcrumbs")}
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-white/85 hover:text-white transition-colors duration-200"
+            className="inline-flex items-center gap-1.5 text-white hover:text-skylight transition-colors duration-200"
           >
             <Icon name="work" size={14} />
             {t("nav.home")}
