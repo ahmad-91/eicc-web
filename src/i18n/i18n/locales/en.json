@@ -447,12 +447,6 @@
     }
   }
 },
-"company": {
-  "name": "Al-Emad Integrated Contracting Co.",
-  "founded": 2025,
-  "founder": "Eng. Emad Iskandar Saad",
-  "founderExp": "over 30 years of experience in the construction sector"
-},
 "heroSection": {
   "badge": "Certified Saudi Company — Founded {{founded}}",
   "description": "Integrated solutions in civil contracting, fit-out works, and electromechanical services — led by {{founder}} with {{founderExp}}.",
@@ -522,6 +516,9 @@
   }
 },"company": {
   "name": "Al-Emad Integrated Contracting Co.",
+  "founded": 2025,
+  "founder": "Eng. Emad Iskandar Saad",
+  "founderExp": "over 30 years of experience in the construction sector",
   "email": "eicc@eicc-sa.com",
   "phones": ["+966 56 206 5880", "011 291 4335"],
   "address": {

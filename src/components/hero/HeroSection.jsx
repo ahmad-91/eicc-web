@@ -58,8 +58,13 @@ export function HeroSection() {
   const autoplay = hero?.videoAutoplay ?? true;
 
   const tr          = hero?.translations?.[lang] ?? {};
+  const companyVars = {
+    founded: t("company.founded"),
+    founder: t("company.founder"),
+    founderExp: t("company.founderExp"),
+  };
   const title       = tr.title       ?? t("company.name");
-  const description = tr.description ?? t("heroSection.description");
+  const description = tr.description ?? t("heroSection.description", companyVars);
   const stats       = hero?.stats    ?? [];
 
   return (
@@ -105,7 +110,7 @@ export function HeroSection() {
         <section className="relative z-10 max-w-7xl mx-auto   w-full">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skylight/20 text-skylight text-xs font-bold mb-6 ring-1 ring-skylight/40">
             <span className="w-2 h-2 rounded-full bg-skylight" />
-            {t("heroSection.badge", { founded: "2025" })}
+            {t("heroSection.badge", companyVars)}
           </span>
 
           <h1 className="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6 max-w-4xl">
