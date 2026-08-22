@@ -25,10 +25,10 @@ export default function WhyUs() {
 
   return (
     <section className="bg-white dark:bg-darkbg" dir={isRtl ? "rtl" : "ltr"}>
-      <div className="max-w-7xl mx-auto px-2">
+      <div className="max-w-7xl mx-auto">
 
         {/* ── الكروت ────────────────────────────────── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[440px] md:max-w-none mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {features.map(({ num, Icon, title, desc, delay }) => (
             <div
               key={num}
@@ -36,7 +36,7 @@ export default function WhyUs() {
               data-aos-delay={delay}
              >
            <div
-               className="group relative rounded-[24px] px-[30px] pt-[12px]
+               className="group relative rounded-[24px] px-5 sm:px-[30px] pt-2 sm:pt-[12px]
                          text-center overflow-hidden
                          transition-all duration-[400ms] ease-[cubic-bezier(.22,1,.36,1)]
                          hover:-translate-y-2"
@@ -50,9 +50,9 @@ export default function WhyUs() {
               </span>
 
               {/* الأيقونة */}
-              <div className="relative w-24 h-24 mx-auto mb-[22px] flex items-center justify-center">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-[22px] flex items-center justify-center">
                 <div
-                  className="w-24 h-24 rounded-full bg-primary/4 flex items-center justify-center
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary/4 flex items-center justify-center
                               transition-all duration-[400ms] ease-[cubic-bezier(.22,1,.36,1)]
                               group-hover:scale-[1.08]"
                   style={{

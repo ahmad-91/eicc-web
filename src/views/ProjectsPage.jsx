@@ -10,7 +10,6 @@ import AsyncWidget from "utils/AsyncWidget";
 import {
   fetchProjects,
   selectProjects,
-  selectProjectsLoading,
   selectProjectsError,
   selectProjectsStatus,
 } from "store/projectsSlice";
@@ -37,7 +36,6 @@ export default function ProjectsPage() {
   const dispatch = useDispatch();
 
   const projects = useSelector(selectProjects);
-  const loading  = useSelector(selectProjectsLoading);
   const error    = useSelector(selectProjectsError);
   const status   = useSelector(selectProjectsStatus);
 
@@ -66,7 +64,7 @@ export default function ProjectsPage() {
 
       <section>
         <AsyncWidget
-          loading={loading}
+          status={status}
           error={error}
           dataList={projects.length}
           skeleton={
@@ -76,7 +74,7 @@ export default function ProjectsPage() {
                   <SkBlock key={i} w="90px" h="38px" rounded="100px" />
                 ))}
               </div>
-              <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <ProjectCardSkeleton key={i} delay={i * 60} />
                 ))}
@@ -99,7 +97,7 @@ export default function ProjectsPage() {
           </div>
 
           {/* الشبكة */}
-          <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {visible.map((p, i) => (
               <div key={p.id ?? i} data-aos="fade-up" data-aos-delay={i * 60}>
                 <ProjectCard p={p} />

@@ -65,7 +65,7 @@ function PhotoGallery({ media, current, setCurrent, title }) {
       </div>
 
       {media.length > 1 && (
-        <div className="grid grid-cols-4 gap-3 mt-3">
+        <div className="grid grid-cols-4 gap-2 sm:gap-3 mt-3">
           {media.map((src, i) => (
             <button
               type="button"
@@ -267,9 +267,9 @@ export default function ProjectDetail({ project, onBack }) {
         ]}
       />
 
-      <section className="px-6 md:px-8 pt-8 pb-16">
+      <section>
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-          <div className="lg:sticky lg:top-24 self-start">
+          <div className="lg:sticky lg:top-[calc(var(--nav-h)+1rem)] self-start">
             <p className="text-sm font-bold text-primary mb-3">{t("projectDetail.gallery")}</p>
             <PhotoGallery media={media} current={current} setCurrent={setCurrent} title={tr.title} />
           </div>

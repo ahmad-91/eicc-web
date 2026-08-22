@@ -10,7 +10,7 @@ export default function CallToAction() {
   return (
     <section id="call-to-action" className="call-to-action">
       <Image src={src} alt={t("callToAction.title")} fill sizes="100vw" className="object-cover" />
-      <div className="container max-w-7xl mx-auto text-center px-6">
+      <div className="container max-w-7xl mx-auto text-center">
         <h3 className="mb-3">{t("callToAction.title")}</h3>
         <p className="mb-4 max-w-2xl mx-auto">{t("callToAction.desc")}</p>
         <Link className="cta-btn" href="/contact">

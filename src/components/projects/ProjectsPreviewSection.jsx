@@ -9,7 +9,6 @@ import {
   selectProjects,
   selectProjectsStatus,
   selectProjectsError,
-  selectProjectsLoading,
 } from "store/projectsSlice";
 import { useTranslation } from "react-i18next";
 
@@ -19,7 +18,6 @@ export function ProjectsPreviewSection() {
   const projects = useSelector(selectProjects);
   const status = useSelector(selectProjectsStatus);
   const error = useSelector(selectProjectsError);
-const loading=useSelector(selectProjectsLoading)
   useEffect(() => {
     if (status === "idle") {
       dispatch(fetchProjects());
@@ -37,17 +35,17 @@ const loading=useSelector(selectProjectsLoading)
           buttonTo="/projects"
         />
         <AsyncWidget
-          loading={loading}
+          status={status}
           error={status === "failed" ? error : null}
            skeleton={
-<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10">
               {Array.from({ length: 3 }).map((_, i) => (
                 <ProjectCardSkeleton key={i} delay={i * 60} />
               ))}
             </div>
           }
         >
-<div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10">
             {projects.slice(0, 3).map((p,index) => (
               <ProjectCard key={p.id} p={p} delay={(index+1) * 100} />
             ))}

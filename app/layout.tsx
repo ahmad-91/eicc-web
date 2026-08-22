@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Providers from "./providers";
 import SiteShell from "./site-shell";
 import "css/index.css";
@@ -10,6 +10,13 @@ const SITE_DESC_AR =
   "شركة العماد المتكاملة للمقاولات — أعمال مدنية، تشطيبات، وأعمال كهروميكانيكية بجودة عالية على مستوى المملكة العربية السعودية.";
 const SITE_DESC_EN =
   "EICC — civil works, fit-out, and electromechanical services across Saudi Arabia.";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0f1147",
+};
 
 export const metadata: Metadata = {
   title: {

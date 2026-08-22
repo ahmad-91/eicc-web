@@ -30,7 +30,7 @@ export function SectorsSection() {
 
   return (
     <section className="bg-primary">
-      <div className="max-w-7xl mx-auto px-6 md:px-8">
+      <div className="max-w-7xl mx-auto">
         <SectionHeading
           num={t("sectorsSection.kicker")}
           align="center"

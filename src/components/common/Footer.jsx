@@ -29,6 +29,7 @@ import {
   selectAboutError,
   selectAboutStatus,
 } from "../../store/aboutSlice";
+import { SkBlock, SkLine } from "skelton/zhaakelton";
 
 const SOCIAL_META = {
   facebook:  { Icon: Facebook,  cls: "social-fb" },
@@ -47,26 +48,6 @@ const SOCIAL_ORDER = [
   "facebook", "instagram", "whatsapp", "linkedin",
   "twitter", "tiktok", "snapchat", "telegram", "youtube",
 ];
-
-/* ─── هلبرز السكيلتون ─── */
-
-function SkLine({ w = "100%", h = "14px", rounded = "8px", className = "" }) {
-  return (
-    <span
-      className={`sk block ${className}`}
-      style={{ width: w, height: h, borderRadius: rounded }}
-    />
-  );
-}
-
-function SkBlock({ w = "100%", h = "100%", rounded = "16px", className = "" }) {
-  return (
-    <span
-      className={`sk block ${className}`}
-      style={{ width: w, height: h, borderRadius: rounded }}
-    />
-  );
-}
 
 function ErrorBlock({ message }) {
   return (
@@ -122,7 +103,7 @@ export default function Footer() {
   const activeSocialKeys = SOCIAL_ORDER.filter((key) => contact?.social?.[key]);
 
   return (
-    <footer className="border-t bg-navy dark:bg-darkbg text-white px-6 md:px-8 pt-16 pb-8">
+    <footer className="border-t bg-navy dark:bg-darkbg text-white px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:[grid-template-columns:2fr_1fr_0.6fr_1.2fr] gap-10 lg:gap-12 mb-12">
 
         {/* ── التعريف ── */}
@@ -185,8 +166,8 @@ export default function Footer() {
           ) : (
             <ul className="flex flex-col gap-2.5 text-sm text-white/80">
               {COMPANY_INFO.map((item) => (
-                <li key={item.label}>
-                  {item.label}: <span dir="ltr">{item.value}</span>
+                <li key={item.label} className="min-w-0">
+                  {item.label}: <span dir="ltr" className="break-all">{item.value}</span>
                 </li>
               ))}
             </ul>
@@ -233,7 +214,7 @@ export default function Footer() {
                   <span className="w-7 h-7 rounded-[7px] bg-white/10 flex items-center justify-center shrink-0">
                     <Phone size={16} className="text-skylight" />
                   </span>
-                  <div className="leading-snug flex flex-col gap-1" dir="ltr">
+                  <div className="leading-snug flex flex-col gap-1 min-w-0 break-all" dir="ltr">
                     {contact?.phone1 && (
                      <a
                         href={`https://wa.me/${String(contact.phone1).replace(/\D/g, "")}`}
@@ -258,7 +239,7 @@ export default function Footer() {
                   <span className="w-7 h-7 rounded-[7px] bg-white/10 flex items-center justify-center shrink-0">
                     <Mail size={16} className="text-skylight" />
                   </span>
-                  <div className="leading-snug flex flex-col gap-1" dir="ltr">
+                  <div className="leading-snug flex flex-col gap-1 min-w-0 break-all" dir="ltr">
                     {contact?.email1 && (
                       <a
                         href={`mailto:${contact.email1}`}

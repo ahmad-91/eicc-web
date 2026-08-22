@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CertGrid } from "components/certifications/CertCard";
 import { PageHero } from "components/common/PageShell";
 import AsyncWidget from "utils/AsyncWidget";
+import { CertGridSkeleton } from "skelton/CertCardSkeleton";
 import heroCerts from "assets/hero-certifications.jpg";
 
 import {
@@ -56,16 +57,10 @@ export default function CertificationsPage() {
       <section className="bg-gradient-to-br from-white via-pale to-white dark:from-darkbg dark:via-darksurface dark:to-darkbg">
         <div className="max-w-7xl mx-auto">
           <AsyncWidget
-            loading={status === "loading" || status === "idle"}
+            status={status}
             error={status === "failed" ? error : null}
             dataList={isoCerts.length}
-            skeleton={
-              <div className="mt-8 grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="aspect-[4/3] rounded-xl bg-slate-100 animate-pulse" />
-                ))}
-              </div>
-            }
+            skeleton={<CertGridSkeleton count={6} />}
           >
             <CertGrid items={isoCerts} />
           </AsyncWidget>

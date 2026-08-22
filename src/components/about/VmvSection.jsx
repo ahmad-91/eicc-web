@@ -6,7 +6,7 @@ import { SectionHeading } from "components/common/SectionHeading";
 import AsyncWidget from "utils/AsyncWidget";
 import {
   selectAbout,
-  selectAboutLoading,
+  selectAboutStatus,
   selectAboutError,
 } from "store/aboutSlice";
 import { VmvSkeleton } from "skelton/zhaakelton";
@@ -26,7 +26,7 @@ export function VmvSection() {
   const locale = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   const about = useSelector(selectAbout);
-  const loading = useSelector(selectAboutLoading);
+  const status = useSelector(selectAboutStatus);
   const error = useSelector(selectAboutError);
 
   const tr = about?.translations?.[locale] || {};
@@ -73,7 +73,7 @@ export function VmvSection() {
           }
         />
 
-        <AsyncWidget loading={loading} error={error} skeleton={<VmvSkeleton />}>
+        <AsyncWidget status={status} error={error} skeleton={<VmvSkeleton />}>
           <div className="vmv-grid">
             {cards.map((card, index) => {
               const CardIcon = CARD_ICONS[card.key];

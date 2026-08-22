@@ -50,17 +50,17 @@ export default function Header() {
   return (
     <>
       <nav
-        className={`fixed top-0 inset-x-0 z-[1000] h-[72px] flex items-center justify-between
-          px-6 md:px-8 backdrop-blur-md bg-white/90 dark:bg-darksurface/90
+        className={`site-nav fixed top-0 inset-x-0 z-[1000] flex items-center justify-between
+          backdrop-blur-md bg-white/90 dark:bg-darksurface/90
           border-b border-primary/10 dark:border-white/10
           ${scrolled ? "shadow-soft" : ""}`}
         aria-label={t("a11y.mainNav")}
       >
-        <Link href="/" className="flex items-center shrink-0 rounded-lg">
+        <Link href="/" className="flex items-center shrink-0 rounded-lg min-w-0">
           <LogoHeader />
         </Link>
 
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
           {NAV_LINKS.map(([path, key]) => (
             <Link
               key={path}
@@ -72,7 +72,7 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleLang}
@@ -101,7 +101,7 @@ export default function Header() {
 
           <Link
             href="/contact"
-            className="hidden md:inline-flex btn-primary !px-5 !py-2.5 text-sm"
+            className="hidden lg:inline-flex btn-primary !px-5 !py-2.5 text-sm"
           >
             {t("nav.contact")}
           </Link>
@@ -111,7 +111,7 @@ export default function Header() {
             aria-label={mobileOpen ? t("a11y.closeMenu") : t("a11y.openMenu")}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-primary/10 dark:hover:bg-white/10 text-navy dark:text-white"
+            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg hover:bg-primary/10 dark:hover:bg-white/10 text-navy dark:text-white"
             onClick={() => setMobileOpen((o) => !o)}
           >
             {mobileOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
@@ -123,10 +123,10 @@ export default function Header() {
         id="mobile-nav"
         hidden={!mobileOpen}
         {...(!mobileOpen ? { inert: true } : {})}
-        className={`fixed top-[72px] inset-x-0 z-[999]
+        className={`site-nav-panel fixed inset-x-0 z-[999]
           bg-white/95 dark:bg-darksurface/95 backdrop-blur-lg
           border-b border-primary/10 dark:border-white/10
-          px-6 py-5 md:hidden
+          px-4 sm:px-6 py-5 lg:hidden
           ${mobileOpen ? "block" : "hidden"}`}
       >
         <div className="flex flex-col gap-1 mb-4">

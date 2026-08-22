@@ -12,7 +12,7 @@ import {
   selectCertificationsStatus,
   selectCertificationsError,
 } from "store/certificationsSlice";
-import { CertCardSkeleton } from "skelton/CertCardSkeleton";
+import { CertGridSkeleton } from "skelton/CertCardSkeleton";
 
 export function CertificationsPreviewSection() {
   const { t, i18n } = useTranslation();
@@ -60,15 +60,10 @@ export function CertificationsPreviewSection() {
         />
 
         <AsyncWidget
-          loading={status === "loading" || status === "idle"}
+          status={status}
           error={status === "failed" ? error : null}
           dataList={isoCerts.length}
-          skeleton={
-            <div className="mt-8 grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 3 }).map((_, i) => (
-<CertCardSkeleton/>              ))}
-            </div>
-          }
+          skeleton={<CertGridSkeleton count={3} />}
         >
           <CertGrid
             items={isoCerts}

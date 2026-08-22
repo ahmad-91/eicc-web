@@ -1,26 +1,6 @@
 
-
-import { SkBlock } from "./zhaakelton";
+import { SkBlock, SkLine } from "./zhaakelton";
 import React from "react";
-
-function SkLine({
-  w = "100%",
-  h = "14px",
-  rounded = "8px",
-  className = "",
-}: {
-  w?: string;
-  h?: string;
-  rounded?: string;
-  className?: string;
-}) {
-  return (
-    <span
-      className={`sk block ${className}`}
-      style={{ width: w, height: h, borderRadius: rounded }}
-    />
-  );
-}
 
 /* ── سكيلتون قسم المجموعات ── */
  export function GroupsContentSkeleton() {

@@ -8,7 +8,7 @@ import heroContact from "assets/hero-contact.jpg";
 import {
   fetchContact,
   selectContact,
-  selectContactLoading,
+  selectContactStatus,
   selectContactError,
 } from "store/contactSlice";
 import {ContactSkeleton} from "skelton/zhaakelton"
@@ -24,7 +24,7 @@ export default function ContactPage() {
   const dispatch = useDispatch();
 
   const contact = useSelector(selectContact);
-  const loading = useSelector(selectContactLoading);
+  const status = useSelector(selectContactStatus);
   const error = useSelector(selectContactError);
 
   useEffect(() => {
@@ -47,16 +47,16 @@ export default function ContactPage() {
         <div className="max-w-6xl mx-auto">
 
           <AsyncWidget
-            loading={loading}
+            status={status}
             error={error}
             skeleton={<ContactSkeleton />}
           >
-            <div className="grid lg:grid-cols-[50%_50%] gap-8 items-stretch">
+            <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
 
               {/* الكروت */}
               <div className="flex flex-col gap-4 order-2 lg:order-1">
                 <div className="mb-2">
-                  <h3 className="text-2xl font-bold text-navy dark:text-white">
+                  <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white">
                     {t("contactPage.infoHeading")}
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-2">
@@ -98,7 +98,7 @@ export default function ContactPage() {
 
             {/* الخريطة */}
             {mapEmbedSrc(contact?.map_embed) && (
-              <div className="mt-8 h-[350px] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(43,37,133,0.1)]">
+              <div className="mt-8 h-[240px] sm:h-[320px] md:h-[350px] rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(43,37,133,0.1)]">
                 <iframe
                   title="map"
                   src={mapEmbedSrc(contact.map_embed)}
@@ -159,10 +159,10 @@ function ContactForm({ t }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="h-full rounded-2xl bg-white dark:bg-darksurface shadow-[0_10px_30px_rgba(43,37,133,0.12)] dark:shadow-none py-10 md:py-12 px-8 md:px-10 flex flex-col gap-5 order-1 lg:order-2"
+      className="h-full rounded-2xl bg-white dark:bg-darksurface shadow-[0_10px_30px_rgba(43,37,133,0.12)] dark:shadow-none py-6 px-4 sm:py-10 sm:px-8 md:py-12 md:px-10 flex flex-col gap-5 order-1 lg:order-2"
     >
       <div className="mb-2">
-        <h3 className="text-2xl font-bold text-navy dark:text-white">
+        <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white">
           {t("contactPage.form.title")}
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-2">

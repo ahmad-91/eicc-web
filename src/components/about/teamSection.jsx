@@ -9,7 +9,7 @@ import {
   fetchTeam,
   selectTeamGroups,
   selectTeamMembers,
-  selectTeamLoading,
+  selectTeamStatus,
   selectTeamError,
 } from "../../store/teamSlice";
 import { Kicker, SectionHeading } from "components/common/SectionHeading";
@@ -64,7 +64,7 @@ function StatIconCard({ icon, label, count, color }) {
 
   return (
     <div
-      className="card-surface border border-slate-100 dark:border-white/10 p-6 flex flex-col items-center gap-4"
+      className="card-surface border border-slate-100 dark:border-white/10 p-4 sm:p-6 flex flex-col items-center gap-3 sm:gap-4"
       data-aos="zoom-in"
     >
       <div
@@ -91,7 +91,7 @@ function StatIconCard2({ icon, label, count, color }) {
 
   return (
     <div
-      className="card-surface border border-slate-100 dark:border-white/10 p-6 flex flex-col items-center gap-4"
+      className="card-surface border border-slate-100 dark:border-white/10 p-4 sm:p-6 flex flex-col items-center gap-3 sm:gap-4"
       data-aos="zoom-in"
     >
       <div
@@ -139,8 +139,8 @@ function TeamMemberCard({ name, role, country, image }) {
         )}
       </div>
 
-      <div className="p-4 text-center">
-        <p className="font-bold text-navy dark:text-white text-base mb-1">{name}</p>
+      <div className="p-3 sm:p-4 text-center">
+        <p className="font-bold text-navy dark:text-white text-sm sm:text-base mb-1">{name}</p>
         <p className="text-sm text-primary font-semibold mb-2">{role}</p>
         {country && (
           <p className="text-xs text-slate-400 flex items-center justify-center gap-1">
@@ -160,7 +160,7 @@ function TabButton({ active, onClick, iconName, label }) {
       type="button"
       onClick={onClick}
       className={[
-        "flex items-center gap-2 px-6 py-3 text-sm font-bold rounded-t-lg border-b-2 transition-colors",
+        "flex items-center gap-2 px-4 sm:px-6 py-3 text-sm font-bold rounded-t-lg border-b-2 transition-colors shrink-0",
         active
           ? "border-primary text-primary bg-white dark:bg-darksurface dark:text-sky"
           : "border-transparent text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-sky hover:bg-white/60 dark:hover:bg-white/5",
@@ -182,7 +182,7 @@ export default function TeamSection() {
 
   const groups  = useSelector(selectTeamGroups);
   const members = useSelector(selectTeamMembers);
-  const loading = useSelector(selectTeamLoading);
+  const status  = useSelector(selectTeamStatus);
   const error   = useSelector(selectTeamError);
 
   useEffect(() => { dispatch(fetchTeam()); }, [dispatch]);
@@ -210,13 +210,13 @@ export default function TeamSection() {
           align="center"/>
 
           <AsyncWidget
-            loading={loading}
+            status={status}
             error={error}
             skeleton={<GroupsContentSkeleton />}
           >
             {visibleGroups.length > 0 && (
               <>
-                <div className="flex gap-1 border-b border-slate-200 dark:border-white/10 mb-8">
+                <div className="tabs-scroll border-b border-slate-200 dark:border-white/10 mb-8">
                   {visibleGroups.map((group) => (
                     <TabButton
                       key={group.key}
@@ -229,7 +229,7 @@ export default function TeamSection() {
                 </div>
 
                 {currentGroup && (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
                     {currentGroup.items.map((item) => (
                       <StatIconCard
                         key={item.id}
@@ -248,7 +248,7 @@ export default function TeamSection() {
         </div>
       </section>
 
-      {(loading || members.length > 0) && (
+      {(status === "idle" || status === "loading" || members.length > 0) && (
         <section className=" ">
           <div className="max-w-7xl mx-auto">
 
@@ -257,11 +257,11 @@ export default function TeamSection() {
             align="center"/>
 
             <AsyncWidget
-              loading={loading}
+              status={status}
               error={error}
               skeleton={<MembersContentSkeleton />}
             >
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                 {members.map((member) => {
                   const tr = member.translations[locale];
                   return (

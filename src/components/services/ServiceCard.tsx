@@ -27,12 +27,12 @@ export function ServiceCard({
   const body = (
     <article
       id={id}
-      className="group card-surface flex h-full scroll-mt-28 flex-col p-6 text-start transition-colors duration-200 hover:border-primary/25 focus-within:ring-2 focus-within:ring-primary/30"
+      className="group card-surface flex h-full scroll-mt-28 flex-col p-5 sm:p-6 text-start transition-colors duration-200 hover:border-primary/25 focus-within:ring-2 focus-within:ring-primary/30"
       data-aos="fade-up"
       data-aos-delay={(index % 3) * 80}
     >
       <div
-        className="mb-4 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-md ring-4 ring-primary/10"
+        className="mb-4 flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-md ring-4 ring-primary/10"
         aria-hidden
       >
         <Icon name={icon} size={26} />

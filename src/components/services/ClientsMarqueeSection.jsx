@@ -8,7 +8,6 @@ import { SectionHeading } from "components/common/SectionHeading";
 import {
   fetchClients,
   selectClients,
-  selectClientsLoading,
   selectClientsError,
   selectClientsStatus,
 } from "store/clientsSlice";
@@ -20,7 +19,6 @@ export default function ClientsMarqueeSection() {
   const lang = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   const clients = useSelector(selectClients);
-  const clientsLoading = useSelector(selectClientsLoading);
   const clientsError = useSelector(selectClientsError);
   const clientsStatus = useSelector(selectClientsStatus);
 
@@ -48,7 +46,7 @@ const items = clients.map((c) => ({
       </div>
 
       <AsyncWidget
-        loading={clientsLoading}
+        status={clientsStatus}
         error={clientsError}
         dataList={items.length}
         skeleton={<MarqueeSkeleton />}

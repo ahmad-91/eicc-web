@@ -7,11 +7,12 @@ import Image from "next/image";
 import { isVideo } from "functions/IsVideo";
 import { Icon } from "components/common/Icon";
 import AsyncWidget from "utils/AsyncWidget";
+import { SkBlock, SkLine } from "skelton/zhaakelton";
 
 import {
   fetchHero,
   selectHero,
-  selectHeroLoading,
+  selectHeroStatus,
   selectHeroError,
 } from "store/heroSlice";
 import { selectAbout } from "store/aboutSlice";
@@ -33,7 +34,7 @@ function isRemoteUnoptimized(src) {
   return typeof src === "string" && src.startsWith("http") && !src.includes("cloudinary");
 }
 
-function HeroStill({ src, animate }) {
+function HeroStill({ src, animate, onLoad }) {
   return (
     <Image
       src={src}
@@ -43,6 +44,7 @@ function HeroStill({ src, animate }) {
       sizes="100vw"
       className={`object-cover object-center ${animate ? "hero-zoom" : ""}`}
       unoptimized={isRemoteUnoptimized(src)}
+      onLoad={onLoad}
     />
   );
 }
@@ -50,30 +52,41 @@ function HeroStill({ src, animate }) {
 function HeroOverlay({ rtl }) {
   return (
     <div
-      className={
-        rtl
-          ? "absolute inset-0 bg-gradient-to-l from-navy via-navy/80 to-navy/35"
-          : "absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/35"
-      }
+      className={`hero-overlay ${rtl ? "is-rtl" : "is-ltr"}`}
       aria-hidden
     />
   );
 }
 
 export function HeroSectionSkeleton() {
+  const { i18n } = useTranslation();
+  const rtl = i18n.language?.startsWith("ar");
+
   return (
-    <section className="hero-block relative min-h-[70vh] md:min-h-[88vh] flex items-center overflow-hidden bg-navy">
+    <section
+      className="hero-block relative min-h-[32rem] sm:min-h-[70svh] lg:min-h-[88svh] flex items-center overflow-hidden bg-navy"
+      aria-hidden
+    >
+      <span className="sk sk-on-dark absolute inset-0 !rounded-none" />
       <HeroStill src={FALLBACK_HERO} animate={false} />
-      <HeroOverlay rtl />
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24 w-full animate-pulse">
-        <div className="h-6 w-40 rounded-full bg-white/20 mb-6" />
-        <div className="h-14 w-3/4 rounded bg-white/20 mb-4" />
-        <div className="h-14 w-1/2 rounded bg-white/20 mb-8" />
-        <div className="h-5 w-2/3 rounded bg-white/10 mb-2" />
-        <div className="h-5 w-1/2 rounded bg-white/10 mb-10" />
-        <div className="flex gap-4">
-          <div className="h-14 w-40 rounded-xl bg-white/20" />
-          <div className="h-14 w-40 rounded-xl bg-white/10" />
+      <HeroOverlay rtl={rtl} />
+      <div className="hero-inner">
+        <SkLine w="11rem" h="32px" rounded="999px" className="sk-on-dark mb-5 sm:mb-6" />
+        <SkLine w="75%" h="40px" rounded="12px" className="sk-on-dark mb-3 max-w-3xl" />
+        <SkLine w="50%" h="40px" rounded="12px" className="sk-on-dark mb-6 sm:mb-8 max-w-xl" />
+        <SkLine w="66%" h="16px" rounded="8px" className="sk-on-dark mb-2 max-w-2xl" />
+        <SkLine w="50%" h="16px" rounded="8px" className="sk-on-dark mb-8 sm:mb-10 max-w-lg" />
+        <div className="hero-actions">
+          <SkBlock w="10rem" h="48px" rounded="14px" className="sk-on-dark" />
+          <SkBlock w="10rem" h="48px" rounded="14px" className="sk-on-dark" />
+        </div>
+        <div className="hero-stats">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="flex flex-col gap-2">
+              <SkLine w="4.5rem" h="28px" rounded="8px" className="sk-on-dark" />
+              <SkLine w="6rem" h="14px" rounded="6px" className="sk-on-dark" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -87,12 +100,13 @@ export function HeroSection() {
 
   const hero = useSelector(selectHero);
   const about = useSelector(selectAbout);
-  const loading = useSelector(selectHeroLoading);
+  const status = useSelector(selectHeroStatus);
   const error = useSelector(selectHeroError);
 
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [stillReady, setStillReady] = useState(false);
 
   useEffect(() => {
     dispatch(fetchHero());
@@ -107,6 +121,11 @@ export function HeroSection() {
   }, []);
 
   const stillSrc = heroStillSrc(hero);
+
+  useEffect(() => {
+    setStillReady(false);
+  }, [stillSrc]);
+
   const cmsImage = mediaSrc(hero?.image);
   const bgVideo = mediaSrc(hero?.video) || (isVideo(cmsImage) ? cmsImage : null);
   const showVideo = Boolean(bgVideo) && !reduceMotion;
@@ -141,13 +160,19 @@ export function HeroSection() {
 
   return (
     <AsyncWidget
-      loading={loading}
+      status={status}
       error={error}
       skeleton={<HeroSectionSkeleton />}
-      dataList={hero ? 1 : 0}
     >
-      <section className="hero-block relative min-h-[70vh] md:min-h-[88vh] flex items-center overflow-hidden bg-navy">
-        <HeroStill src={stillSrc} animate={!reduceMotion && !showVideo} />
+      <section className="hero-block relative min-h-[32rem] sm:min-h-[70svh] lg:min-h-[88svh] flex items-center overflow-hidden bg-navy">
+        {!stillReady && (
+          <span className="sk sk-on-dark absolute inset-0 !rounded-none" aria-hidden />
+        )}
+        <HeroStill
+          src={stillSrc}
+          animate={!reduceMotion && !showVideo}
+          onLoad={() => setStillReady(true)}
+        />
 
         {showVideo && (
           <video
@@ -164,24 +189,24 @@ export function HeroSection() {
 
         <HeroOverlay rtl={lang === "ar"} />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-8 py-24 md:py-28 w-full">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-skylight/20 text-skylight text-xs font-bold mb-6 ring-1 ring-skylight/40">
-            <span className="w-2 h-2 rounded-full bg-skylight" />
+        <div className="hero-inner">
+          <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-skylight/20 text-skylight text-[11px] sm:text-xs font-bold mb-4 sm:mb-6 ring-1 ring-skylight/40">
+            <span className="w-2 h-2 rounded-full bg-skylight shrink-0" />
             {t("heroSection.badge", companyVars)}
           </span>
 
-          <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight mb-6 max-w-4xl">
+          <h1 className="hero-title text-white mb-4 sm:mb-6">
             {title}
           </h1>
 
-          <p className="text-white/90 max-w-2xl text-lg leading-relaxed mb-8">
+          <p className="hero-copy text-white/90 mb-6 sm:mb-8">
             {description}
           </p>
 
-          <div className="flex flex-wrap gap-4 mb-10">
+          <div className="hero-actions">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[14px] bg-skylight text-navy font-bold hover:bg-white transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 rounded-[14px] bg-skylight text-navy font-bold hover:bg-white transition-colors"
             >
               <Icon name="briefcase" size={18} /> {t("heroSection.viewProjects")}
             </Link>
@@ -191,13 +216,13 @@ export function HeroSection() {
           </div>
 
           {stats.length > 0 && (
-            <ul className="flex flex-wrap gap-8 text-white">
+            <ul className="hero-stats text-white">
               {stats.map((s) => (
-                <li key={s.label}>
-                  <p className="text-2xl font-bold tabular-nums" dir="ltr">
+                <li key={s.label} className="min-w-0">
+                  <p className="text-xl sm:text-2xl font-bold tabular-nums" dir="ltr">
                     {String(s.value).match(/iso/i) ? s.value : `+${s.value}`}
                   </p>
-                  <p className="text-sm text-white/85 mt-1">{s.label}</p>
+                  <p className="text-xs sm:text-sm text-white/85 mt-1 leading-snug">{s.label}</p>
                 </li>
               ))}
             </ul>

@@ -42,7 +42,7 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
   };
 
   return (
-    <section className="page-hero relative overflow-hidden text-white py-24 md:py-28 px-6 md:px-8">
+    <section className="page-hero relative overflow-hidden text-white pt-[calc(var(--nav-h)+env(safe-area-inset-top,0px)+2.25rem)] pb-16 sm:pb-20 md:pt-[calc(var(--nav-h)+4rem)] md:pb-24 px-[var(--page-pad-x)]">
       {src ? (
         <Image
           src={src}
@@ -66,14 +66,14 @@ export function PageHero({ title, subtitle, tag, image, crumb, breadcrumb }) {
           </span>
         )}
 
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">{title}</h1>
+        <h1 className="page-hero-title mb-3 sm:mb-4">{title}</h1>
 
         {subtitle && (
-          <p className="max-w-2xl mx-auto text-white/90 leading-relaxed">{subtitle}</p>
+          <p className="max-w-2xl mx-auto text-white/90 leading-relaxed text-sm sm:text-base">{subtitle}</p>
         )}
 
         <nav
-          className="crumb mt-8 inline-flex items-center gap-2 text-sm text-white/85 bg-white/10 px-4 py-2 rounded-full ring-1 ring-white/20"
+          className="crumb mt-6 sm:mt-8 inline-flex flex-wrap justify-center items-center gap-2 text-xs sm:text-sm text-white/85 bg-white/10 px-3 sm:px-4 py-2 rounded-full ring-1 ring-white/20 max-w-full"
           aria-label={t("a11y.breadcrumbs")}
         >
           <Link

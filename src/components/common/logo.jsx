@@ -15,13 +15,13 @@ export default function Logo({ logoType }) {
 export function LogoHeader({ logoType }) {
   const { t } = useTranslation();
   return (
-    <div className={`h-11 w-auto flex items-center justify-center ${logoType ?? ""}`}>
+    <div className={`h-9 sm:h-11 w-auto flex items-center justify-center ${logoType ?? ""}`}>
       <Image
         src={LOGO_SRC}
         alt={t("logo.alt")}
         width={132}
         height={44}
-        className="h-11 w-auto object-contain"
+        className="h-9 sm:h-11 w-auto object-contain"
         priority
       />
     </div>

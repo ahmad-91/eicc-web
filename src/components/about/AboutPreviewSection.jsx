@@ -8,7 +8,7 @@ import AsyncWidget from "utils/AsyncWidget";
 import {
   fetchAbout,
   selectAbout,
-  selectAboutLoading,
+  selectAboutStatus,
   selectAboutError,
 } from "../../store/aboutSlice";
 import { AboutPreviewSkeleton } from "skelton/zhaakelton";
@@ -23,7 +23,7 @@ function StatCell({ icon, value, label }) {
   const StatIcon = STAT_ICONS[icon] || Award;
 
   return (
-    <div className="flex flex-col items-center justify-center text-center gap-3 px-4 py-8 sm:py-10">
+    <div className="flex flex-col items-center justify-center text-center gap-2 sm:gap-3 px-3 py-6 sm:px-4 sm:py-8 md:py-10">
       <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:bg-sky/15 dark:text-sky flex items-center justify-center shrink-0">
         <StatIcon size={22} strokeWidth={1.8} aria-hidden />
       </div>
@@ -47,7 +47,7 @@ export function AboutPreviewSection() {
   const locale = i18n.language?.startsWith("ar") ? "ar" : "en";
 
   const about = useSelector(selectAbout);
-  const loading = useSelector(selectAboutLoading);
+  const status = useSelector(selectAboutStatus);
   const error = useSelector(selectAboutError);
 
   useEffect(() => {
@@ -68,7 +68,7 @@ export function AboutPreviewSection() {
 
   return (
     <AsyncWidget
-      loading={loading}
+      status={status}
       error={error}
       skeleton={<AboutPreviewSkeleton />}
     >
@@ -99,11 +99,11 @@ export function AboutPreviewSection() {
                   width={960}
                   height={640}
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-[380px] md:h-[460px] object-cover rounded-3xl"
+                  className="w-full h-[240px] sm:h-[320px] md:h-[400px] lg:h-[460px] object-cover rounded-2xl sm:rounded-3xl"
                   unoptimized={typeof image === "string" && image.startsWith("http") && !image.includes("cloudinary")}
                 />
                 {iso && (
-                  <div className="absolute bottom-5 start-5 bg-white dark:bg-darksurface rounded-2xl shadow-lift px-4 py-3 flex items-center gap-3 max-w-[250px]">
+                  <div className="absolute bottom-3 start-3 sm:bottom-5 sm:start-5 bg-white dark:bg-darksurface rounded-2xl shadow-lift px-3 py-2.5 sm:px-4 sm:py-3 flex items-center gap-3 max-w-[min(250px,calc(100%-1.5rem))]">
                     <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary dark:bg-sky/15 dark:text-sky flex items-center justify-center shrink-0">
                       <ShieldCheck size={20} />
                     </div>
