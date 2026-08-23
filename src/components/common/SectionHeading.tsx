@@ -57,43 +57,36 @@ export function SectionHeading({
   const cta =
     action ??
     (buttonLabel && buttonTo ? (
-      <Link href={buttonTo} className="btn-soft shrink-0">
-        {buttonLabel} <Icon name={buttonIcon} size={16} />
+      <Link href={buttonTo} className="btn-soft">
+        <span>{buttonLabel}</span>
+        <Icon
+          name={buttonIcon}
+          size={16}
+          className={isRtl ? undefined : "rotate-180"}
+        />
       </Link>
     ) : null);
 
-  if (align === "center") {
-    return (
-      <div className="section-head">
-        {num && <Kicker num={num} center variant={kickerVariant} />}
-        <h2 className="section-title" style={titleStyle}>
-          {title}
-        </h2>
-        {desc && (
-          <p className="section-desc max-w-7xl mx-auto mt-2" style={descStyle}>
-            {desc}
-          </p>
-        )}
-        {cta && <div className="section-head-cta section-head-cta--center">{cta}</div>}
-      </div>
-    );
-  }
-
   return (
-    <div className="section-head-split" dir={isRtl ? "rtl" : "ltr"}>
+    <div
+      className={`section-head ${align === "center" ? "is-center" : "is-split"}`}
+      dir={isRtl ? "rtl" : "ltr"}
+    >
       <div className="section-head-copy">
-        {num && <Kicker num={num} variant={kickerVariant} />}
+        {num && <Kicker num={num} center={align === "center"} variant={kickerVariant} />}
         <h2 className="section-title" style={titleStyle}>
           {title}
         </h2>
         {desc && (
-          <p className="section-desc mt-4" style={descStyle}>
+          <p
+            className={`section-desc ${align === "center" ? "mx-auto mt-2" : "mt-4"}`}
+            style={descStyle}
+          >
             {desc}
           </p>
         )}
-        {cta && <div className="section-head-cta section-head-cta--stack">{cta}</div>}
       </div>
-      {cta && <div className="section-head-cta section-head-cta--row">{cta}</div>}
+      {cta ? <div className="section-head-cta">{cta}</div> : null}
     </div>
   );
 }

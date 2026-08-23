@@ -47,7 +47,7 @@ export function ServiceCard({
       </p>
 
       {href ? (
-        <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary dark:text-sky transition-all group-hover:gap-2.5">
+        <span className="mt-auto inline-flex self-start items-center gap-1.5 text-sm font-bold text-primary dark:text-sky transition-all group-hover:gap-2.5">
           {t("servicesSection.learnMore")}
           <Icon name="arrow" size={14} className={isRtl ? "" : "rotate-180"} />
         </span>

@@ -65,7 +65,7 @@ export function CertCard({
                 ),
             )}
           </dl>
-          <span className="mt-4 inline-flex text-sm font-bold text-primary">
+          <span className="mt-4 inline-flex self-start text-sm font-bold text-primary">
             {t("certCard.viewCert")}
           </span>
         </div>

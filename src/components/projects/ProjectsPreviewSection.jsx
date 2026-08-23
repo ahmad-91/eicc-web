@@ -25,7 +25,7 @@ export function ProjectsPreviewSection() {
   }, [status, dispatch]);
 
   return (
-    <section className="bg-pale/40 dark:bg-darkbg">
+    <section className="section bg-pale/40 dark:bg-darkbg">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           num={t("projectsSection.num")}

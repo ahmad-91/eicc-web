@@ -163,9 +163,10 @@
     background: rgba(255, 255, 255, 0.22);
   }
   .btn-soft {
-    @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-[14px] bg-primary/10 text-primary dark:text-sky font-bold hover:bg-primary hover:text-white transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[14px] bg-primary/10 text-primary dark:bg-sky/20 dark:text-skylight font-bold hover:bg-primary hover:text-white dark:hover:bg-skylight dark:hover:text-navy transition-colors duration-200;
     margin-inline: 0;
-    width: auto;
+    min-height: 3rem;
+    white-space: nowrap;
   }
   .btn-ghost {
     @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-[14px] border border-primary/20 text-navy dark:text-white font-bold hover:bg-primary/10 transition-colors duration-200;
@@ -225,63 +226,66 @@
     @apply py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8;
   }
   .section-head {
-    text-align: center;
-    max-width: 620px;
-    margin: 0 auto 2rem;
-  }
-  @media (min-width: 768px) {
-    .section-head {
-      margin-bottom: 3.5rem;
-    }
-  }
-  .section-head-split {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 1.25rem;
     margin-bottom: 2rem;
+  }
+  .section-head.is-center {
+    text-align: center;
+    max-width: 40rem;
+    margin-inline: auto;
+    margin-bottom: 2rem;
+    align-items: stretch;
+  }
+  .section-head.is-split {
+    align-items: stretch;
+    text-align: start;
+  }
+  .section-head.is-split .section-title {
+    text-wrap: pretty;
   }
   .section-head-copy {
     width: 100%;
     min-width: 0;
-    text-align: start;
   }
   .section-head-cta {
-    align-self: flex-start;
-    text-align: start;
-    margin-inline: 0;
+    display: flex;
+    width: 100%;
   }
-  .section-head-cta--center {
-    align-self: center;
-    text-align: center;
-    margin-top: 1.25rem;
+  .section-head-cta .btn-soft {
+    width: 100%;
   }
-  /* Mobile: CTA stays in the text column, same inline-start as the heading */
-  .section-head-cta--stack {
-    display: block;
-    margin-top: 1.25rem;
-  }
-  .section-head-cta--row {
-    display: none;
-  }
-  @media (min-width: 768px) {
-    .section-head-split {
-      flex-direction: row;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 2rem;
+  @media (min-width: 1024px) {
+    .section-head {
       margin-bottom: 3rem;
     }
+    .section-head.is-center {
+      margin-bottom: 3.5rem;
+    }
+    .section-head.is-split {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+    }
     .section-head-copy {
-      flex: 1;
+      flex: 1 1 auto;
+      max-width: 44rem;
     }
-    .section-head-cta--stack {
-      display: none;
+    .section-head-cta {
+      width: auto;
+      flex: 0 0 auto;
     }
-    .section-head-cta--row {
-      display: block;
-      flex-shrink: 0;
-      padding-bottom: 0.5rem;
+    .section-head-cta .btn-soft {
+      width: auto;
+      padding-inline: 1.5rem;
+    }
+    .section-head.is-center .section-head-cta {
+      justify-content: center;
+    }
+    .section-head.is-center .section-head-cta .btn-soft {
+      width: auto;
     }
   }
 
@@ -1033,13 +1037,15 @@ html[dir="rtl"] .sk::after,
   padding: 12px 24px;
   border-radius: 14px;
   margin-top: 8px;
-  width: min(100%, 20rem);
+  width: 100%;
+  max-width: 100%;
+  min-height: 3rem;
   border: 2px solid var(--contrast-color);
   color: var(--contrast-color);
   background: transparent;
   transition: background-color 0.2s, color 0.2s;
 }
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .call-to-action .cta-btn {
     padding: 14px 28px;
     width: auto;
@@ -1321,11 +1327,13 @@ html[dir="rtl"] .hero-title {
   gap: 0.75rem;
   margin-bottom: 2rem;
 }
-@media (max-width: 479px) {
+@media (max-width: 1023px) {
   .hero-actions > a,
   .hero-actions > button {
     flex: 1 1 100%;
     justify-content: center;
+    min-height: 3rem;
+    white-space: nowrap;
   }
 }
 .hero-stats {
