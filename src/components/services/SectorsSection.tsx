@@ -1,9 +1,8 @@
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../common/Icon";
 import { SectionHeading } from "../common/SectionHeading";
-import { fetchAbout, selectAbout } from "../../store/aboutSlice";
+import { selectAbout } from "../../store/aboutSlice";
 
 const sectorKeys: { key: string; icon: string }[] = [
   { key: "gov", icon: "landmark" },
@@ -30,12 +29,7 @@ const sectorKeys: { key: string; icon: string }[] = [
 
 export function SectorsSection() {
   const { t } = useTranslation();
-  const dispatch = useDispatch();
   const about = useSelector(selectAbout);
-
-  useEffect(() => {
-    dispatch(fetchAbout());
-  }, [dispatch]);
 
   if (!about?.showSectors) return null;
 

@@ -230,6 +230,17 @@ export default function AboutEditor({
 
   return (
     <>
+      <Card title="مجالات العمل" icon={<FaEye style={{ color: "#2b2585" }} />}>
+        <label className="adm-label" style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", margin: 0 }}>
+          <input
+            type="checkbox"
+            checked={Boolean(data.showSectors)}
+            onChange={(e) => set("showSectors", e.target.checked)}
+          />
+          إظهار القسم في الصفحة الرئيسية وصفحة الخدمات
+        </label>
+      </Card>
+
       <Card title="صورة القسم" icon={<FaImage style={{ color: "#fb8500" }} />}>
         <ImagePicker
           label="الصورة الرئيسية"
@@ -290,16 +301,6 @@ export default function AboutEditor({
             onChange={(v) => set("stats", { ...data.stats, iso: Number(v) })}
           />
         </div>
-      </Card>
-      <Card title="أقسام الموقع" icon={<FaEye style={{ color: "#2b2585" }} />}>
-        <label className="adm-label" style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-          <input
-            type="checkbox"
-            checked={Boolean(data.showSectors)}
-            onChange={(e) => set("showSectors", e.target.checked)}
-          />
-          إظهار قسم مجالات العمل في الرئيسية وصفحة الخدمات
-        </label>
       </Card>
       <Card title="السجلات والاعتمادات" icon={<FaFileAlt style={{ color: "#a8dadc" }} />}>
        <div className="adm-grid-2">
