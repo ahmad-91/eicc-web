@@ -256,6 +256,14 @@ export default function Footer() {
                         {contact.email2}
                       </a>
                     )}
+                    <a
+                      href={`https://${t("company.website")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:text-sky transition-colors"
+                    >
+                      {t("company.website")}
+                    </a>
                   </div>
                 </li>
               )}

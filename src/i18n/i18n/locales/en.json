@@ -563,13 +563,14 @@
 },"company": {
   "name": "Al-Emad Integrated Contracting Co.",
   "founded": 2025,
-  "founder": "Eng. Emad Iskandar Saad",
+  "founder": "Eng. Emad Iskander Saad",
   "founderExp": "over 30 years of experience in the construction sector",
   "email": "eicc@eicc-sa.com",
+  "website": "www.eicc-sa.com",
   "phones": ["+966 56 206 5880", "011 291 4335"],
   "address": {
     "line1": "Super Office Building – 3rd Floor – Office No. 2",
-    "line2": "King Abdulaziz District, Riyadh RHAB 7783"
+    "line2": "Ibn Katheer St., King Abdulaziz Dist., Riyadh 12233 – RHAB7783"
   }
 },
 "contactPage": {
@@ -577,7 +578,7 @@
     "title": "Contact Us | EICC",
     "description": "Get in touch with {{company}} — Riyadh, Saudi Arabia.",
     "ogTitle": "Contact Us — EICC",
-    "ogDescription": "Riyadh, King Abdulaziz District, Super Office Building."
+    "ogDescription": "Riyadh, King Abdulaziz District, Ibn Katheer Street, Super Office Building."
   },
   "hero": {
     "tag": "Contact Us",
@@ -595,6 +596,7 @@
     "address": "Office Address",
     "phone": "Phone Numbers",
     "email": "Email",
+    "website": "Website",
     "hours": "Working Hours",
     "hoursValue": "Sunday – Thursday · 8:00 AM – 5:00 PM"
   },

@@ -13,10 +13,10 @@ export function CertCard({
   const { t } = useTranslation();
 
   const FIELD_LABELS = {
-    number: t("number"),
-    issue: t("issue"),
-    expiry: t("expiry"),
-    body: t("body"),
+    number: t("certCard.fields.number"),
+    issue: t("certCard.fields.issue"),
+    expiry: t("certCard.fields.expiry"),
+    body: t("certCard.fields.body"),
   };
 
   const fullImage = image || cert.image;

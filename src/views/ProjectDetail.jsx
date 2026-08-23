@@ -88,19 +88,25 @@ function PhotoGallery({ media, current, setCurrent, title }) {
 
 /* ─── Status Badge ───────────────────────────────────────────────── */
 function StatusBadge({ status }) {
-  const isDone = /منجز|منجزة|Done|Completed/i.test(status ?? "");
+  const { i18n } = useTranslation();
+  const lang = i18n.language?.startsWith("ar") ? "ar" : "en";
+  const raw = String(status ?? "").trim().toLowerCase();
+  const isDone = ["completed", "done", "مكتمل", "منجز", "منجزة"].includes(raw);
+  const label = isDone
+    ? (lang === "ar" ? "مكتمل" : "Completed")
+    : (lang === "ar" ? "قيد التنفيذ" : "Ongoing");
 
   return isDone ? (
     <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold text-white"
           style={{ background: "linear-gradient(135deg, #10b981 0%, #047857 100%)" }}>
       <span className="w-2 h-2 rounded-full bg-emerald-200 animate-pulse" />
-      {status}
+      {label}
     </span>
   ) : (
     <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold text-white"
           style={{ background: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)" }}>
       <span className="w-2 h-2 rounded-full bg-amber-200 animate-pulse" />
-      {status}
+      {label}
     </span>
   );
 }
@@ -121,7 +127,7 @@ function InfoCard({ icon: Icon, label, value, ltr = false, full = false, delay =
       {/* Label + Value */}
       <div className="min-w-0">
         <p className="text-[11px] font-medium text-[#8fa8be] dark:text-slate-500 leading-none mb-1">
-          {label}
+          {status}
         </p>
         {ltr ? (
           <b className="text-sm font-bold text-navy dark:text-white leading-snug block" dir="ltr">

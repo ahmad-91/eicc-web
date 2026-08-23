@@ -98,11 +98,11 @@
     "clients": {
       "title": "عملاء رئيسيون",
       "items": {
-        "alKhateeb": "Al Khateeb United Co.",
-        "wiConnect": "Wi Connect",
-        "saudico": "Saudi Constructioneers Est. (Saudico)",
-        "newLook": "New Look for Electrical & Electronics",
-        "ehabHana": "Ehab Hana Contracting Co."
+        "alKhateeb": "شركة الخطيب المتحدة",
+        "wiConnect": "واي كونكت",
+        "saudico": "مؤسسة سعودي كونستركشنيرز (Saudico)",
+        "newLook": "نيولوك للكهربائيات والإلكترونيات",
+        "ehabHana": "شركة إيهاب حنا للمقاولات"
       }
     },
     "designPartners": {
@@ -120,11 +120,11 @@
     "contractTypes": {
       "title": "صيغ التعاقد المتاحة",
       "items": {
-        "lumpSum": "Lump Sum",
-        "negotiated": "Negotiated (with incentives)",
-        "costPlus": "Cost Plus",
-        "reimbursable": "Reimbursable + Fee",
-        "unitPrice": "Unit Price"
+        "lumpSum": "مبلغ مقطوع",
+        "negotiated": "تعاقد تفاوضي (مع حوافز)",
+        "costPlus": "التكلفة مضافًا إليها نسبة",
+        "reimbursable": "مسترد + أتعاب",
+        "unitPrice": "سعر الوحدة"
       }
     }
   },
@@ -369,10 +369,10 @@
   },
   "items": {
     "amazon": {
-      "title": "AMAZON – RUH5 & JED3 SSD Warehouse Fit-out",
-      "client": "Afaq Q Tech General Trading (Amazon)",
+      "title": "تشطيب مستودعات أمازون RUH5 و JED3",
+      "client": "شركة آفاق كيو تك للتجارة العامة (أمازون)",
       "consultant": "Arab Sustainable Architecture / TTW",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "الرياض وجدة",
       "duration": "6 أسابيع",
       "value": "570,620 ر.س",
@@ -380,10 +380,10 @@
       "desc": "أعمال تشطيبات و MEP، تعديلات كهربائية، ترقية أنظمة إلكترونية وأمنية، CCTV، Access Control، أنظمة داتا و Wi-Fi وإنارة."
     },
     "mediserv": {
-      "title": "MEDISERV Jeddah Warehouse",
-      "client": "Medical Supplies & Service Co. (MEDISERV)",
-      "consultant": "الجرافي للاستشارات الهندسية",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "title": "مستودع ميديسيرف جدة",
+      "client": "شركة المستلزمات والخدمات الطبية (ميديسيرف)",
+      "consultant": "الغرافي للاستشارات الهندسية",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "جدة",
       "duration": "30 أسبوعًا",
       "value": "4,760,000 ر.س",
@@ -391,10 +391,10 @@
       "desc": "أعمال مدنية لمنطقة مكاتب 500م² تشمل الحفر والردم والخرسانات والبلوك والتشطيبات وأعمال MEP والهاردسكيب."
     },
     "rawodah": {
-      "title": "Rawodah Fuel Station \"TOTAL\"",
-      "client": "Tashilat Marketing Co. (TMC)",
+      "title": "محطة وقود الروضة «توتال»",
+      "client": "شركة تسهيلات للتسويق (TMC)",
       "consultant": "دار الهندسة",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "الرياض",
       "duration": "35 أسبوعًا",
       "value": "1,527,000 ر.س",
@@ -402,10 +402,10 @@
       "desc": "أعمال معمارية ومدنية و MEP، خزانات وقود تحت أرضية، شبكة أنابيب الوقود، أنظمة كشف التسرب، والهاردسكيب."
     },
     "petro2000": {
-      "title": "Petro 2000 Fuel Station \"ARAMCO\"",
-      "client": "Tashilat Marketing Co. (TMC)",
+      "title": "محطة وقود بترو 2000 «أرامكو»",
+      "client": "شركة تسهيلات للتسويق (TMC)",
       "consultant": "دار الهندسة",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "الرياض",
       "duration": "35 أسبوعًا",
       "value": "2,850,000 ر.س",
@@ -413,20 +413,20 @@
       "desc": "أعمال معمارية ومدنية و MEP لمحطة أرامكو، خزانات وقود، شبكات، وأنظمة الكشف."
     },
     "ibnhaytham": {
-      "title": "IBN HAYTHAM Fuel Station \"ARAMCO\"",
-      "client": "Tashilat Marketing Co. (TMC)",
+      "title": "محطة وقود ابن الهيثم «أرامكو»",
+      "client": "شركة تسهيلات للتسويق (TMC)",
       "consultant": "Tubaila Team Work (TTW)",
-      "contractor": "Al Khateeb United Trading & Contracting",
-      "location": "الرياض – حي النهضة",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
+      "location": "الرياض",
       "duration": "35 أسبوعًا",
       "value": "1,850,500 ر.س",
       "date": "مارس 2025",
       "desc": "أعمال معمارية ومدنية و MEP كاملة لمحطة أرامكو مع خزانات وقود وأنظمة تشغيل."
     },
     "rita": {
-      "title": "Royal Institute of Traditional Art (RITA)",
-      "client": "وزارة الثقافة (MOC)",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "title": "المعهد الملكي للفنون التقليدية (RITA)",
+      "client": "وزارة الثقافة",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "الرياض",
       "duration": "26 أسبوعًا",
       "value": "6,500,000 ر.س",
@@ -436,7 +436,7 @@
     "mol": {
       "title": "وزارة العمل – برج غرناطة أوسيس A1",
       "client": "وزارة العمل (MOL)",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "الرياض",
       "duration": "45 يومًا",
       "value": "8,500,000 ر.س",
@@ -445,8 +445,8 @@
     },
     "stc": {
       "title": "معارض STC و TANGO",
-      "client": "STC – Sale Advance Co.",
-      "contractor": "Al Khateeb United Trading & Contracting",
+      "client": "شركة الاتصالات السعودية – سيل أدفانس",
+      "contractor": "شركة الخطيب المتحدة للتجارة والمقاولات",
       "location": "على مستوى المملكة",
       "duration": "60 أسبوعًا",
       "value": "6,340,467 ر.س",
@@ -566,10 +566,11 @@
   "founder": "المهندس / عماد إسكندر سعد",
   "founderExp": "خبرة تزيد عن 30 عامًا في قطاع الإنشاءات",
   "email": "eicc@eicc-sa.com",
+  "website": "www.eicc-sa.com",
   "phones": ["+966 56 206 5880", "011 291 4335"],
   "address": {
     "line1": "مبنى سوبر أوفيس – الدور الثالث – مكتب رقم 2",
-    "line2": "حي الملك عبدالعزيز، الرياض RHAB 7783"
+    "line2": "شارع ابن كثير، حي الملك عبدالعزيز، الرياض 12233 – RHAB7783"
   }
 },
 "contactPage": {
@@ -577,7 +578,7 @@
     "title": "تواصل معنا | EICC",
     "description": "تواصل مع {{company}} — الرياض، المملكة العربية السعودية.",
     "ogTitle": "تواصل معنا — EICC",
-    "ogDescription": "الرياض، حي الملك عبدالعزيز، مبنى سوبر أوفيس."
+    "ogDescription": "الرياض، حي الملك عبدالعزيز، شارع ابن كثير، مبنى سوبر أوفيس."
   },
   "hero": {
     "tag": "تواصل معنا",
@@ -595,6 +596,7 @@
     "address": "عنوان المكتب",
     "phone": "أرقام الاتصال",
     "email": "البريد الإلكتروني",
+    "website": "الموقع الإلكتروني",
     "hours": "أوقات العمل",
     "hoursValue": "الأحد – الخميس · 8:00 ص – 5:00 م"
   },

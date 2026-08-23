@@ -73,6 +73,12 @@ export default function ContactPage() {
                   )}
                 </InfoCard>
 
+                <InfoCard icon="globe" title={t("contactPage.info.website")}>
+                  <a href={`https://${t("company.website")}`} target="_blank" rel="noreferrer" className="block hover:text-primary transition" dir="ltr">
+                    {t("company.website")}
+                  </a>
+                </InfoCard>
+
                 <InfoCard icon="pin" title={t("contactPage.info.address")}>
                   {tr.address1}<br />{tr.address2}
                 </InfoCard>
