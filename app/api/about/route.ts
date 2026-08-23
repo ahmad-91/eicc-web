@@ -26,6 +26,7 @@ export async function PUT(req: NextRequest) {
   if ("commercial_register" in body) data.commercialRegister = body.commercial_register || null;
   if ("tax_number" in body) data.taxNumber = body.tax_number || null;
   if ("riyadh_membership" in body) data.riyadhMembership = body.riyadh_membership || null;
+  if ("show_sectors" in body) data.showSectors = Boolean(body.show_sectors);
 
   if (body.stats) {
     if ("years" in body.stats) data.statYears = Number(body.stats.years) || 0;

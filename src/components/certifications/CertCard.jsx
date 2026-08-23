@@ -47,7 +47,7 @@ export function CertCard({
           )}
         </div>
 
-        <div className="p-5 text-start">
+        <div className="p-5 pb-16 text-start sm:pb-5">
           <h3 className="mb-1 text-lg font-bold leading-snug text-navy dark:text-white">
             {cert.name}
           </h3>

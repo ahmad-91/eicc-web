@@ -106,6 +106,12 @@
   section:not(.page-hero):not(.hero-block):not(.call-to-action) {
     @apply py-12 sm:py-16 lg:py-20 xl:py-24 px-4 sm:px-6 lg:px-8 transition-colors duration-300;
   }
+  @media (max-width: 767px) {
+    .section,
+    section:not(.page-hero):not(.hero-block):not(.call-to-action) {
+      padding-bottom: 5.5rem;
+    }
+  }
 
   .btn-primary,
   .btn-cta {
@@ -158,6 +164,8 @@
   }
   .btn-soft {
     @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-[14px] bg-primary/10 text-primary dark:text-sky font-bold hover:bg-primary hover:text-white transition-colors duration-200;
+    margin-inline: 0;
+    width: auto;
   }
   .btn-ghost {
     @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-[14px] border border-primary/20 text-navy dark:text-white font-bold hover:bg-primary/10 transition-colors duration-200;
@@ -229,15 +237,51 @@
   .section-head-split {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: flex-start;
+    gap: 1.25rem;
     margin-bottom: 2rem;
+  }
+  .section-head-copy {
+    width: 100%;
+    min-width: 0;
+    text-align: start;
+  }
+  .section-head-cta {
+    align-self: flex-start;
+    text-align: start;
+    margin-inline: 0;
+  }
+  .section-head-cta--center {
+    align-self: center;
+    text-align: center;
+    margin-top: 1.25rem;
+  }
+  /* Mobile: CTA stays in the text column, same inline-start as the heading */
+  .section-head-cta--stack {
+    display: block;
+    margin-top: 1.25rem;
+  }
+  .section-head-cta--row {
+    display: none;
   }
   @media (min-width: 768px) {
     .section-head-split {
       flex-direction: row;
       align-items: flex-start;
       justify-content: space-between;
+      gap: 2rem;
       margin-bottom: 3rem;
+    }
+    .section-head-copy {
+      flex: 1;
+    }
+    .section-head-cta--stack {
+      display: none;
+    }
+    .section-head-cta--row {
+      display: block;
+      flex-shrink: 0;
+      padding-bottom: 0.5rem;
     }
   }
 
@@ -718,7 +762,7 @@ html[dir="rtl"] .sk::after,
 .proj-card .proj-status.wip  { background: rgba(217,119,6,0.9); }
 .proj-card .proj-teaser {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-  padding: 14px 16px; color: #fff;
+  padding: 14px 16px 4.25rem; color: #fff;
 }
 @media (min-width: 768px) {
   .proj-card .proj-teaser { padding: 20px 22px; }

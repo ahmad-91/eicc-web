@@ -46,6 +46,7 @@ export function emptyAbout() {
     images: [null, null, null, null],
     iso_certificate: null,
     value_icons: [] as any[],
+    show_sectors: false,
   };
 }
 
@@ -94,6 +95,7 @@ export function formatAbout(about: any) {
     images: [about.image1 ?? null, about.image2 ?? null, about.image3 ?? null, about.image4 ?? null],
     iso_certificate: about.isoCertificate ?? null,
     value_icons: icons,
+    show_sectors: Boolean(about.showSectors),
   };
 }
 

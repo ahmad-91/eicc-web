@@ -71,7 +71,6 @@ export function HeroSectionSkeleton() {
       <HeroStill src={FALLBACK_HERO} animate={false} />
       <HeroOverlay rtl={rtl} />
       <div className="hero-inner">
-        <SkLine w="11rem" h="32px" rounded="999px" className="sk-on-dark mb-5 sm:mb-6" />
         <SkLine w="75%" h="40px" rounded="12px" className="sk-on-dark mb-3 max-w-3xl" />
         <SkLine w="50%" h="40px" rounded="12px" className="sk-on-dark mb-6 sm:mb-8 max-w-xl" />
         <SkLine w="66%" h="16px" rounded="8px" className="sk-on-dark mb-2 max-w-2xl" />
@@ -190,11 +189,6 @@ export function HeroSection() {
         <HeroOverlay rtl={lang === "ar"} />
 
         <div className="hero-inner">
-          <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-skylight/20 text-skylight text-[11px] sm:text-xs font-bold mb-4 sm:mb-6 ring-1 ring-skylight/40">
-            <span className="w-2 h-2 rounded-full bg-skylight shrink-0" />
-            {t("heroSection.badge", companyVars)}
-          </span>
-
           <h1 className="hero-title text-white mb-4 sm:mb-6">
             {title}
           </h1>

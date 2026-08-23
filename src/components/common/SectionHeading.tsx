@@ -74,13 +74,14 @@ export function SectionHeading({
             {desc}
           </p>
         )}
+        {cta && <div className="section-head-cta section-head-cta--center">{cta}</div>}
       </div>
     );
   }
 
   return (
     <div className="section-head-split" dir={isRtl ? "rtl" : "ltr"}>
-      <div className="flex-1 min-w-0 text-start">
+      <div className="section-head-copy">
         {num && <Kicker num={num} variant={kickerVariant} />}
         <h2 className="section-title" style={titleStyle}>
           {title}
@@ -90,8 +91,9 @@ export function SectionHeading({
             {desc}
           </p>
         )}
+        {cta && <div className="section-head-cta section-head-cta--stack">{cta}</div>}
       </div>
-      {cta && <div className="shrink-0 mt-3 md:pb-2">{cta}</div>}
+      {cta && <div className="section-head-cta section-head-cta--row">{cta}</div>}
     </div>
   );
 }

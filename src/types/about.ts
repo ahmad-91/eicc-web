@@ -41,6 +41,7 @@ export interface About {
   images: (string | null)[];
   isoCertificate: string | null;
   value_icons: Array<{ key: string; icon: string }>;
+  showSectors: boolean;
 }
 
 export interface AboutState {
@@ -102,5 +103,6 @@ export function createAboutModel(raw: Partial<any> = {}): About {
     images:      Array.isArray(raw.images) ? raw.images : [null, null, null, null],
     isoCertificate: raw.iso_certificate ?? raw.isoCertificate ?? null,
     value_icons: Array.isArray(raw.value_icons) ? raw.value_icons : [],
+    showSectors: Boolean(raw.show_sectors ?? raw.showSectors),
   };
 }

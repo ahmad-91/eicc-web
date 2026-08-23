@@ -61,6 +61,7 @@ model About {
   missionImage       String?  @map("mission_image")
   valuesImage        String?  @map("values_image")
   valueIcons         Json     @default("[]") @map("value_icons")
+  showSectors        Boolean  @default(false) @map("show_sectors")
   translations       Json     @default("{}")
   createdAt          DateTime @default(now()) @map("created_at")
   updatedAt          DateTime @updatedAt @map("updated_at")
