@@ -143,7 +143,7 @@ export function HeroSection() {
   const stats = [
     { value: about?.stats?.years ?? hero?.stats?.[0]?.value, label: t("aboutPreview.stats.award") },
     { value: about?.stats?.projects ?? hero?.stats?.[1]?.value, label: t("aboutPreview.stats.building") },
-    { value: about?.isoCertificate ? "ISO" : about?.stats?.services, label: about?.isoCertificate || t("aboutPreview.stats.layers") },
+    { value: about?.stats?.services ?? hero?.stats?.[2]?.value, label: t("aboutPreview.stats.layers") },
   ].filter((s) => s.value !== undefined && s.value !== null && s.value !== "");
 
   const toggleVideo = () => {
@@ -220,7 +220,7 @@ export function HeroSection() {
               {stats.map((s) => (
                 <li key={s.label} className="min-w-0">
                   <p className="text-xl sm:text-2xl font-bold tabular-nums" dir="ltr">
-                    {String(s.value).match(/iso/i) ? s.value : `+${s.value}`}
+                    +{s.value}
                   </p>
                   <p className="text-xs sm:text-sm text-white/85 mt-1 leading-snug">{s.label}</p>
                 </li>

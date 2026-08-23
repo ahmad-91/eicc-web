@@ -478,6 +478,15 @@ const CERTIFICATES = [
   },
 ];
 
+const CLIENTS = [
+  { ar: "شركة المستلزمات والخدمات الطبية (ميديسيرف)", en: "Medical Supplies & Service Co. (MEDISERV)" },
+  { ar: "شركة آفاق كيو تك للتجارة العامة (أمازون)", en: "Afaq Q Tech General Trading (Amazon)" },
+  { ar: "شركة تسهيلات للتسويق (TMC)", en: "Tashilat Marketing Co. (TMC)" },
+  { ar: "وزارة الثقافة", en: "Ministry of Culture (MOC)" },
+  { ar: "وزارة العمل", en: "Ministry of Labor (MOL)" },
+  { ar: "شركة الاتصالات السعودية (STC)", en: "STC – Sale Advance Co." },
+];
+
 const CONTRACTORS = [
   { ar: "شركة الخطيب المتحدة", en: "Al Khateeb United Co." },
   { ar: "واي كونكت", en: "Wi Connect" },
@@ -621,6 +630,15 @@ async function main() {
     });
   }
 
+  if ((await prisma.client.count()) === 0) {
+    await prisma.client.createMany({
+      data: CLIENTS.map((c, i) => ({
+        sortOrder: i + 1,
+        translations: { ar: { name: c.ar }, en: { name: c.en } },
+      })),
+    });
+  }
+
   if ((await prisma.contractor.count()) === 0) {
     await prisma.contractor.createMany({
       data: CONTRACTORS.map((c, i) => ({
@@ -653,7 +671,7 @@ async function main() {
     }
   }
 
-  console.log("Seed complete. Company profile, contact, projects, and certificates loaded.");
+  console.log("Seed complete. Company profile, contact, projects, certificates, and clients loaded.");
 }
 
 main()
